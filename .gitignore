@@ -9,3 +9,5 @@ __pycache__/
 OGMP docs/
 # LoRA weights (71 MB) are attached to the GitHub release instead: see README
 outputs_v2/adapter/adapter_model.safetensors
+# personal study notes, kept locally
+LLM_Finetuning_Study_Guide_OGMP_QA.pdf
