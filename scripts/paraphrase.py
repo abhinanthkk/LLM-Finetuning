@@ -52,6 +52,7 @@ def anchors(q, answer):
 
 
 def valid(p, q, sim, answer=""):
+    """None if rewording p of question q is usable, else the reason it is rejected (sim = embedding cosine)."""
     if not p.endswith("?") or p.count("?") > 1 or not 4 <= len(p.split()) <= 60:
         return "format"
     wp, wq = set(re.findall(r"\w+", p.lower())), set(re.findall(r"\w+", q.lower()))
@@ -68,6 +69,7 @@ def valid(p, q, sim, answer=""):
 
 
 def main():
+    """Generate 5 candidate rewordings per question, keep up to 3 that pass valid(), write paraphrases.jsonl."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
     ap.add_argument("--batch", type=int, default=24)
@@ -102,19 +104,18 @@ def main():
     emb = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cuda")
     reasons, kept = {}, 0
     results = dict(previous)
-    if True:
-        for p, cands in zip(pairs, raw):
-            good = []
-            if cands:
-                E = emb.encode([p["question"]] + cands, normalize_embeddings=True)
-                for c, s in zip(cands, (E[1:] @ E[0]).tolist()):
-                    r = valid(c, p["question"], s, p["answer"])
-                    if r is None and c not in good and len(good) < 3:
-                        good.append(c)
-                    else:
-                        reasons[r or "duplicate"] = reasons.get(r or "duplicate", 0) + 1
-            kept += len(good)
-            results[p["id"]] = {"id": p["id"], "question": p["question"], "paraphrases": good}
+    for p, cands in zip(pairs, raw):
+        good = []
+        if cands:
+            E = emb.encode([p["question"]] + cands, normalize_embeddings=True)
+            for c, s in zip(cands, (E[1:] @ E[0]).tolist()):
+                r = valid(c, p["question"], s, p["answer"])
+                if r is None and c not in good and len(good) < 3:
+                    good.append(c)
+                else:
+                    reasons[r or "duplicate"] = reasons.get(r or "duplicate", 0) + 1
+        kept += len(good)
+        results[p["id"]] = {"id": p["id"], "question": p["question"], "paraphrases": good}
     with open(ROOT / "data/qa/paraphrases.jsonl", "w", encoding="utf-8") as f:
         for r in results.values():
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

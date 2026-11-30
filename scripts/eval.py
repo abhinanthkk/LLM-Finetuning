@@ -33,6 +33,7 @@ EMBED = "BAAI/bge-small-en-v1.5"
 
 @torch.no_grad()
 def generate(model, tok, prompts, batch=8, max_new=256):
+    """Greedy answers for a list of chat prompts, 8 at a time."""
     tok.padding_side = "left"                                  # decoder-only models generate from the right edge
     out = []
     for k in range(0, len(prompts), batch):
@@ -89,6 +90,7 @@ def judge(items, model, batch=40):
 
 
 def main():
+    """Answer the test set with both models, score every answer, write the CSV, JSON results and Markdown report."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--judge", help="LLM model id for blind 1-5 grading (optional)")
     ap.add_argument("--limit", type=int)
@@ -113,7 +115,7 @@ def main():
     print("generating: fine-tuned")
     tuned = generate(model, tok, prompts)
     print("generating: base (adapter disabled)")
-    with model.disable_adapter():
+    with model.disable_adapter():                              # same weights, adapter off = the base model
         basel = generate(model, tok, prompts)
     del model, base
     torch.cuda.empty_cache()
