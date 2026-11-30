@@ -18,6 +18,7 @@ N = {"test_seen": 70, "val": 60, "unseen": 20}
 
 
 def main():
+    """Shuffle fact groups per document, pick test_seen / val / unseen round-robin, write selection.json."""
     pairs = [json.loads(l) for l in open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8")]
     groups = groups_of(pairs)
     rng = random.Random(7)

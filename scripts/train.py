@@ -8,7 +8,7 @@ usage:
   python scripts/train.py --max-steps 10     quick check that it runs and fits in memory
   python scripts/train.py                    full run
 
-Memory notes from the stage 0 test on a 4 GB RTX 2050 (see the study guide):
+Memory notes from the stage 0 test on a 4 GB RTX 2050:
   - no prepare_model_for_kbit_training: it casts the 151k-token embedding to fp32 (~0.9 GB)
   - use_cache=False: a KV cache silently disables gradient checkpointing
   - logits are computed only at answer positions, never for the whole sequence x 151,936-token vocabulary
@@ -44,6 +44,7 @@ def load(split, tok, max_len, data_dir=ROOT / "data/qa_v2"):
 
 
 def batches(rows, size, pad_id, shuffle, rng):
+    """Yield padded (input_ids, labels, attention_mask) tensors, `size` examples at a time."""
     order = list(range(len(rows)))
     if shuffle:
         rng.shuffle(order)
@@ -69,6 +70,7 @@ def answer_loss(model, ids, labels, mask):
 
 @torch.no_grad()
 def evaluate(model, rows, size, pad_id):
+    """Average answer-token loss over a dataset (no gradients), weighted by the number of answer tokens."""
     model.eval()
     total, count = 0.0, 0
     for ids, labels, mask in batches(rows, size, pad_id, False, None):
@@ -80,6 +82,7 @@ def evaluate(model, rows, size, pad_id):
 
 
 def plot(log, path):
+    """Draw training loss (raw and 10-step average) and validation loss to a PNG."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -103,12 +106,13 @@ def plot(log, path):
 
 
 def main():
+    """Load data and the 4-bit model, add LoRA, train with early stopping, save the best adapter, log and curves."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=5)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--rank", type=int, default=16)
-    ap.add_argument("--max-len", type=int, default=256)        # longest example is 228 tokens
+    ap.add_argument("--max-len", type=int, default=256)        # QA examples are at most 195 tokens; 13 long passages get cut
     ap.add_argument("--eval-every", type=int, default=50)
     ap.add_argument("--patience", type=int, default=4, help="evaluations without improvement before stopping")
     ap.add_argument("--max-steps", type=int, help="stop after N steps (quick check)")
@@ -157,7 +161,7 @@ def main():
             loss = answer_loss(model, ids.cuda(), labels.cuda(), mask.cuda())
             loss.backward()
             torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
-            opt.step(); sched.step(); opt.zero_grad()
+            opt.step(); sched.step(); opt.zero_grad()                # update LoRA weights, advance the LR schedule
             step += 1
             entry = {"step": step, "epoch": round(step / steps_per_epoch, 3), "train_loss": loss.item(),
                      "lr": sched.get_last_lr()[0]}
@@ -165,7 +169,7 @@ def main():
                 entry["val_loss"] = evaluate(model, val, args.batch, tok.pad_token_id)
                 if entry["val_loss"] < best - 1e-4:
                     best, bad = entry["val_loss"], 0
-                    model.save_pretrained(OUT / "adapter")
+                    model.save_pretrained(OUT / "adapter")       # keep only the best adapter so far
                 else:
                     bad += 1
                 print(f"step {step}/{total} epoch {entry['epoch']:.2f}: train {loss.item():.3f} val {entry['val_loss']:.3f}"

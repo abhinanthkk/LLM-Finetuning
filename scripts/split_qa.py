@@ -1,4 +1,5 @@
-"""Stage 2b: data/qa/qa_raw.jsonl -> data/qa/{train,val,test}.jsonl (80/10/10), without leakage.
+"""Stage 2b: shared helpers (system prompt, fact groups, chat row format) and the first, fact-level split:
+data/qa/qa_raw.jsonl -> data/qa/{train,val,test}.jsonl (80/10/10), without leakage.
 
 Pairs that ask about the same fact go to the same split. Two pairs are "the same fact" when they quote the
 same evidence, or their questions share most of their words (Jaccard >= 0.6 on content words). Groups are
@@ -26,6 +27,7 @@ STOP = set("a an the of for in on to and or is are what which how why does do wi
 
 
 def words(s):
+    """Content words of a question (lower case, common words like "what" and "the" removed)."""
     return {w for w in re.findall(r"[a-z0-9]+(?:[.-][a-z0-9]+)*", s.lower()) if w not in STOP}
 
 
@@ -34,6 +36,7 @@ def groups_of(pairs, threshold=0.6):
     parent = list(range(len(pairs)))
 
     def find(i):
+        """Root of i's group, shortening the path on the way (union-find)."""
         while parent[i] != i:
             parent[i] = parent[parent[i]]
             i = parent[i]
@@ -80,12 +83,14 @@ def assign(groups, pairs, seed=42):
 
 
 def to_row(p):
+    """A QA pair in the chat format the trainer reads: system + user question as prompt, answer as completion."""
     return {"id": p["id"], "chunk_id": p["chunk_id"], "doc": p["doc"], "type": p["type"], "source": p["source"],
             "prompt": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": p["question"]}],
             "completion": [{"role": "assistant", "content": p["answer"]}]}
 
 
 def main():
+    """Group pairs into facts, split by fact, check nothing leaks, write the three split files."""
     pairs = [json.loads(l) for l in open(QA / "qa_raw.jsonl", encoding="utf-8")]
     groups = groups_of(pairs)
     split_of = assign(groups, pairs)

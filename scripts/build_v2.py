@@ -22,6 +22,7 @@ PASSAGE_TOKENS = 150
 
 
 def words(s):
+    """Set of lower-case words, for measuring how different the test wording is from trained wordings."""
     return set(re.findall(r"[a-z0-9]+", s.lower()))
 
 
@@ -51,6 +52,7 @@ def passages(chunks, tok):
 
 
 def main():
+    """Assemble train (QA wordings + passages), val, test_seen and test_unseen, check for leaks, write them."""
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-1.5B-Instruct")
     pairs = {p["id"]: p for p in map(json.loads, open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8"))}
     para = {r["id"]: r["paraphrases"] for r in map(json.loads, open(ROOT / "data/qa/paraphrases.jsonl", encoding="utf-8"))}
@@ -70,7 +72,7 @@ def main():
             qs = qs[:-1]
         for k, q in enumerate(qs):
             train.append(to_row(dict(p, id=f"{pid}-w{k}", question=q)))
-    n_qa = len(train)
+    n_qa = len(train)                                      # QA examples, before the passages are added
     train += passages(chunks, tok)
     random.Random(0).shuffle(train)
 

@@ -1,6 +1,6 @@
 """Stage 1: OGMP PDFs -> clean section chunks (data/chunks.jsonl) + readable per-document text (data/extracted/).
 
-What is kept and dropped (see the study guide, chapter 4):
+What is kept and dropped:
   kept    body text, headings (as section names), figure/exhibit/table captions, tables (one sentence per row)
   dropped running header (y < 80), "Page N of M" footer, footnotes (font < 9.5 pt), superscript markers,
           labels scattered inside vector diagrams and images, photos
@@ -44,17 +44,19 @@ def body_spans(spans):
 
 
 def clean(s):
+    """Normalise unicode, turn Symbol-font bullets into "-" and collapse repeated spaces."""
     s = unicodedata.normalize("NFKC", s)
     s = s.replace("", "-").replace("", "-").replace("•", "-")   # Symbol-font bullets
     return re.sub(r"[ \t]+", " ", s).strip()
 
 
 def overlaps(r, rects, frac=0.5):
+    """True if more than `frac` of rectangle r lies inside any of `rects` (a table, diagram or photo)."""
     return r.get_area() > 0 and any((r & q).get_area() > frac * r.get_area() for q in rects)
 
 
 def cell_text(page, cell):
-    # read the cell's box from the page: find_tables' own text splits "4.9" into "49\n." and drops spaces
+    """Text inside one table cell, read from the page itself: find_tables' own text splits "4.9" into "49\n."."""
     return clean(page.get_textbox(pymupdf.Rect(cell)).replace("\n", " ")) if cell else ""
 
 
@@ -69,6 +71,7 @@ def drop_markers(cell, header=False):
 
 
 def is_number(v):
+    """True for a cell that is a plain number, money or percentage (these are never copied down to empty cells)."""
     return bool(re.fullmatch(r"[$<>~±-]?\s*[\d.,]+\s*%?", v))
 
 
@@ -197,6 +200,7 @@ def page_items(page, carry):
 
 
 def doc_title(doc):
+    """The document title from page 1, e.g. "Number 5: Glycol Dehydrators"."""
     text = doc[0].get_text()
     m = re.search(r"(Number\s+\d+:?.*?|APPENDIX A:.*?)\s*\n\s*(Modified|May)", text, re.S)
     assert m, f"no title found in {doc.name}"
@@ -251,12 +255,13 @@ def drop_redundant(chunks, max_overlap=0.5, min_words=40):
 
 
 def main():
+    """Extract every PDF into sections, chunk them, drop repeats, write chunks.jsonl and readable .md copies."""
     (OUT / "extracted").mkdir(parents=True, exist_ok=True)
     all_chunks = []
     for pdf in sorted(SRC.glob("*.pdf")):
         doc = pymupdf.open(pdf)
         title = doc_title(doc)
-        short = re.search(r"OGMP-(.+?)_CCAC", pdf.name).group(1)          # e.g. TGD3-Centrifugal-Compressors
+        short = re.search(r"OGMP-(.+?)_CCAC", pdf.name).group(1)          # short document id, e.g. TGD3-Centrifugal-Compressors
         sections, heading, pages, buf, carry = [], "Introduction", set(), [], None
         md = [f"# {title}\n"]
         for page in doc:

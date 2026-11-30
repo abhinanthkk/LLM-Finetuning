@@ -56,6 +56,7 @@ def norm(s):
 
 
 def numbers(s):
+    """Every number in a text, commas removed ("1,000" -> "1000"), for the answer-vs-evidence check."""
     return {n.replace(",", "") for n in NUMBER.findall(s)}
 
 
@@ -89,15 +90,17 @@ def parse_row(line):
 
 
 def is_value(v):
+    """True for a table value: a number with optional $, %, ~ or a range like "10 to 40"; anything else is a label."""
     return bool(re.fullmatch(r"[$<>~≈±-]?\s*\d[\d,]*(?:\.\d+)?\s*%?(?:\s*(?:-|to)\s*\d[\d,]*(?:\.\d+)?%?)?", v))
 
 
 def stem(field):
+    """Column name without its unit in brackets: "Emission Factor (scf/h)" -> "Emission Factor"."""
     return re.sub(r"\s*\(.*\)\s*$", "", field).strip()
 
 
-# shortcut: tables whose headers can't be phrased as one question (2.5: correlation formulas; 2.7: unlabelled
-# multi-level values; 3.3: three-level cost header). Their content still reaches the model via the LLM pairs.
+# tables whose headers can't be phrased as one question (2.5: correlation formulas; 2.7: unlabelled multi-level
+# values; 3.3: three-level cost header); their content still reaches the model through the prose pairs
 SKIP_TABLES = {"Table 2.5", "Table 2.7", "Table 3.3"}
 
 
@@ -112,6 +115,7 @@ def drop_ambiguous(pairs):
 
 
 def template_pairs(chunk):
+    """One look-up question per numeric table row in the chunk; the answer copies the row's values exactly."""
     pairs, seen = [], set()
     topic = re.sub(r"^Number \d+:\s*", "", chunk["doc_title"])
     for line in chunk["text"].split("\n"):
@@ -144,7 +148,7 @@ def template_pairs(chunk):
         what = " ".join(w if re.search(r"[A-Z].*[A-Z0-9]|\d", w) else w.lower() for w in what.split())  # keep CH4, THC
         # rotate phrasings so the model doesn't learn a single question pattern; every phrasing names the table,
         # because the same row label can appear in two tables with different units (e.g. Tables 7.2 and 7.3)
-        h = int(hashlib.md5(line.encode()).hexdigest(), 16) % 3
+        h = int(hashlib.md5(line.encode()).hexdigest(), 16) % 3      # same phrasing for the same row on every run
         question = [f"What is the {what} for {subject} in OGMP {table} ({topic})?",
                     f"According to OGMP {table} ({caption}), what is the {what} for {subject}?",
                     f"For {subject}, what {what} does OGMP {table} of the {topic} guidance give?"][h]
@@ -194,6 +198,7 @@ it asks for, using only that passage. Return only a JSON object mapping each pas
 
 
 class DailyQuota(Exception):
+    """The API's free daily request limit is used up: stop now, rerun after it resets."""
     pass
 
 
@@ -203,6 +208,7 @@ def prose_of(chunk):
 
 
 def call_llm(client, model, prompt, retries=6):
+    """Send one prompt to the chat endpoint and return the reply text; waits and retries when busy or offline."""
     for attempt in range(retries):
         try:
             r = client.post("/chat/completions", json={"model": model, "temperature": 0.2,
@@ -223,6 +229,7 @@ def call_llm(client, model, prompt, retries=6):
 
 
 def parse_json_array(text):
+    """The JSON array inside a model reply, ignoring ```json fences and any text around it."""
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     start, end = text.find("["), text.rfind("]")
     return json.loads(text[start:end + 1])
@@ -245,10 +252,12 @@ def check_pair(p, chunk_text):
 
 
 def wants_llm(chunk):
-    return len(prose_of(chunk).split()) >= 60          # mostly-table chunks are covered by templates
+    """Only chunks with at least 60 words of prose get prose pairs."""
+    return len(prose_of(chunk).split()) >= 60
 
 
 def n_pairs(chunk):
+    """How many pairs to ask for: 3 for a short passage, 5 for a longer one."""
     return 3 if len(prose_of(chunk).split()) < 200 else 5
 
 
@@ -331,6 +340,7 @@ def cached_llm_pairs(chunks, drops):
 
 # ---------------------------------------------------------------- main
 def self_check():
+    """Small known cases for the template builder and the pair checks; runs at every start."""
     line = ("Table 2.3: Onshore Operations Methane Emission Factors: Service: All Components – Gas Service; "
             "Component: Valve; Leaker Emission Factor (scf/hour/component): 4.9; "
             "Leaker Emission Factor (scm/hour/component): 0.14.")
@@ -350,6 +360,7 @@ def self_check():
 
 
 def main():
+    """Generate or load pairs for every chunk, check them, and write data/qa/qa_raw.jsonl with a summary."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", help="model id, e.g. from --list-models")
     ap.add_argument("--limit", type=int, help="only the first N chunks (for a test run)")
@@ -377,6 +388,7 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     drops, pairs = Counter(), []
     complete = fill_cache(client, args.model, chunks, args.per_call) if client else True
+    # A: table-template pairs; B: prose pairs from the cache, each re-checked against its chunk
     templates, n_ambiguous = drop_ambiguous([p for c in chunks for p in template_pairs(c)])
     drops["ambiguous table row (same label, different values)"] += n_ambiguous
     llm = cached_llm_pairs(chunks, drops) if not args.templates_only else []

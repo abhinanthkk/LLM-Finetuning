@@ -30,6 +30,7 @@ ap.add_argument("--adapter", default="outputs_v2/adapter")
 ap.add_argument("--share", action="store_true", help="also create a public gradio.live link")
 args = ap.parse_args()
 
+# load the 4-bit base model once with the LoRA adapter on top; the base answer switches the adapter off
 tok = AutoTokenizer.from_pretrained(MODEL)
 tok.padding_side = "left"
 base = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=torch.bfloat16,
@@ -37,6 +38,7 @@ base = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=tor
                                            bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16))
 model = PeftModel.from_pretrained(base, str(ROOT / args.adapter)).eval()
 
+# embeddings of every known question wording (to find a reference) and of every chunk (for grounding)
 emb = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cuda")
 rouge = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
 pairs = [json.loads(l) for l in open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8")]
@@ -53,6 +55,8 @@ C_EMB = emb.encode([c["text"] for c in chunks], normalize_embeddings=True, conve
 
 @torch.no_grad()
 def generate(question, adapter_on):
+    """Greedy answer to one question, from the fine-tuned model (adapter on) or the base model (adapter off).
+    An answer that hits the 256-token limit without finishing gets a trailing "…"."""
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
     enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True).to("cuda")
     run = lambda: model.generate(**enc, max_new_tokens=256, do_sample=False, temperature=None, top_p=None, top_k=None,
@@ -85,7 +89,7 @@ def metrics(answers, ref):
     return rows
 
 
-E = html.escape
+E = html.escape                     # model text is escaped before it goes into the page
 SHELL = ("<div class='bar'><span class='wordmark'>OGMP methane QA</span>"
          "<span class='model'>Qwen2.5-1.5B-Instruct, base and QLoRA fine-tuned</span></div>")
 EMPTY = ("<div class='state'><h2>No question yet</h2><p>Ask about methane emissions in oil and gas operations, or "
@@ -94,6 +98,7 @@ SKELETON = "<div class='skeleton' aria-hidden='true'><span></span><span></span><
 
 
 def pane(title, who, answer, cls=""):
+    """HTML for one answer panel; answer=None shows the loading placeholder."""
     if answer is None:
         body = f"<p class='waiting' role='status'>Writing the answer</p>{SKELETON}"
     else:
@@ -104,6 +109,7 @@ def pane(title, who, answer, cls=""):
 
 
 def page(basel=None, tuned=None, score=""):
+    """Both answer panels side by side, then the scorecard HTML."""
     return ("<div class='panes'>"
             + pane("Base model", "Qwen2.5-1.5B-Instruct, adapter off", basel)
             + pane("Fine-tuned model", "Same weights with the OGMP LoRA adapter", tuned, "pane--tuned")
@@ -111,6 +117,8 @@ def page(basel=None, tuned=None, score=""):
 
 
 def scorecard(question, basel, tuned):
+    """Find the closest known question; with similarity >= MATCH score both answers against its reference,
+    otherwise show grounding only. Returns the scorecard HTML."""
     sims = (emb.encode([question], normalize_embeddings=True, convert_to_tensor=True) @ Q_EMB.T)[0]
     best = int(sims.argmax())
     sim = float(sims[best])
@@ -142,6 +150,7 @@ def scorecard(question, basel, tuned):
 
 
 def ask(question):
+    """The button handler: yields the loading view, then the fine-tuned answer, then everything with scores."""
     question = (question or "").strip()
     if not question:
         yield EMPTY
@@ -162,6 +171,7 @@ EXAMPLES = ["How much of the methane and VOCs carried by the TEG does a flash ta
             "What kinds of compressors can handle wet casinghead gas?",
             "Why is sending casinghead gas to a flare considered the last option?",
             "What is a heat exchanger?"]
+# the page style: tokens, base rules and app rules joined into one stylesheet (Gradio takes CSS as a string)
 UI = Path(__file__).resolve().parent / "ui"
 CSS = "\n".join((UI / f).read_text() for f in ("tokens.css", "base.css", "app.css"))
 CSS = "\n".join(l for l in CSS.splitlines() if not l.startswith("@import"))

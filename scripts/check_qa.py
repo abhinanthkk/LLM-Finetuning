@@ -1,4 +1,4 @@
-"""Audit every QA pair: data/qa/qa_raw.jsonl against data/chunks.jsonl, and the split files.
+"""Audit every QA pair in data/qa/qa_raw.jsonl against its chunk in data/chunks.jsonl.
 usage: python scripts/check_qa.py      prints every problem found, grouped by check
 """
 import json
