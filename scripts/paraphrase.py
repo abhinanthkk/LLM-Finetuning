@@ -1,16 +1,5 @@
-"""Stage 2c: up to three rewordings of every question in data/qa/qa_raw.jsonl -> data/qa/paraphrases.jsonl.
-
-Paraphrase augmentation: a fine-tuned model absorbs a fact far better when it sees the fact asked several ways.
-Only the QUESTION is reworded; the verified answer is reused unchanged, so no new facts (or errors) enter.
-
-Generator: Qwen3-1.7B (local, pre-quantized 4-bit, thinking off). Every rewording is filtered:
-  - meaning kept: embedding cosine with the original question >= 0.80 (BAAI/bge-small-en-v1.5)
-  - actually reworded: shares < 85% of its words with the original
-  - nothing lost: every number, table reference and acronym of the original is still in it, and the subject
-    (content words the question shares with its answer, e.g. 'glycol dehydrators') is kept
-  - a single question ending in '?', 4-60 words
-usage: python scripts/paraphrase.py [--limit N]
-"""
+"""Rewrites every question up to three ways with a local model (data/qa/paraphrases.jsonl), keeping only rewordings
+that keep the meaning, the numbers and the subject; answers are not changed."""
 import argparse
 import json
 import re

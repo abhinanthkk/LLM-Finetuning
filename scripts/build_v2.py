@@ -1,12 +1,5 @@
-"""Stage 2e: assemble the knowledge-injection dataset in data/qa_v2/.
-
-  train.jsonl        every fact except the 'unseen' ones: original question + generated rewordings (same answer),
-                     plus the OGMP document text in ~150-token passages (the model reads the source itself)
-  val.jsonl          60 trained facts, each asked with a held-back rewording that is NOT in train
-  test_seen.jsonl    70 trained facts, each asked with a hand-written rewording (data/qa_v2/test_rewordings.json)
-  test_unseen.jsonl  20 facts that are in no training QA pair (only in the passage text), original wording
-usage: python scripts/build_v2.py
-"""
+"""Builds the final datasets in data/qa_v2/: training (questions, their rewordings and document passages),
+validation, a test of trained facts in new wording, and a test of facts left out of training."""
 import json
 import random
 import re

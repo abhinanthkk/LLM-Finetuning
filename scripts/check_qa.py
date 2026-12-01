@@ -1,6 +1,4 @@
-"""Audit every QA pair in data/qa/qa_raw.jsonl against its chunk in data/chunks.jsonl.
-usage: python scripts/check_qa.py      prints every problem found, grouped by check
-"""
+"""Audits every QA pair in data/qa/qa_raw.jsonl against its document chunk and prints each problem found."""
 import json
 import re
 import sys

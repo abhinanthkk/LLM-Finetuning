@@ -1,20 +1,5 @@
-"""Stage 2: data/chunks.jsonl -> data/qa/qa_raw.jsonl (question-answer pairs for fine-tuning).
-
-Two sources, one output:
-  A. table templates  every numeric table row becomes a look-up question; answers copy the verified
-                      numbers, so no model can get them wrong
-  B. LLM (Gemini)     3-5 pairs per chunk from the prose (table rows are removed from its input).
-                      Each pair must quote its evidence; a pair is dropped unless the quote is in the
-                      chunk and every number in the answer is in the quote.
-
-The LLM is any OpenAI-compatible chat endpoint. Defaults are Gemini's:
-  put GEMINI_API_KEY=... in the project's .env file (never in this script)
-  python scripts/make_qa.py --list-models        see which models your key can use
-  python scripts/make_qa.py --model MODEL --limit 5    try 5 chunks first
-  python scripts/make_qa.py --model MODEL              all chunks (resumes; answers are cached)
-  python scripts/make_qa.py --templates-only           part A only, no key needed
-Other providers: set QA_BASE_URL and QA_API_KEY instead.
-"""
+"""Creates the question-answer pairs (data/qa/qa_raw.jsonl): look-up pairs built from table rows, and pairs written
+from the prose by a language model; every pair must quote its evidence from the document."""
 import argparse
 import hashlib
 import json
@@ -60,7 +45,6 @@ def numbers(s):
     return {n.replace(",", "") for n in NUMBER.findall(s)}
 
 
-# ---------------------------------------------------------------- A. table templates
 def split_caption(rest):
     """'Caption (Source: API): Service: X; ...' -> ('Caption (Source: API)', 'Service: X; ...'): the caption
     ends at the first ': ' outside parentheses (captions can contain colons)."""
@@ -162,7 +146,6 @@ def template_pairs(chunk):
     return pairs
 
 
-# ---------------------------------------------------------------- B. LLM pairs
 RULES = """You are writing training data for a question-answering assistant for oil and gas engineers.
 The assistant answers questions about methane emissions using the OGMP (Oil & Gas Methane Partnership)
 technical guidance documents.
@@ -338,7 +321,6 @@ def cached_llm_pairs(chunks, drops):
     return out
 
 
-# ---------------------------------------------------------------- main
 def self_check():
     """Small known cases for the template builder and the pair checks; runs at every start."""
     line = ("Table 2.3: Onshore Operations Methane Emission Factors: Service: All Components – Gas Service; "
@@ -388,7 +370,7 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     drops, pairs = Counter(), []
     complete = fill_cache(client, args.model, chunks, args.per_call) if client else True
-    # A: table-template pairs; B: prose pairs from the cache, each re-checked against its chunk
+    # table-row pairs, then the cached prose pairs, each re-checked against its chunk
     templates, n_ambiguous = drop_ambiguous([p for c in chunks for p in template_pairs(c)])
     drops["ambiguous table row (same label, different values)"] += n_ambiguous
     llm = cached_llm_pairs(chunks, drops) if not args.templates_only else []

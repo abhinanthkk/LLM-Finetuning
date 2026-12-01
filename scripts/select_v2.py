@@ -1,11 +1,4 @@
-"""Stage 2d: choose which facts are tested, for the knowledge-injection design (data/qa_v2/selection.json).
-
-  test_seen   70 facts that stay in training; tested with a NEW wording of the question (written by hand)
-  val         60 facts that stay in training; validated with a held-back generated rewording
-  unseen      20 facts removed from training entirely; tested with the original question (the honest limit)
-Facts = groups from split_qa.groups_of (same evidence or near-identical question), so a fact is never split.
-Stratified by document, fixed seed. usage: python scripts/select_v2.py
-"""
+"""Chooses which facts are used for testing, validation and the left-out control set (data/qa_v2/selection.json)."""
 import json
 import random
 from collections import defaultdict

@@ -1,18 +1,5 @@
-"""Stage 4: base vs fine-tuned comparison on data/qa_v2/test_seen.jsonl (or --test data/qa_v2/test_unseen.jsonl).
-
-Both models get the same system prompt, chat template and greedy decoding; the only difference is the LoRA
-adapter (the base model is the same weights with the adapter switched off).
-
-Metrics per answer, against the reference answer:
-  BLEU      sacreBLEU (corpus score, 0-100; sentence scores for the CSV)
-  ROUGE-L   F1 of the longest common word subsequence (rouge-score, with stemming)
-  relevance cosine similarity of sentence embeddings (BAAI/bge-small-en-v1.5)
-  judge     optional (--judge MODEL): a blind 1-5 correctness score from an LLM, via the make_qa endpoint
-Differences come with a 95% paired-bootstrap confidence interval (the test set is small).
-
-Outputs (outputs_v2/): eval_answers.csv (one row per question, for error analysis), eval_results.json, eval_report.md
-usage: python scripts/eval.py [--judge gemini-3.5-flash] [--limit N]
-"""
+"""Answers the test questions with the base and the fine-tuned model and scores both (BLEU, ROUGE-L, relevance,
+confidence intervals); writes the answers CSV, the results JSON and a Markdown report."""
 import argparse
 import csv
 import json

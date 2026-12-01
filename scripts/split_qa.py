@@ -1,16 +1,5 @@
-"""Stage 2b: shared helpers (system prompt, fact groups, chat row format) and the first, fact-level split:
-data/qa/qa_raw.jsonl -> data/qa/{train,val,test}.jsonl (80/10/10), without leakage.
-
-Pairs that ask about the same fact go to the same split. Two pairs are "the same fact" when they quote the
-same evidence, or their questions share most of their words (Jaccard >= 0.6 on content words). Groups are
-assigned per document, so every document appears in train, validation and test.
-
-Output rows use the chat prompt-completion format the trainer expects, plus metadata for error analysis:
-  {"id", "chunk_id", "doc", "type", "source",
-   "prompt": [{"role": "system", ...}, {"role": "user", "content": question}],
-   "completion": [{"role": "assistant", "content": answer}]}
-usage: python scripts/split_qa.py
-"""
+"""Shared helpers: the system prompt, grouping pairs that ask about the same fact, and the chat row format;
+run directly, it splits the pairs by fact into train/validation/test files."""
 import json
 import random
 import re
