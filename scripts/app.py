@@ -1,11 +1,5 @@
-"""Stage 5: Gradio QA assistant. Base and fine-tuned answers side by side, with per-query evaluation metrics.
-
-The models answer on their own (no retrieval). Only for scoring, the question is matched to the closest question in the
-checked QA dataset (originals + rewordings); if similarity >= MATCH, that pair's answer is the reference for BLEU,
-ROUGE-L and relevance. Otherwise there is no reference, and only a grounding score is shown: the answer's similarity
-to the closest OGMP document chunk (how much it sounds like the guidance, not whether it is correct).
-usage: python scripts/app.py [--adapter outputs_v2/adapter]   then open http://127.0.0.1:7860
-"""
+"""Web app (Gradio): answers a question with the base and the fine-tuned model side by side, and scores both
+against the closest question in the checked QA dataset when one exists."""
 import argparse
 import html
 import json

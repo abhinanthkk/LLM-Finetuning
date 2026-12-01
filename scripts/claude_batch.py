@@ -1,8 +1,4 @@
-"""Helper for writing QA pairs by hand (or by an assistant in chat) into make_qa.py's cache.
-  python scripts/claude_batch.py show N        print the next N chunks that still need LLM pairs
-  python scripts/claude_batch.py save FILE     FILE = {"<chunk_id>": [pairs...]}; checks each pair with
-                                               make_qa.check_pair and writes passing chunks to the cache
-"""
+"""Lists document chunks that still need QA pairs, and saves hand-written pairs into the QA cache after checking them."""
 import json
 import sys
 from pathlib import Path

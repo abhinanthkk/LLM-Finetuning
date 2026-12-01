@@ -1,11 +1,10 @@
-"""Stage 0: does QLoRA on Qwen2.5-1.5B fit the local GPU? 10 steps, batch 1.
-usage: smoke_test.py SEQ_LEN ANSWER_TOKENS   (loss only on the last ANSWER_TOKENS, like completion-only SFT)"""
+"""Runs 10 QLoRA training steps on random tokens to measure GPU memory and speed before real training."""
 import sys, time, torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, BitsAndBytesConfig
 from peft import LoraConfig, get_peft_model
 
-seq, ans = int(sys.argv[1]), int(sys.argv[2])
+seq, ans = int(sys.argv[1]), int(sys.argv[2])   # sequence length, and how many final tokens count as the answer
 model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-1.5B-Instruct", device_map={"": 0}, dtype=torch.bfloat16,
     quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
         bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16))

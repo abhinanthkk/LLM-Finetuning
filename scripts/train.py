@@ -1,18 +1,5 @@
-"""Stage 3: QLoRA fine-tuning of Qwen2.5-1.5B-Instruct on data/qa_v2/train.jsonl, validated on data/qa_v2/val.jsonl.
-
-Outputs (in outputs_v2/):
-  adapter/          best LoRA adapter (lowest validation loss)
-  train_log.jsonl   one line per logged step: step, epoch, train_loss, val_loss, lr
-  loss_curves.png   training and validation loss curves
-usage:
-  python scripts/train.py --max-steps 10     quick check that it runs and fits in memory
-  python scripts/train.py                    full run
-
-Memory notes from the stage 0 test on a 4 GB RTX 2050:
-  - no prepare_model_for_kbit_training: it casts the 151k-token embedding to fp32 (~0.9 GB)
-  - use_cache=False: a KV cache silently disables gradient checkpointing
-  - logits are computed only at answer positions, never for the whole sequence x 151,936-token vocabulary
-"""
+"""Fine-tunes Qwen2.5-1.5B-Instruct with QLoRA on data/qa_v2 and saves the best LoRA adapter, the training log
+and the loss curves in outputs_v2/."""
 import argparse
 import json
 import math
@@ -135,7 +122,8 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=torch.bfloat16,
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16))
-    model.config.use_cache = False
+    model.config.use_cache = False                     # a KV cache would silently switch off gradient checkpointing
+    # not prepare_model_for_kbit_training: it would copy the 151k-token embedding to fp32 (~0.9 GB)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
     model = get_peft_model(model, LoraConfig(r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.05,

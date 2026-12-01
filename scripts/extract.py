@@ -1,11 +1,6 @@
-"""Stage 1: OGMP PDFs -> clean section chunks (data/chunks.jsonl) + readable per-document text (data/extracted/).
-
-What is kept and dropped:
-  kept    body text, headings (as section names), figure/exhibit/table captions, tables (one sentence per row)
-  dropped running header (y < 80), "Page N of M" footer, footnotes (font < 9.5 pt), superscript markers,
-          labels scattered inside vector diagrams and images, photos
-usage: python scripts/extract.py
-"""
+"""Reads the OGMP PDFs and turns them into clean text chunks (data/chunks.jsonl) and a readable copy of each
+document (data/extracted/): body text, headings, captions and tables (one sentence per row); headers, footers,
+footnotes and diagram labels are dropped."""
 import json
 import re
 import unicodedata
