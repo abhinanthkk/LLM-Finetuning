@@ -54,7 +54,10 @@ alarms remain: yes/no questions answered "Only briefly ...").
 - **Text, footnotes, tables (`extract.py`)**: Docling reads each PDF in reading order. Tables come from its cell grid:
   two-row headers are merged, and every row becomes one sentence (`Table 2.3: ...: Component: Valve; ...: 4.9.`);
   a row of identical cells is a section heading, empty label cells inherit from above, empty number cells never do.
-  Footnotes are kept. Every table number is checked to exist in its PDF.
+  Footnotes are kept. Every table number is checked to exist in its PDF. Table 2.3 (merged service cells that Docling
+  cuts apart) is replaced by a hand-verified copy in `data/gold/tables.json`. `scripts/check_tables.py` compares
+  Docling's tables with PyMuPDF's, and `--verify` checks every PDF table row against the chunks (numbers in order,
+  and the row's labels): 111 of 111 rows.
 - **Page header**: found as the words most pages begin with, removed everywhere (also where Docling glued it to a
   heading) and kept once per document. The "Page N of M" footer is dropped. The Docling conversion is cached in
   `data/docling_cache/` (git-ignored).

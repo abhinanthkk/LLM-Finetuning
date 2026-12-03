@@ -130,13 +130,12 @@ The amount of gas that can be recovered from RECs varies widely based on several
 
 ## Emission Factors
 
-Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells A: Methane Emissions Factor 14: (scm/completion); Methane Emissions Factor 14: (scf/completion).
-Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells A: Source: Hydraulically fractured gas well completions and workovers with venting only; Methane Emissions Factor 14: 60,287; Methane Emissions Factor 14: 2,128,764.
-Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells A: Source: Hydraulically fractured gas well completions and workovers with flaring only; Methane Emissions Factor 14: 7,352; Methane Emissions Factor 14: 259,605.
-Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells A: Source: Hydraulically fractured gas well completions and workovers with RECs; Methane Emissions Factor 14: 4,411; Methane Emissions Factor 14: 155,763.
-Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells A: Source: Hydraulically fractured gas well completions and workovers with RECs and flaring; Methane Emissions Factor 14: 8,822; Methane Emissions Factor 14: 311,527.
+Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells: Source: Hydraulically fractured gas well completions and workovers with venting only; Methane Emissions Factor (scm/completion): 60,287; Methane Emissions Factor (scf/completion): 2,128,764.
+Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells: Source: Hydraulically fractured gas well completions and workovers with flaring only; Methane Emissions Factor (scm/completion): 7,352; Methane Emissions Factor (scf/completion): 259,605.
+Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells: Source: Hydraulically fractured gas well completions and workovers with RECs; Methane Emissions Factor (scm/completion): 4,411; Methane Emissions Factor (scf/completion): 155,763.
+Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells: Source: Hydraulically fractured gas well completions and workovers with RECs and flaring; Methane Emissions Factor (scm/completion): 8,822; Methane Emissions Factor (scf/completion): 311,527.
 
-[Table 8.2: Default Emission Factors for Well Completions of A]
+[Table 8.2: Default Emission Factors for Well Completions of]
 
 A The emission factors presented were developed using data from hydraulically fractured gas wells in the United States, where the use of RECs is well established. The factors apply to only onshore gas wells.
 

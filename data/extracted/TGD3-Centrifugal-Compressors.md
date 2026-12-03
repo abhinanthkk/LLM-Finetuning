@@ -76,8 +76,7 @@ For more details regarding each measurement tool, including applicability and me
 
 If direct measurement is not possible, Partners should instead use an emission factor method. Using this method, Partners apply an emission factor that represents emissions of methane volume per year per compressor, adjusted for the actual operating factor of the compressors (i.e., the percentage of time in a year that a compressor is in operating mode). Partners are encouraged to use emission factors that best represent conditions and practices at their facilities. Table 3.2 presents default methane emission factors for in gas processing plants.
 
-Table 3.2: Default Emission Factors for Centrifugal Compressors with Wet Seals: Source; Methane Emission Factor A: (scm/minute/ compressor); Methane Emission Factor A: (scm/hour/ compressor); Methane Emission Factor A: (scf/minute/ compressor); Methane Emission Factor A: (scf/hour/ compressor).
-Table 3.2: Default Emission Factors for Centrifugal Compressors with Wet Seals: Centrifugal compressor with wet seal ("Unmitigated"); Methane Emission Factor A: 1.01; Methane Emission Factor A: 60.6; Methane Emission Factor A: 35.7; Methane Emission Factor A: 2,140.
+Table 3.2: Default Emission Factors for Centrifugal Compressors with Wet Seals: Source: Centrifugal compressor with wet seal ("Unmitigated"); Methane Emission Factor (scm/minute/ compressor): 1.01; Methane Emission Factor (scm/hour/ compressor): 60.6; Methane Emission Factor (scf/minute/ compressor): 35.7; Methane Emission Factor (scf/hour/ compressor): 2,140.
 
 [Table 3.2: Default Emission Factors for Seals]
 
@@ -223,8 +222,7 @@ Partners will determine the amount of methane emissions reduction achieved throu
 
 Partners should measure the emissions before installing the dry seals and again a month after installation. Alternatively, Partners can use the default emission factors for dry seal centrifugal compressors, which are presented in Table 3.4, as a proxy. If dry seals use natural gas as the seal barrier fluid, then the amount of barrier fluid needs to be added to the seal leakage figures.
 
-Table 3.4: Default Emission Factor for Centrifugal Compressors with Dry Seals: Source; Methane Emission Factor A: (scm/minute/ compressor); Methane Emission Factor A: (scm/hour/ compressor); Methane Emission Factor A: (scf/minute/ compressor); Methane Emission Factor A: (scf/hour/ compressor).
-Table 3.4: Default Emission Factor for Centrifugal Compressors with Dry Seals: Centrifugal compressor with dry seal ("Mitigated"); Methane Emission Factor A: 0.17; Methane Emission Factor A: 10.2; Methane Emission Factor A: 6.0; Methane Emission Factor A: 360.
+Table 3.4: Default Emission Factor for Centrifugal Compressors with Dry Seals: Source: Centrifugal compressor with dry seal ("Mitigated"); Methane Emission Factor (scm/minute/ compressor): 0.17; Methane Emission Factor (scm/hour/ compressor): 10.2; Methane Emission Factor (scf/minute/ compressor): 6.0; Methane Emission Factor (scf/hour/ compressor): 360.
 
 [Table 3.4: Default Emission Factor for Dry Seals]
 
