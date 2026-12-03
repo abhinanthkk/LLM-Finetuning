@@ -1,0 +1,55 @@
+{
+ "TGD2-Fugitives-26": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the no-leak emission factor for valves at a 3 g/h leak definition in OGMP Table 2.7?",
+   "answer": "0.019 g/h/component.",
+   "evidence": "Component Type: Valves; Emission Factor Type: No-leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 3: 0.019;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What no-leak emission factors does Table 2.7 give for valves at the 6, 30 and 60 g/h leak definitions?",
+   "answer": "0.043, 0.17 and 0.27 g/h/component.",
+   "evidence": "Emission Factor (g/h/component) for Specified Leak Definition (g/h) 6: 0.043; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 30: 0.17; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 0.27."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What leak emission factor does Table 2.7 give for valves at a 3 g/h leak definition?",
+   "answer": "55 g/h/component.",
+   "evidence": "Emission Factor Type: leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 3: 55;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What leak emission factors does Table 2.7 give for valves at the 6, 30 and 60 g/h leak definitions?",
+   "answer": "73, 140 and 200 g/h/component.",
+   "evidence": "Emission Factor (g/h/component) for Specified Leak Definition (g/h) 6: 73; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 30: 140; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 200."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "In what year was the optical gas imaging emission factor derivation paper by Epperson, Siegell and Ritter published, per the fugitives guidance?",
+   "answer": "2007.",
+   "evidence": "24 Epperson D., Siegell J., Ritter K. Derivation of new emission factors for quantification of mass emissions when using optical gas imaging for detecting leaks. Lev-On M1. J Air Waste Manag Assoc. 2007 Sep."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-34": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the second average bleed rate listed for the Invalco CTU-415 pump in Table 1.5 after 16.91?",
+   "answer": "16.96 scm/hr.",
+   "evidence": "Pneumatic Device: Invalco CTU-415; Average Bleed Rate (scm/hr): 16.96; Type: Pump."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What average bleed rate does Table 1.5 list for the Invalco CTU at 19.89?",
+   "answer": "19.89 scm/hr, type Pump.",
+   "evidence": "Pneumatic Device: Invalco CTU; Average Bleed Rate (scm/hr): 19.89; Type: Pump."
+  }
+ ]
+}

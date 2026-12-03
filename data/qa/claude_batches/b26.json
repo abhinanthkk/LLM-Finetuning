@@ -1,0 +1,311 @@
+{
+ "TGD3-Centrifugal-Compressors-11": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does the capital cost of each seal oil gas disengagement vessel include?",
+   "answer": "The purchase cost of the vessel, installation, piping, instrumentation and other indirect costs.",
+   "evidence": "The capital cost for each seal oil gas disengagement vessel includes the purchase cost of the vessel, installation, piping, instrumentation, and other indirect costs."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What vessel size and design pressure does Table 3.3 assume for the seal oil gas disengagement vessels?",
+   "answer": "1-foot (30 cm) diameter, 3-foot (91 cm) height, 1,125 psig (79 kg/cm2) design pressure, carbon steel.",
+   "evidence": "the size of the seal oil gas disengagement vessels is 1-foot (30 cm) diameter, 3-foot (91 cm) height with a 1,125 psig (79 kg/cm 2 ) design pressure and carbon steel construction."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Can a seal oil gas demister/knock-out vessel serve several compressors?",
+   "answer": "Yes; it can be designed to receive recovered gas from multiple seals, so its design varies with the number of centrifugal compressors connected.",
+   "evidence": "A seal oil gas demister/knock-out vessel can be designed to receive recovered gas from multiple seals."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why might a second high-efficiency demister be needed when the recovered gas is used as high-pressure turbine fuel?",
+   "answer": "To ensure trace amounts of seal oil do not foul the turbine fuel injectors.",
+   "evidence": "the recovery system may include a second highefficiency seal oil gas demister/knock-out vessel to ensure any trace amounts of seal oil do not foul the turbine fuel injectors."
+  }
+ ],
+ "TGD4-Reciprocating-Compressors-02": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What does the leakage of a rod packing system depend on?",
+   "answer": "Cylinder pressure, fitting and alignment of the packing parts, and wear on the rings and rod shaft.",
+   "evidence": "All packing systems leak under normal conditions, the amount of which depends on cylinder pressure, fitting and alignment of the packing parts, and amount of wear on the rings and rod shaft."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How much gas may a new, properly fitted packing system on a small to medium size production compressor lose?",
+   "answer": "Approximately 11 to 12 standard cubic feet per hour (scfh).",
+   "evidence": "A new packing system on small to medium size production compressors, properly aligned and fitted, may lose approximately 11 to 12 standard cubic feet per hour (scfh)"
+  }
+ ],
+ "TGD4-Reciprocating-Compressors-07": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Where are rod packing emissions typically routed on a reciprocating compressor?",
+   "answer": "Through the vent pipe connected to the packing case flange.",
+   "evidence": "Typically, the emissions from a reciprocating compressor's rod packing are routed through the vent pipe connected to the packing case flange."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "When does rod packing normally leak more gas through the packing case?",
+   "answer": "When the compressor is shut down and maintained at pressure rather than while operating.",
+   "evidence": "Rod packing, being a dynamic seal, normally leaks more gas through the packing case when the compressor is shut down and maintained at pressure than while operating."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "Under what conditions should Partners conduct reciprocating compressor measurements?",
+   "answer": "With appropriately calibrated instruments, in operating and shutdown under pressure conditions.",
+   "evidence": "Partners should conduct measurements with appropriately calibrated instruments, as per the instrument manufacturer instructions. Measurements should also be conducted in operating and shutdown under pressure conditions"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which regulation section is cited for reciprocating compressor venting calculation?",
+   "answer": "40 CFR 98.233(p) (Subpart W, Section 98.233).",
+   "evidence": "40 CFR 98.233(p) Reciprocating Compressor Venting."
+  }
+ ],
+ "TGD4-Reciprocating-Compressors-09": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "When should Partners use the emission factor approach for reciprocating compressors?",
+   "answer": "If they do not select direct measurement, for compressors operating more than 26,000 hours (three years) between rod packing replacement.",
+   "evidence": "If they do not select the direct measurement approach, Partners should use an emission factor approach to quantify average hourly (and yearly) emissions rates for compressors operating more than 26,000 hours (three years) between rod packing replacement."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What average number of cylinders is used for production compressors in the emission factor approach?",
+   "answer": "4.",
+   "evidence": "The number of average cylinders varies and is as follows: production (4)"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What average numbers of cylinders are used for gathering and boosting, processing, transmission and storage?",
+   "answer": "Gathering and boosting 3.3, processing 2.5, transmission 3.3 and storage 4.5.",
+   "evidence": "gathering and boosting (3.3) 13 , processing (2.5) 14 , transmission (3.3) 15 , and storage (4.5)."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What is the reciprocating compressor emission factor a composite of?",
+   "answer": "The methane emission factor per cylinder and the average number of cylinders for compressors in the sector.",
+   "evidence": "The emission factor is a composite of the methane"
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-06": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why should personnel protection be considered when measuring regenerator vents with a vent air condenser?",
+   "answer": "The vent can be well above 140°F (60°C), the temperature above which personnel protection is required.",
+   "evidence": "Because the regenerator vent with a vent air condenser can be well above 140°F (60°C), the temperature above which personnel protection is required"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which software is best for calculating glycol dehydrator emissions for TEG systems?",
+   "answer": "GlyCalc.",
+   "evidence": "the best method for calculating glycol dehydrator emissions of methane as well as VOCs and HAPs (benzene, toluene, ethylbenzene, xylenes) is GlyCalc® 6 ."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does GlyCalc accurately calculate?",
+   "answer": "The quantity and composition of the hot vent stream with different dehydrator configurations.",
+   "evidence": "This model is not expensive and accurately calculates the quantity and composition of the hot vent stream with different dehydrator configurations."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which hydrocarbons besides methane does GlyCalc cover for glycol dehydrators?",
+   "answer": "VOCs and HAPs (benzene, toluene, ethylbenzene, xylenes).",
+   "evidence": "emissions of methane as well as VOCs and HAPs (benzene, toluene, ethylbenzene, xylenes)"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which measurement tools does the glycol dehydrators guidance list besides a turbine meter?",
+   "answer": "A vane anemometer and a hotwire anemometer.",
+   "evidence": "- Vane anemometer.\n- Hotwire anemometer.\n- Turbine meter."
+  }
+ ],
+ "TGD6-Storage-Tanks-07": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What can cause increased storage tank emissions beyond flashing at separator conditions?",
+   "answer": "A leaking or stuck-open separator liquid level control valve that entrains gas with the oil, and vortexing when the separator liquid level is very low.",
+   "evidence": "the gas/oil separator vessel liquid level control valve can leak or stick open, whereby gas is entrained with the oil delivered to the tank."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What defects in tanks can cause emissions besides the vent?",
+   "answer": "Visible cracks, holes, gaps in piping, loose connections and broken or missing hatch or other closure devices.",
+   "evidence": "emissions from storage tanks are not limited to the vent and also can come from defects in the tanks, including but not limited to, visible cracks, holes, gaps in piping, loose connections, broken or missin"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which measurement tools does the storage tanks guidance recommend?",
+   "answer": "Turbine meter, calibrated vent bag, vane anemometer, hotwire anemometer and high volume sampler.",
+   "evidence": "- Turbine meter\n- Calibrated vent bag\n- Vane anemometer\n- Hotwire anemometer\n- High volume sampler"
+  }
+ ],
+ "TGD7-Liquids-unloading-10": [
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What does Es represent in the OGMP plunger lift unloading equation?",
+   "answer": "The annual natural gas emissions for each sub-basin at standard conditions, in standard cubic feet (scf).",
+   "evidence": "Es = Annual natural gas emissions for each sub-basin at standard conditions, s, in standard cubic feet (scf)."
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What is the constant 0.37×10^-3 in the plunger lift unloading equation?",
+   "answer": "{3.14 (pi)/4}/{14.7*144}, converting psia to pounds per square feet.",
+   "evidence": "0.37×10 -3 = {3.14 (pi)/4}/{14.7*144} (psia converted to pounds per square feet)."
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "How is SFRp obtained in the plunger lift unloading equation?",
+   "answer": "It is the average flow-line rate of gas at standard conditions in scf/h, calculated with Equation W-33.",
+   "evidence": "SFRp = Average flow-line rate of gas for well, p, at standard conditions in cubic feet per hour (scf/h). Use Equation W-33 of this section to calculate the average flow-line rate at standard conditions."
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What does SPp represent and how is it estimated?",
+   "answer": "The flow-line pressure for each well in psia, using engineering estimates based on best available data.",
+   "evidence": "SPp = Flow-line pressure for each well, p, in psia, using engineering estimates based on best available data."
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What does Vp represent in the plunger lift unloading equation?",
+   "answer": "The total number of unloading events in the monitoring period for each well p.",
+   "evidence": "Vp = Total number of unloading events in the monitoring period for each well, p."
+  }
+ ],
+ "TGD8-Well-completions-02": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How does the OGMP quote 40 CFR Part 98.6 as defining a well completion?",
+   "answer": "The process that allows petroleum or natural gas to flow from newly drilled wells to expel drilling and reservoir fluids and test the reservoir flow characteristics, which may vent produced gas to the atmosphere.",
+   "evidence": "Well completions means the process that allows for the flow of petroleum or natural gas from newly drilled wells to expel drilling and reservoir fluids and test the reservoir flow characteristics, steps which may vent produced gas to the atmosphere"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Why do conventional wells typically not require production stimulation?",
+   "answer": "They have well-defined permeable and porous formations in conventional gas reservoirs.",
+   "evidence": "Conventional wells typically do not require production stimulation due to the well-defined permeable and porous formations in conventional gas reservoirs."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does Table 8.1 classify completing a hydraulically fractured gas well to a pit or tanks with slugs of gas vented to the atmosphere?",
+   "answer": "Unmitigated.",
+   "evidence": "well is produced to a pit or tanks where water, hydrocarbon liquids, and sand are captured and slugs of gas vented to the atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What does the reduced emission (green) completion in Table 8.1 involve?",
+   "answer": "Using specialty flowback equipment if necessary, with flowback gas routed to sales or flare as soon as feasible.",
+   "evidence": "reduced emission (green) completion is implemented, using speciality flow- back equipment if necessary, and flowback gas is routed to sales or flare as soon as feasible"
+  }
+ ],
+ "TGD8-Well-completions-05": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why must the total flowback volume be calculated from recorded flowback rates?",
+   "answer": "Because the flowback rate is not consistent throughout the duration of the flowback.",
+   "evidence": "Since the flowback rate is not consistent throughout the duration of the flowback, Partners should calculate the total flowback volume from the recorded flowback rates"
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "When is EnFs,p equal to 0 in the well completion equation?",
+   "answer": "If the fracture process did not inject gas into the reservoir or the injected gas is CO2.",
+   "evidence": "If the fracture process did not inject gas into the reservoir or the injected gas is CO2, then EnFs,p is 0."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How do Partners use the emission factor approach for well completions?",
+   "answer": "They multiply the emission factor from Table 8.2 by the number of completions of each type.",
+   "evidence": "Partners can estimate methane emissions from well venting during well completions using the emissions factors shown in Table 8.2 at the end of this document. To quantify emissions, Partners should multiply the emission factor with the number of completions of each type."
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What does Es,n represent in the well completion equation?",
+   "answer": "The annual volumetric total gas emissions in cubic feet at standard conditions from gas well venting during completions or workovers following hydraulic fracturing for a well.",
+   "evidence": "Es,n\n= Annual volumetric total gas emissions in cubic feet at standard conditions from gas well venting during completions or workovers following hydraulic fracturing for a well."
+  }
+ ],
+ "TGD8-Well-completions-10": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What natural gas value is used to estimate savings from reduced emission completions?",
+   "answer": "$3/MMBtu.",
+   "evidence": "The savings associated with the additional gas captured to the sales line can be estimated based on a natural gas value of $3/MMBtu."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Which variables determine how much gas can be recovered from reduced emission completions?",
+   "answer": "Reservoir pressure, production rate, amount of fluids lifted and total completion time.",
+   "evidence": "The amount of gas that can be recovered from RECs varies widely based on several different variables (i.e., reservoir pressure, production rate, amount of fluids lifted, and total completion time)."
+  }
+ ],
+ "TGD9-Casinghead-venting-02": [
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does OGMP Table 9.1 classify casinghead gas vented directly to the atmosphere?",
+   "answer": "Unmitigated.",
+   "evidence": "Casinghead gas is vented directly to the atmosphere, either continuously or periodically to relieve pressure build-up. Exhibit; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option A for casinghead gas?",
+   "answer": "Recovery by a wellhead compressor or vapor recovery unit (VRU) and routing to sales or on-site use.",
+   "evidence": "Casinghead gas is recovered by a wellhead compressor/vapor recovery unit (VRU) and routed to sales or for on-site use. Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION A)."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option B for casinghead gas?",
+   "answer": "Routing casinghead gas to tanks with new or existing VRU systems and then to sales or on-site use.",
+   "evidence": "Casinghead gas is routed to tanks with new or existing VRU systems and routed to sales or for on-site use.; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION B)."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option C for casinghead gas?",
+   "answer": "Routing casinghead gas to a flare.",
+   "evidence": "Casinghead gas is routed to a flare. 2 Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION C)."
+  }
+ ]
+}

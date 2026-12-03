@@ -6,10 +6,14 @@ the model answers from what it learned.
 
 ## Status
 
-The project is being rebuilt with a new extraction method (issue #1). Done: Docling for text, footnotes and tables,
-plus a text description of every figure, exhibit and picture-only equation (`data/chunks.jsonl`: 271 chunks).
-Next: regenerate the QA pairs from these chunks, then retrain and evaluate. `data/qa*/` and `outputs_v2/` do not exist
-yet in this version.
+The project is being rebuilt with a new extraction method (issue #1). Done: Docling extraction (269 chunks) and a
+new QA dataset of **5,026 rows** (text, tables, diagrams, photos, equations): 1,122 distinct question/answer pairs
+(written in chat, each checked against its source chunk) plus 3,904 rewordings of the questions.
+Split by pair (`scripts/split_final.py`), a question and its rewordings always in the same split: train 3,489 (69.4%),
+validation 1,019 (20.3%), test 518 (10.3%) in `data/qa/{train,val,test}.jsonl`. Every validation/test pair shares its
+source chunk with a training pair. Limits: only 1,122 distinct questions (the test set is about 126 distinct questions,
+so scores have wide error bars), and rewordings come from a 1.7B model, so they are shallow.
+Next: retrain on these files and evaluate.
 
 The previous version, with its data and results (fine-tuned model 32 / 14 / 24 correct / partial / wrong on 70
 reworded test questions, base model 0 / 4 / 66), is kept at git tag `v2-final`

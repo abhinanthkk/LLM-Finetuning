@@ -43,7 +43,7 @@ def drop_header_marker(h):
     """Footnote marks in a header: 'Service a' -> 'Service', 'EF (scf) b' -> 'EF (scf)', 'Factor A' / 'Factor 7' -> 'Factor'."""
     h = re.sub(r"\s+[a-c](?=\s|$)", "", h)
     h = re.sub(r"(?<=[a-z])\s+(?:[A-C]|\d{1,2})(?=\s*\()", "", h)          # 'Factor A (scm/h)' -> 'Factor (scm/h)'
-    return re.sub(r"(?<=[a-z)])\s+(?:[A-C]|\d{1,2})$", "", h).strip()
+    return re.sub(r"(?<=[a-z)])\s+[A-C]$", "", h).strip()                    # a trailing number is kept: it can be a real column value
 
 
 def table_sentences(rows, header, caption, state=None):
@@ -313,6 +313,7 @@ assert tidy_caption("Table 1.5: High-Bleed Pneumatic Devices 37") == "Table 1.5:
 assert tidy_caption("Table 4.3:Typical Costs") == "Table 4.3: Typical Costs"
 assert tidy_caption("Table 4.2: Default Factors for Rod Packing A,B,C") == "Table 4.2: Default Factors for Rod Packing"
 assert drop_header_marker("Methane Emission Factor A (scm/h)") == "Methane Emission Factor (scm/h)" and drop_header_marker("Service a") == "Service"
+assert drop_header_marker("Leak Definition (g/h) a 3") == "Leak Definition (g/h) 3"           # thresholds stay
 assert drop_header_marker("EF (scf THC/h/source) b") == "EF (scf THC/h/source)" and drop_header_marker("Methane Emissions Factor 14 (scf)") == "Methane Emissions Factor (scf)"
 assert doc_title("CCAC OGMP - Technical Guidance Document Number 5 Glycol Dehydrators Modified: April 2017") == "Number 5: Glycol Dehydrators"
 assert doc_title("APPENDIX A: CONDUCTING EMISSIONS SURVEYS, INCLUDING EMISSION DETECTION AND QUANTIFICATION EQUIPMENT May 2017") == (

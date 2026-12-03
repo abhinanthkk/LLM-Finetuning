@@ -1,0 +1,277 @@
+{
+ "Appendix-A-23": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What is the maximum leak rate measurement capacity of the high volume sampler?",
+   "answer": "14 m3 per hour (480 ft3 per hour).",
+   "evidence": "at a maximum leak rate measurement capacity of 14 m 3 per hour (480 ft 3 per hour)."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How often is calibration of the high volume sampler recommended?",
+   "answer": "Every 30 days, with a log created each time.",
+   "evidence": "Calibration is recommended every 30 days and a log created each time the equipment is calibrated."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "Which calibration gas concentrations are recommended for the high volume sampler when measuring methane-rich emissions?",
+   "answer": "2.5 percent methane in air and 100 percent methane samples.",
+   "evidence": "recommends calibration gas concentrations of 2.5 percent methane in air and 100 percent methane samples."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Does the high volume sampler distinguish methane from heavier hydrocarbons?",
+   "answer": "No; its detectors do not distinguish methane from heavier hydrocarbons such as ethane and propane, so they read any hydrocarbon leak as an equivalent amount of methane.",
+   "evidence": "The sample and background hydrocarbon detectors in the High volume sampler do not distinguish between methane and heavier hydrocarbons (e.g. ethane, propane, etc), and therefore read any hydrocarbon leak in terms of equivalent amount of methane"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does increasing the sampling rate of a high volume sampler generally improve?",
+   "answer": "Leak capture efficiency, though care is needed to avoid increased dilution with ambient air.",
+   "evidence": "Increasing the sampling rate generally improves the leak capture efficiency; however, care should be taken to ensure against increased dilution of the emissions with ambient air."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-01": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why do pneumatic controllers collectively comprise a major source of methane emissions?",
+   "answer": "Because millions of pneumatic controllers are used in the oil and gas industry worldwide.",
+   "evidence": "Because millions of pneumatic controllers are used in the oil and gas industry worldwide, they collectively comprise a major source of methane emissions."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What are natural gas powered pumps used for in oil and gas facilities?",
+   "answer": "Injecting chemicals and other purposes.",
+   "evidence": "In addition, there are natural gas-powered pumps used for injecting chemicals and other purposes."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why do some oil and gas facilities power controllers with pressurized natural gas?",
+   "answer": "At remote production, gathering and gas transmission facilities, compressed air or electricity may not be available and economical.",
+   "evidence": "At remote production, gathering, and gas transmission facilities, compressed air or electricity may not be available and economical. In such cases, operators may use the available inherent energy of pressurized natural gas to power these devices."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What do chemical injection pumps inject into wells and pipelines?",
+   "answer": "Methanol and other chemicals.",
+   "evidence": "These pumps inject methanol and other chemicals into wells and pipelines, and are vital to the production process."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why is methanol injected into pipelines?",
+   "answer": "It prevents crystalline methane hydrate formation that can lead to blockages in pipelines.",
+   "evidence": "methanol prevents crystalline methane hydrate formation that can lead to blockages in pipelines."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-10": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why should manufacturer bleed rate estimates for pneumatic controllers be used with caution?",
+   "answer": "Experience suggests that manufacturers' bleed rates are understated.",
+   "evidence": "Experience suggests that manufacturers' bleed rates are understated, so measurement data should be used when the data can be acquired."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which Natural Gas STAR document lists manufacturer bleed rates in its Appendix A?",
+   "answer": "Options for Reducing Methane Emissions from Pneumatic Devices in the Natural Gas Industry.",
+   "evidence": "Appendix A in the Natural Gas STAR technical document \"Options for Reducing Methane Emissions from Pneumatic Devices in the Natural Gas Industry\""
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which EPA regulation section is cited for monitoring and QA/QC requirements for pneumatic device quantification?",
+   "answer": "40 CFR 98.234(c) and 98.234(d) (Subpart W, Section 98.234).",
+   "evidence": "Monitoring and QA/QC requirements, 40 CFR 98.234(c) and 98.234(d)."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-31": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the default methane emission factor for unmitigated diaphragm pneumatic pumps in oil and gas production, per OGMP Table 1.3?",
+   "answer": "0.53 scm/hour/pump (18.58 scf/hour/pump).",
+   "evidence": "Pneumatic pumps - Diaphragm (\"Unmitigated\"); Methane Emission Factor (scm/hour/pump): 0.53; Methane Emission Factor (scf/hour/pump): 18.58."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the default methane emission factor for unmitigated piston pneumatic pumps in Table 1.3?",
+   "answer": "0.06 scm/hour/pump (2.03 scf/hour/pump).",
+   "evidence": "Pneumatic pumps - Piston (\"Unmitigated\"); Methane Emission Factor (scm/hour/pump): 0.06; Methane Emission Factor (scf/hour/pump): 2.03."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the default methane emission factor for a solar, electric or instrument air pump in Table 1.3?",
+   "answer": "0.0 scm/hour/pump (0.0 scf/hour/pump), because it is mitigated.",
+   "evidence": "Solar, electric, or instrument air pump (\"Mitigated\"); Methane Emission Factor (scm/hour/pump): 0.0; Methane Emission Factor (scf/hour/pump): 0.0."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which EPA/GRI volume is the data source for the Table 1.3 pneumatic pump emission factors?",
+   "answer": "Methane Emissions from the Natural Gas Industry, Volume 13: Chemical Injection Pumps (June 1996).",
+   "evidence": "Data Source: EPA/GRI. Methane Emissions from the Natural Gas Industry, Volume 13: Chemical Injection Pumps. June 1996."
+  }
+ ],
+ "TGD2-Fugitives-03": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why must Partners' assets undergo directed inspection and maintenance surveys?",
+   "answer": "Because leaks can reappear at any time and are unintended and random.",
+   "evidence": "Because leaks can reappear at any time, 'Partners' operations/assets must undergo directed inspection and maintenance (DI&M) surveys"
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "How soon should leaks be repaired according to the fugitives guidance?",
+   "answer": "As soon as feasible, for example on the spot or during the next planned maintenance shutdown.",
+   "evidence": "Leaks should be repaired as soon as feasible (e.g., on the spot or during the next planned maintenance shutdown)."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does Table 2.2 classify an asset that has not implemented a DI&M program?",
+   "answer": "Unmitigated.",
+   "evidence": "Configuration: Asset has not implemented a DI&M program; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "Within what time must leaking components be repaired for a DI&M program to count as mitigated?",
+   "answer": "Within 12 months of identification, unless repair is not cost-effective (e.g. when repair requires a shutdown).",
+   "evidence": "Components found to be leaking are repaired within 12 months of identification, unless repair within this time span is determined to not be cost-effective, e.g. in cases where repair requires a shutdown."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does Table 2.2 classify an asset with a DI&M program whose repairs do not follow the guidance principles?",
+   "answer": "Unmitigated.",
+   "evidence": "The repair of components found to be leaking is not in accordance with the principles described above.; Mitigated or Unmitigated: Unmitigated."
+  }
+ ],
+ "TGD2-Fugitives-10": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What is the final step in a DI&M plan?",
+   "answer": "Developing a survey schedule using the results of the baseline survey.",
+   "evidence": "The final step in a DI&M plan is to develop a survey schedule using the results of the baseline survey to guide future inspection and maintenance protocol."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which elements should an effective DI&M plan include for repair?",
+   "answer": "Best practice guidelines for repair, including incorporation into planned maintenance and documentation/confirmation of repairs.",
+   "evidence": "Best practice guidelines for repair, including incorporation into planned maintenance and documentation/confirmation of repairs."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What should a DI&M plan include about previous inspections?",
+   "answer": "Results and analyses of previous inspection and maintenance efforts that will direct the next DI&M survey.",
+   "evidence": "Results and analyses of previous inspection and maintenance efforts that will direct the next DI&M survey."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why might an internal DI&M team be more efficient than outsourcing?",
+   "answer": "Although it may cost more up front for equipment, Partners can use the equipment over numerous facilities.",
+   "evidence": "Although the latter may initially cost more up front (e.g., to acquire the necessary leak detection and measurement equipment), Partners can achieve greater efficiencies using the equipment over numerous facilities."
+  }
+ ],
+ "TGD2-Fugitives-12": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What capital cost does the fugitives guidance estimate for an internal team's leak screening and measurement equipment?",
+   "answer": "Approximately $105,000.",
+   "evidence": "approximately $105,000, based on an estimated cost of $85,000 for FLIR Model GF320 infrared camera"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What does the FLIR Model GF320 infrared camera cost in the fugitives guidance estimate?",
+   "answer": "$85,000.",
+   "evidence": "an estimated cost of $85,000 for FLIR Model GF320 infrared camera"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How many components can a small gas processing facility contain, and a large one?",
+   "answer": "About 14,200 for a small facility and about 56,400 for a large facility.",
+   "evidence": "a small gas processing facility can contain approximately 14,200 components while a large processing facility might contain approximately 56,400 components."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How many components did the model onshore wellsite have?",
+   "answer": "468 components.",
+   "evidence": "A model onshore wellsite had 468 components."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What labor rate does the DI&M cost example use?",
+   "answer": "$30.46/hour.",
+   "evidence": "at a labor rate of $30.46/hour"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What is the estimated labor cost range for facility screening and measurement?",
+   "answer": "$1,200 (small processing plant) to $2,400 (large processing plant).",
+   "evidence": "the estimated cost range for facility screening and measurement labor is $1,200 (small processing plant) to $2,400 (large processing plant)."
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-09": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "By how much can emissions be reduced if wet seal degassing emissions are recovered at intermediate pressure?",
+   "answer": "By an estimated 95 percent.",
+   "evidence": "Partners can reduce their emissions by an estimated 95 percent if degassing emissions are recovered at intermediate pressure and routed for other uses."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What share of unmitigated emissions does a mitigated centrifugal compressor with degassing recovery emit?",
+   "answer": "5 percent.",
+   "evidence": "the estimated methane emissions for a \"mitigated\" centrifugal compressor with degassing recovery will be 5 percent of the unmitigated volume of emissions."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What does a wet seal degassing recovery system cost per wet seal compressor?",
+   "answer": "Approximately $33,000.",
+   "evidence": "equipment and installation costs for this technology are estimated to be approximately $33,000 per wet seal compressor."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What is the total installation and equipment cost for a four-compressor station?",
+   "answer": "Approximately $90,000.",
+   "evidence": "In a facility with four centrifugal compressors, the total installation and equipment cost is approximately $90,000."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What seal and demisting assumptions does the $33,000 estimate use?",
+   "answer": "Two seals per centrifugal compressor and two stages of demisting (for routing to a high-quality gas line).",
+   "evidence": "Assuming two seals per centrifugal compressor and two stages of demisting (for routing to a high-quality gas line)"
+  }
+ ]
+}

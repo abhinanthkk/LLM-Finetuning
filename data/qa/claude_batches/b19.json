@@ -1,0 +1,221 @@
+{
+ "Appendix-A-fig-exhibitH-p19": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit H show?",
+   "answer": "Hot wire and vane anemometers.",
+   "evidence": "Hot wire and vane anemometers."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the first photo in Appendix A Exhibit H show?",
+   "answer": "A hand-held red hot wire meter with its probe pushed into a hole in a vertical pipe.",
+   "evidence": "A photo shows a hand-held red hot wire meter with its probe pushed into a hole in a vertical pipe."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the second photo in Appendix A Exhibit H show?",
+   "answer": "A worker in an orange lift basket holding an anemometer against openings in a building wall.",
+   "evidence": "A second photo shows a worker in an orange lift basket holding an anemometer against openings in a building wall."
+  },
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does the picture labelled Vane Anemometer in Appendix A Exhibit H show?",
+   "answer": "A hand-held display unit connected by a coiled cable to a probe with a spinning vane.",
+   "evidence": "A picture labelled Vane Anemometer shows a hand-held display unit connected by a coiled cable to a probe with a spinning vane."
+  }
+ ],
+ "Appendix-A-fig-exhibitI-p20": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit I show?",
+   "answer": "A turbine meter.",
+   "evidence": "Turbine meter. A picture labelled Turbine Meter shows the meter, a round body with a small turbine inside and a display housing with a red ring on top."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "How is the turbine meter built, according to the Appendix A Exhibit I picture?",
+   "answer": "A round body with a small turbine inside and a display housing with a red ring on top.",
+   "evidence": "shows the meter, a round body with a small turbine inside and a display housing with a red ring on top"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Where is the turbine meter fitted in the Appendix A Exhibit I photo?",
+   "answer": "To a vent pipe on the roof of a tank, next to a flanged opening.",
+   "evidence": "A photo shows the same kind of meter fitted to a vent pipe on the roof of a tank, next to a flanged opening."
+  }
+ ],
+ "Appendix-A-fig-exhibitJ-p20": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit J show?",
+   "answer": "Acoustic detection for through valve leak: the mounting hardware of an ultrasonic meter.",
+   "evidence": "Acoustic detection for through valve leak. A picture labelled Ultrasonic Meter shows the mounting hardware for the meter"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What is included in the mounting hardware of the ultrasonic meter in Appendix A Exhibit J?",
+   "answer": "Two frames with long threaded rods and clamp blocks, and two pairs of black clamp blocks with threaded rods.",
+   "evidence": "two frames with long threaded rods and clamp blocks, and two pairs of black clamp blocks with threaded rods, laid out on a table"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "How is the ultrasonic meter hardware shown in Appendix A Exhibit J?",
+   "answer": "Laid out on a table.",
+   "evidence": "laid out on a table"
+  }
+ ],
+ "TGD2-Fugitives-fig-calibratedventbag-p18": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does the calibrated vent bag picture in the OGMP fugitives guidance show?",
+   "answer": "A worker holding a pink inflatable bag over the end of a vent pipe fitted with an orange cone to collect the gas.",
+   "evidence": "A worker in a hard hat, ear defenders and a safety harness holds a pink inflatable bag over the end of a vent pipe fitted with an orange cone, to collect the gas from the vent."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What is fitted to the vent pipe in the fugitives guidance calibrated vent bag picture?",
+   "answer": "An orange cone.",
+   "evidence": "a vent pipe fitted with an orange cone"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What colour is the inflatable bag in the fugitives guidance calibrated vent bag picture?",
+   "answer": "Pink.",
+   "evidence": "holds a pink inflatable bag"
+  }
+ ],
+ "TGD2-Fugitives-fig-turbinemeter-p18": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does the turbine meter with totalizer picture in the OGMP fugitives guidance show?",
+   "answer": "A round body with a small turbine inside and a display housing with a red ring on top.",
+   "evidence": "A picture labelled Turbine Meter shows the meter, a round body with a small turbine inside and a display housing with a red ring on top."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Where is the turbine meter with totalizer fitted in the fugitives guidance photo?",
+   "answer": "To a vent pipe on the roof of a tank, next to a flanged opening.",
+   "evidence": "A photo shows the same kind of meter fitted to a vent pipe on the roof of a tank, next to a flanged opening."
+  }
+ ],
+ "TGD2-Fugitives-fig-acousticdetection-p19": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does the acoustic detection device picture for through valve leaks show in the OGMP fugitives guidance?",
+   "answer": "The mounting hardware of an ultrasonic meter.",
+   "evidence": "A picture labelled Ultrasonic Meter shows the mounting hardware for the meter"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the mounting hardware of the ultrasonic meter include in the fugitives guidance picture?",
+   "answer": "Two frames with long threaded rods and clamp blocks, and two pairs of black clamp blocks with threaded rods.",
+   "evidence": "two frames with long threaded rods and clamp blocks, and two pairs of black clamp blocks with threaded rods, laid out on a table"
+  }
+ ],
+ "TGD7-Liquids-unloading-fig-equation-p6": [
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What does the plunger lift unloading calculation in the OGMP liquids unloading guidance calculate?",
+   "answer": "E_s, the annual natural gas emissions of a sub-basin in standard cubic feet.",
+   "evidence": "an equation for E_s, the annual natural gas emissions of a sub-basin in standard cubic feet"
+  },
+  {
+   "type": "lookup",
+   "kind": "equation",
+   "question": "What is the full plunger lift unloading emissions equation?",
+   "answer": "E_s = sum over p = 1 to W of [ V_p x ( (0.37 x 10^-3) x TD_p^2 x WD_p x SP_p ) + sum over q = 1 to V_p of ( SFR_p x ( HR_p,q - 0.5 ) x Z_p,q ) ].",
+   "evidence": "E_s = sum over p = 1 to W of [ V_p x ( (0.37 x 10^-3) x TD_p^2 x WD_p x SP_p ) + sum over q = 1 to V_p of ( SFR_p x ( HR_p,q - 0.5 ) x Z_p,q ) ]"
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What do W and V_p stand for in the plunger lift unloading calculation?",
+   "answer": "W is the number of wells with plunger lift assist and V_p the number of unloading events of well p.",
+   "evidence": "W is the number of wells with plunger lift assist, V_p the number of unloading events of well p"
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What are TD_p and WD_p in the plunger lift unloading equation?",
+   "answer": "TD_p is the tubing internal diameter in inches and WD_p the tubing depth to the plunger bumper in feet.",
+   "evidence": "TD_p its tubing internal diameter in inches, WD_p its tubing depth to the plunger bumper in feet"
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What are SP_p and SFR_p in the plunger lift unloading equation?",
+   "answer": "SP_p is the flow-line pressure in psia and SFR_p the average flow-line gas rate in scf/h.",
+   "evidence": "SP_p its flow-line pressure in psia, SFR_p its average flow-line gas rate in scf/h"
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What is HR_p,q in the plunger lift unloading equation?",
+   "answer": "The hours the well was left open to the atmosphere during unloading event q.",
+   "evidence": "HR_p,q the hours it was left open to the atmosphere during unloading event q"
+  },
+  {
+   "type": "quantification",
+   "kind": "equation",
+   "question": "When is Z_p,q equal to 0 or 1 in the plunger lift unloading equation?",
+   "answer": "Z_p,q is 0 if HR_p,q is less than 0.5 and 1 if it is 0.5 or more.",
+   "evidence": "Z_p,q is 0 if HR_p,q is less than 0.5 and 1 if it is 0.5 or more"
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What does the value 0.5 represent in the plunger lift unloading calculation?",
+   "answer": "The hours for an average well to blow down the tubing volume at flow-line pressure.",
+   "evidence": "The 0.5 is the hours for an average well to blow down the tubing volume at flow-line pressure."
+  }
+ ],
+ "TGD4-Reciprocating-Compressors-fig-equation-p8": [
+  {
+   "type": "lookup",
+   "kind": "equation",
+   "question": "What is the discount factor equation in the OGMP reciprocating compressors guidance?",
+   "answer": "DF = i(1 + i)^n / ( (1 + i)^n - 1 ).",
+   "evidence": "The discount factor equation: DF = i(1 + i)^n / ( (1 + i)^n - 1 )."
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What is the discount factor term used for in the reciprocating compressors economic analysis?",
+   "answer": "Capital recovery for equal annual revenues.",
+   "evidence": "The discount factor term is used for capital recovery for equal annual revenues."
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What does i stand for in the discount factor equation of the reciprocating compressors guidance?",
+   "answer": "The discount rate or Partner hurdle rate, expressed as a decimal.",
+   "evidence": "i is the discount rate or Partner hurdle rate (expressed as a decimal)"
+  },
+  {
+   "type": "definition",
+   "kind": "equation",
+   "question": "What does n stand for in the discount factor equation?",
+   "answer": "The payback period selected.",
+   "evidence": "n is the payback period selected"
+  }
+ ]
+}

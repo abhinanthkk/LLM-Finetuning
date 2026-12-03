@@ -240,8 +240,10 @@ def wants_llm(chunk):
 
 
 def n_pairs(chunk):
-    """How many pairs to ask for: 3 for a short passage, 5 for a longer one."""
-    return 3 if len(prose_of(chunk).split()) < 200 else 5
+    """How many pairs a chunk should have: one per about 60 tokens (at least 3), 8 for a figure and 4 for an equation."""
+    if "-fig-equation-" in chunk["id"]:
+        return 4
+    return 8 if "-fig-" in chunk["id"] else max(3, round(chunk["n_tokens"] / 60))
 
 
 def fill_cache(client, model, chunks, per_call):
@@ -296,7 +298,7 @@ def cached_llm_pairs(chunks, drops):
         by_doc.setdefault(c["doc"], []).append((c, norm(c["text"])))
     out, seen = [], set()
     for f in sorted(CACHE.glob("*.json")):
-        doc = re.sub(r"-\d+$", "", f.stem)
+        doc = next((d for d in by_doc if f.stem.startswith(d)), "")       # file names start with the document id
         try:
             items = parse_json_array(f.read_text(encoding="utf-8"))
         except (ValueError, json.JSONDecodeError):
@@ -313,7 +315,7 @@ def cached_llm_pairs(chunks, drops):
                 continue
             seen.add(norm(p["question"]))
             out.append({"chunk_id": home["id"], "doc": home["doc"], "section": home["section"], "type": p["type"],
-                        "source": "llm", "generator": p.get("generator", "gemini"),
+                        "source": "llm", "generator": p.get("generator", "gemini"), "kind": p.get("kind"),
                         "question": p["question"].strip(), "answer": p["answer"].strip(),
                         "evidence": p["evidence"].strip()})
     covered = {p["chunk_id"] for p in out}
@@ -339,6 +341,21 @@ def self_check():
     assert check_pair(dict(ok, evidence="Leaker Emission Factor (scf/hour/component): 4.9"), line) is None
     assert check_pair(dict(ok, evidence="Valve; Leaker"), line) == "answer number not in evidence"
     assert check_pair(dict(ok, evidence="not in the text"), line) == "evidence not verbatim in chunk"
+
+
+def kind_of(pair, chunk):
+    """What the pair is about: 'table' (a table row), 'equation', 'diagram' or 'photo' (a figure), or 'text'."""
+    if pair.get("kind") in ("diagram", "photo", "equation", "text", "table"):
+        return pair["kind"]                                            # a pair written for a figure says what it is about
+    if pair["source"] == "template" or pair["evidence"].startswith("Table "):
+        return "table"
+    if "-fig-equation-" in chunk["id"]:
+        return "equation"
+    m = re.match(r"(.+)-fig-(.+)-p(\d+)$", chunk["id"])
+    if m:
+        figs = json.loads((ROOT / "data/figures/descriptions.json").read_text(encoding="utf-8"))
+        return figs.get(f"{m.group(1)}-p{m.group(3)}-{m.group(2)}", {}).get("visual", "diagram")
+    return "text"
 
 
 def main():
@@ -377,7 +394,7 @@ def main():
     for i, c in enumerate(chunks, 1):
         got = [p for p in templates + llm if p["chunk_id"] == c["id"]]
         for j, p in enumerate(got, 1):
-            pairs.append({"id": f"{c['id']}-q{j:02d}", **p})
+            pairs.append({"id": f"{c['id']}-q{j:02d}", **p, "kind": kind_of(p, c)})
         print(f"[{i}/{len(chunks)}] {c['id']}: {len(got)} pairs", flush=True)
 
     out = OUT_DIR / ("qa_raw.jsonl" if not args.limit else "qa_sample.jsonl")

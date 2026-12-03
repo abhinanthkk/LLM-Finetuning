@@ -1,0 +1,128 @@
+{
+ "TGD1-Pneumatic-controls-and-pumps-35": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What average bleed rate does OGMP Table 1.5 give for the Invalco CTU-215 pump at the top of the list?",
+   "answer": "29.78 scm/hr.",
+   "evidence": "Pneumatic Device: Invalco CTU-215; Average Bleed Rate (scm/hr): 29.78; Type: Pump."
+  }
+ ],
+ "TGD2-Fugitives-19": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the leaker emission factor for connectors in gas service at onshore natural gas processing plants (non-compressor components) in Table 2.3?",
+   "answer": "5.71 scf/hour/component.",
+   "evidence": "Component: Connector; Leaker Emission Factor (scf/hour/component): 5.71;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 2.3 leaker emission factor for open-ended lines in gas service at onshore natural gas processing plants?",
+   "answer": "11.27 scf/hour/component.",
+   "evidence": "Component: Open-Ended Line; Leaker Emission Factor (scf/hour/component): 11.27;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 2.3 leaker emission factor for pressure relief valves at onshore natural gas processing plants (gas service)?",
+   "answer": "2.01 scf/hour/component.",
+   "evidence": "Component: Pressure Relief Valve; Leaker Emission Factor (scf/hour/component): 2.01;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 2.3 leaker emission factor for meters at onshore natural gas processing plants (gas service)?",
+   "answer": "2.93 scf/hour/component.",
+   "evidence": "Component: Meter; Leaker Emission Factor (scf/hour/component): 2.93;"
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-04": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How many quantification methodologies does the OGMP recommend for wet seal centrifugal compressor degassing emissions?",
+   "answer": "One of two methodologies.",
+   "evidence": "the CCAC OGMP recommends that Partners use one of the following two quantification methodolo"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How do direct measurements of wet seal degassing become annual methane emissions?",
+   "answer": "The whole gas flow rate is converted to methane using the methane content of the compressed gas and extrapolated over the entire year.",
+   "evidence": "Direct measurements provide a flow rate for whole gas that is then converted to methane emissions using the methane content of the gas being compressed, and then extrapolated over the entire year."
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-14": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "By how much can emissions be reduced if degassing emissions are recovered at atmospheric pressure and routed to a nearby VRU?",
+   "answer": "By 95 percent.",
+   "evidence": "It is estimated that Partners can reduce emissions by 95 percent if degassing emissions are recovered at atmospheric pressure and routed to a nearby VRU."
+  }
+ ],
+ "TGD7-Liquids-unloading-01": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When was OGMP Technical Guidance Document Number 7 on well venting for liquids unloading modified?",
+   "answer": "April 2017.",
+   "evidence": "Technical Guidance Document Number 7: Well Venting for Liquids Unloading Modified: April 2017"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How many main flow regimes normally occur in a gas well?",
+   "answer": "Four: mist flow, annular flow, slug flow and bubble flow.",
+   "evidence": "Four main flow regimes normally occur in a gas well: mist flow, annular flow, slug flow, and bubble flow."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which flow regime is ideal in a gas well?",
+   "answer": "Mist flow, where the gas flows and carries the liquids in mist form.",
+   "evidence": "Mist flow, where the gas flows and carries the liquids in mist form, is ideal."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why does gas production decline over time in non-associated gas wells?",
+   "answer": "The reservoir is depleted.",
+   "evidence": "Over time, gas production naturally declines in non-associated gas wells as the reservoir is depleted."
+  }
+ ],
+ "TGD7-Liquids-unloading-06": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "When is direct measurement feasible for liquids unloading?",
+   "answer": "For manual, intermittent or plunger lift unloading in which venting to the atmosphere occurs from a vent or storage tank.",
+   "evidence": "Direct measurement may be feasible or practical for manual, intermittent, or plunger lift liquids unloading in which venting to the atmosphere occurs from a vent or storage tank."
+  }
+ ],
+ "TGD9-Casinghead-venting-13": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What does routing casinghead gas to a VRU cost, according to the OGMP casinghead gas guidance?",
+   "answer": "Approximately $4,300.",
+   "evidence": "Costs for routing casinghead gas to a VRU would be approximately $4,300."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What additional operating cost does routing casinghead gas to a VRU incur?",
+   "answer": "Approximately $3,400 per year in electricity, at $0.075 per kWh.",
+   "evidence": "reported by Partners to be approximately $3,400 per year (at $0.075 per kWh)"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What VRU operating factor and methane reduction does the casinghead guidance assume?",
+   "answer": "A 95 percent operating factor (5 percent annual downtime) and methane emission reductions of up to 95 percent.",
+   "evidence": "Based on a VRU operating factor of 95 percent (allowing 5 percent annual downtime of the VRU for maintenance), Partners can expect to reduce methane emissions by up to 95 pe"
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+ "TGD2-Fugitives-27": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What are the no-leak emission factors for pumps and compressors at the 3, 6, 30 and 60 g/h leak definitions in OGMP Table 2.7?",
+   "answer": "0.096, 0.13, 0.59 and 0.75 g/h/component.",
+   "evidence": "Component Type: Pumps, Compressors; Emission Factor Type: No-leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 3: 0.096; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 6: 0.13; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 30: 0.59; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 0.75."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What are the leak emission factors for pumps and compressors in Table 2.7?",
+   "answer": "140, 160, 310 and 350 g/h/component at the 3, 6, 30 and 60 g/h leak definitions.",
+   "evidence": "Component Type: Pumps, Compressors; Emission Factor Type: leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 3: 140; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 6: 160; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 30: 310; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 350."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What no-leak emission factor does Table 2.7 give for flanges at the 3 g/h leak definition?",
+   "answer": "0.0026 g/h/component.",
+   "evidence": "Component Type: Flanges; Emission Factor Type: No-leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 3: 0.0026;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What no-leak emission factors does Table 2.7 give for flanges at the 6, 30 and 60 g/h leak definitions?",
+   "answer": "0.0041, 0.01 and 0.014 g/h/component.",
+   "evidence": "Emission Factor (g/h/component) for Specified Leak Definition (g/h) 6: 0.0041; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 30: 0.01; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 0.014."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 2.7 leak emission factor for pumps and compressors at the 60 g/h leak definition?",
+   "answer": "350 g/h/component.",
+   "evidence": "Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 350."
+  }
+ ],
+ "TGD2-Fugitives-28": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What leak emission factors does Table 2.7 give for flanges at the 3, 6, 30 and 60 g/h leak definitions?",
+   "answer": "29, 45, 88 and 120 g/h/component.",
+   "evidence": "Component Type: Flanges; Emission Factor Type: leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 3: 29; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 6: 45; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 30: 88; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 120."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What no-leak emission factors does Table 2.7 give for other components at the 3, 6, 30 and 60 g/h leak definitions?",
+   "answer": "0.007, 0.014, 0.051 and 0.081 g/h/component.",
+   "evidence": "Component Type: Other components; Emission Factor Type: No-leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 3: 0.007; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 6: 0.014; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 30: 0.051; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 0.081."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What leak emission factors does Table 2.7 give for other components?",
+   "answer": "56, 75, 150 and 210 g/h/component at the 3, 6, 30 and 60 g/h leak definitions.",
+   "evidence": "Component Type: Other components; Emission Factor Type: leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 3: 56; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 6: 75; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 30: 150; Emission Factor (g/h/component) for Specified Leak Definition (g/h) 60: 210."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does g/h mean in Table 2.7 and which leak definition is it based on?",
+   "answer": "Grams per hour, based on the U.S. EPA definition of a leak being greater than 10,000 ppm by OVA.",
+   "evidence": "a g/h = grams per hour based on the U.S. EPA definition of a \"leak\" being greater than 10,000 ppm by OVA."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What are the no-leak emission factors in Table 2.7 based on?",
+   "answer": "Averages of measured leaks less than 10,000 ppm.",
+   "evidence": "No-leak factors are averages of measured leaks less than 10,000 ppm."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "Which factors should be used to quantify a leak that can be seen with a gas imaging camera?",
+   "answer": "The leak factors.",
+   "evidence": "If a leak can be seen with a gas imaging camera, it should be quantified with \"leak\" factors."
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-03": [
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does OGMP Table 5.1 classify a dehydrator with no flash tank separator whose regenerator vents go to the atmosphere?",
+   "answer": "Unmitigated.",
+   "evidence": "Dehydrator does not have a flash tank separator and regenerator vents are routed to the atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does Table 5.1 classify a dehydrator with a flash tank separator that vents to atmosphere?",
+   "answer": "Unmitigated.",
+   "evidence": "Dehydrator has a flash tank separator that vents to atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "Why is a glycol dehydrator that uses stripping gas in the regenerator unmitigated in Table 5.1?",
+   "answer": "Because the natural gas stripping gas vents with the steam and other gases to the atmosphere.",
+   "evidence": "Dehydrator uses stripping gas (natural gas) in the regenerator that vents with the steam and other gases to the atmosphere.; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option A for glycol dehydrators?",
+   "answer": "A flash tank separator that directs gas to beneficial use (e.g. fuel gas, low-pressure sales line, compressor suction) or a control device such as a flare, with no stripping gas and regenerator vents to the atmosphere.",
+   "evidence": "Dehydrator has a flash tank separator that directs gas to beneficial use (e.g., fuel gas, low-pressure sales line, compressor suction) or control device (e.g. flare); no stripping gas is used in the regenerator and regenerator vents are routed to the atmosphere."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option B(a) for glycol dehydrators?",
+   "answer": "Routing all dehydrator system vents to a flare, VRU or other beneficial use.",
+   "evidence": "Dehydrator system has all vents routed to a flare 2 , VRU, or other beneficial use. Exhibit D; Mitigated or Unmitigated: Mitigated"
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option B(b) for glycol dehydrators?",
+   "answer": "An electric circulation pump with no stripping gas, venting to the atmosphere, which eliminates most of the methane, VOC and HAP emissions.",
+   "evidence": "Dehydrator has an electric circulation pump and uses no stripping gas (which will eliminate most of the methane, VOC and HAP emissions), and vents to the atmosphere. Exhibit E;"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does footnote A in Table 5.1 mean?",
+   "answer": "Expected emissions levels considering the mitigation option is in place and functioning properly (e.g. the flare is not extinguished).",
+   "evidence": "A Expected emissions levels considering mitigation option is in place and functioning properly (e.g., flare is not extinguished, etc.)."
+  }
+ ],
+ "TGD6-Storage-Tanks-03": [
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How are tank vapors emitted in the unmitigated configuration of OGMP Table 6.1?",
+   "answer": "Through an open vent, unlit flare and/or openings in the fixed roof (e.g. open thief hatch, cracks or corrosion in the roof, weighted pressure/vacuum relief valve).",
+   "evidence": "Tank vapors are emitted to the atmosphere via routing through an open vent, unlit flare 2 , and/or through openings in the fixed roof of an oil or condensate production tank (e.g., open/unsealed thief hatch, cracks/corrosion in tank roof, weighted pressure/vacuum relief valve)."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option A for unstabilized hydrocarbon liquid storage tanks?",
+   "answer": "Recovering tank vapors with a Vapor Recovery Unit (VRU) and directing them to productive use (e.g. fuel gas, compressor suction, gas lift).",
+   "evidence": "Tank vapors are recovered by routing to a Vapor Recovery Unit (VRU) system and directing to productive use (e.g., fuel gas, compressor suction, gas lift)."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option B for storage tanks in Table 6.1?",
+   "answer": "Installing stabilization towers ahead of the tanks to reduce the entrained gas and flash gas emitted from the tanks.",
+   "evidence": "Stabilization towers are installed ahead of tanks to reduce the amount of entrained gas and flash gas emitted from the tank(s).; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low B or no emissions) (OPTION B)."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option C for unstabilized hydrocarbon liquid storage tanks?",
+   "answer": "Routing tank vapors to a flare or combustion device.",
+   "evidence": "Tank vapors are routed to a flare/combustion device.; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low B or no emissions) (OPTION C)."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "When are hydrocarbon liquids considered stabilized in the storage tanks guidance?",
+   "answer": "When they are withdrawn from an atmospheric pressure storage tank or vessel, or from a vapor stripping tower, and the volatile gases are expelled.",
+   "evidence": "Hydrocarbon liquids withdrawn from an atmospheric pressure storage tank or vessel, or from a vapor stripping tower, are considered stabilized (i.e. volatile gases are expelled)."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does the word flare refer to in the OGMP storage tanks guidance?",
+   "answer": "Vertical combustion devices using an open or enclosed flame.",
+   "evidence": "2 \"Flare\" in this document refers to vertical combustion devices using an open or enclosed flame."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why is a floating roof tank for stabilized oil not a core source?",
+   "answer": "It is not considered to be a significant source of methane emissions.",
+   "evidence": "Stabilized oil can be stored in a floating roof tank, which is not considered to be a significant source of methane emissions and is therefore not considered to be a core source."
+  }
+ ],
+ "TGD7-Liquids-unloading-04": [
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does OGMP Table 7.1 classify manual liquids unloading with atmospheric venting?",
+   "answer": "Unmitigated (for example the separator is bypassed and gas vented from an atmospheric tank).",
+   "evidence": "Manual liquids unloading is conducted with atmospheric venting (e.g., separator is bypassed and gas vented from atmospheric tank). Exhibit; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does Table 7.1 classify manual liquids unloading without atmospheric venting?",
+   "answer": "Mitigated, with gas from the separator going to sales.",
+   "evidence": "Manual liquids unloading is conducted without atmospheric venting (gas from separator going to sales).; Mitigated or Unmitigated: Mitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "When is automated liquids unloading with atmospheric venting considered mitigated in Table 7.1?",
+   "answer": "When the operator has optimized the intermittent venting so the vented emissions are substantially less than manual liquids unloading venting.",
+   "evidence": "Automated liquids unloading is conducted with atmospheric venting but operator has optimized the intermittent venting such that the vented emissions are substantially less than manual liquids unloading venting."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What are Options A and B for abating manual liquids unloading in Table 7.1?",
+   "answer": "Option A: foaming agents, soap strings and surfactants; Option B: velocity tubing/strings.",
+   "evidence": "Foaming agents, soap strings, and surfactants (Option A); and velocity tubing/strings (Option B) are used to abate or substantially minimize manual liquid unloading events."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Option C for well liquids unloading in Table 7.1?",
+   "answer": "Plunger lift for liquids unloading without atmospheric venting, with gas going to sales and liquids to storage.",
+   "evidence": "Plunger lift is used for liquids unloading without atmospheric venting (gas going to sales and liquids to storage) (Option C)."
+  }
+ ],
+ "TGD2-Fugitives-01": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When was the OGMP Technical Guidance Document Number 2 on fugitive component and equipment leaks modified?",
+   "answer": "March 2017.",
+   "evidence": "Technical Guidance Document Number 2: Fugitive Component and Equipment Leaks Modified: March 2017"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Where do pump leaks typically occur according to OGMP Table 2.1?",
+   "answer": "At the drive shaft seal.",
+   "evidence": "Process Equipment/Component, Exhibit: Pumps; Common Source/Reason for Leak(s): Typically occur at the drive shaft seal.."
+  },
+  {
+   "type": "why",
+   "kind": "table",
+   "question": "What commonly causes valve leaks according to Table 2.1?",
+   "answer": "Deterioration of the valve stem packing, grease packing or rubber O-ring at the stem seal.",
+   "evidence": "Commonly occur at the stem seal of the valve and are commonly caused by a deterioration of the valve stem packing, grease packing, or rubber O-ring."
+  },
+  {
+   "type": "why",
+   "kind": "table",
+   "question": "What usually causes connector and flange leaks?",
+   "answer": "Gasket failure and improperly torqued bolts on flanges.",
+   "evidence": "Usually caused from gasket failure and improperly torqued bolts on flanges."
+  },
+  {
+   "type": "why",
+   "kind": "table",
+   "question": "What typically causes a sampling connection leak?",
+   "answer": "A through-valve leak at the outlet of the sampling valve caused by fouling, corrosion or over-torqueing.",
+   "evidence": "Typically a through-valve leak at the outlet of the sampling valve caused by fouling, corrosion, or over- torqueing."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Where are leaks from compressor seals covered in the OGMP guidance?",
+   "answer": "In TGD 3 Centrifugal Compressors with Wet (Oil) Seals and TGD 4 Reciprocating Compressors.",
+   "evidence": "2 Leaks from compressor seals fall under the compressor-related source described in TGD 3 Centrifugal Compressors with Wet (Oil) Seals and TGD 4 Reciprocating Compressors."
+  }
+ ],
+ "TGD2-Fugitives-02": [
+  {
+   "type": "why",
+   "kind": "table",
+   "question": "Why do all compressors periodically develop leaks around gaskets, flanges, valves and connectors?",
+   "answer": "Because the unit commonly experiences vibrations and temperature/pressure fluctuations.",
+   "evidence": "All compressors, centrifugal and reciprocating, periodically develop leaks around gaskets, flanges, valves, and connectors as the unit commonly experiences vibrations and temperature/pressure fluctuations."
+  },
+  {
+   "type": "why",
+   "kind": "table",
+   "question": "When do leaks usually occur in pressure relief devices that vent to the atmosphere?",
+   "answer": "If the valve plug is not seated properly, operates too close to the set point, or the seal is worn, damaged or fouled with process debris.",
+   "evidence": "Usually occur if the valve plug is not seated properly, is operating too close to the set point, or if the seal is worn, damaged, or fouled with process debris."
+  },
+  {
+   "type": "why",
+   "kind": "table",
+   "question": "Where can leaks from rupture disks occur?",
+   "answer": "Around the disk gasket if the gasket is not properly installed.",
+   "evidence": "Leaks from rupture disks can occur around the disk gasket if the gasket is not properly installed."
+  },
+  {
+   "type": "why",
+   "kind": "table",
+   "question": "What causes open-ended line leaks?",
+   "answer": "Through-valve leakage of a shut-off valve that vents or drains process equipment through a line open to the atmosphere, often because the valve is not closed tightly or debris fouls the valve seat.",
+   "evidence": "Occur from through-valve leakage of a shut-off valve that vents or drains process equipment through a line open to the atmosphere. It is often caused by the valve not being closed tightly or debris fouling the valve seat."
+  },
+  {
+   "type": "why",
+   "kind": "table",
+   "question": "What causes scrubber dump valve emissions?",
+   "answer": "Gas leaking through a dump valve that is not tightly closed.",
+   "evidence": "Gas/liquid separator and compressor scrubber dump valve emissions result from gas that is leaking through a dump valve that is not tightly closed"
+  }
+ ],
+ "TGD2-Fugitives-23": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What correlation equation does OGMP Table 2.5 give for valves, all services?",
+   "answer": "2.29E-06 x (SV) 0.746.",
+   "evidence": "Source: Valves; Service: All; Equation: 2.29E-06 x (SV) 0.746;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What are the pegged values at 10,000 ppm and 100,000 ppm for valves in Table 2.5?",
+   "answer": "0.064 at 10,000 ppm and 0.140 at 100,000 ppm.",
+   "evidence": "Equation: 2.29E-06 x (SV) 0.746; Pegged Value 10,000 ppm: 0.064; Pegged Value 100,000 ppm: 0.140;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the default zero emission rate in scf/hr/source for valves in Table 2.5?",
+   "answer": "3.06E-04.",
+   "evidence": "Default Zero Emission Rates scf/hr/source: 3.06E-04; Default Zero Emission Rates scm/hr/source: 8.67E-06."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What correlation equation does Table 2.5 give for pump seals?",
+   "answer": "5.03E-05 x (SV) 0.610.",
+   "evidence": "Source: Pump Seals; Service: All; Equation: 5.03E-05 x (SV) 0.610;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What are the pegged values at 10,000 ppm and 100,000 ppm for pump seals in Table 2.5?",
+   "answer": "0.074 at 10,000 ppm and 0.160 at 100,000 ppm.",
+   "evidence": "Pegged Value 10,000 ppm: 0.074; Pegged Value 100,000 ppm: 0.160;"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does THC stand for in the fugitives guidance?",
+   "answer": "Total hydrocarbons.",
+   "evidence": "b THC = total hydrocarbons"
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-10": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the capital cost of seal oil gas disengagement vessels for one centrifugal compressor in OGMP Table 3.3?",
+   "answer": "$19,000 ($2011).",
+   "evidence": "Equipment: Seal Oil Gas Disengagement Vessels; One Centrifugal Compressor, Capital Cost ($2011): $19,000;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the capital cost of seal oil gas disengagement vessels for the four-compressor station in Table 3.3?",
+   "answer": "$76,000 ($2011).",
+   "evidence": "Centrifugal Compressor (x4) Station, Capital Cost ($2011): $76,000."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the capital cost of a low-quality gas seal oil gas demister in Table 3.3?",
+   "answer": "$9,000 ($2011), for both scenarios.",
+   "evidence": "Equipment: Seal Oil Gas Demister - Low-Quality Gas; One Centrifugal Compressor, Capital Cost ($2011): $9,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $9,000."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the capital cost of a high-quality gas seal oil gas demister in Table 3.3?",
+   "answer": "$5,000 ($2011), for both scenarios.",
+   "evidence": "Equipment: Seal Oil Gas Demister - High-Quality Gas; One Centrifugal Compressor, Capital Cost ($2011): $5,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $5,000."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What are the total capital costs of a wet seal degassing recovery system in Table 3.3?",
+   "answer": "$33,000 for one centrifugal compressor and $90,000 for a four-compressor station ($2011).",
+   "evidence": "Equipment: Total; One Centrifugal Compressor, Capital Cost ($2011): $33,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $90,000."
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-19": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How much do tandem dry seals cost per inch of shaft diameter in the OGMP centrifugal compressors guidance?",
+   "answer": "$10,800 to $13,500 per inch ($4,250 to $5,300 per centimeter).",
+   "evidence": "Tandem dry seals cost $10,800 to $13,500 per inch ($4,250 to $5,300 per centimeter) of shaft diameter."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why do dry seal costs double for beam-type compressors?",
+   "answer": "Beam-type compressors have a seal on each end of the shaft.",
+   "evidence": "These costs will double for the more common beam-type compressors with a seal on each end of the shaft."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What range can ancillary equipment for dry seal systems cost?",
+   "answer": "$40,500 to $135,000.",
+   "evidence": "costs can range from $40,500 to $135,000 for the ancillary equipment."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What does OGMP estimate implementing dry seals costs per compressor?",
+   "answer": "Approximately $324,000 per compressor.",
+   "evidence": "OGMP estimates that costs for implementing dry seals is approximately $324,000 per compressor"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How is the $324,000 dry seal cost per compressor split?",
+   "answer": "$162,000 for two dry seals and $162,000 for engineering and equipment installation.",
+   "evidence": "(including $162,000 in costs for two dry seals per compressor 21 and $162,000 in other costs for engineering and equipment installation)"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "On what basis is the dry seal cost estimate made?",
+   "answer": "Replacing fully functioning wet seals.",
+   "evidence": "based on replacing fully functioning wet seals."
+  }
+ ]
+}

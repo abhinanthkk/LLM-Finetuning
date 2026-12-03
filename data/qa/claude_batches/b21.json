@@ -1,0 +1,266 @@
+{
+ "TGD1-Pneumatic-controls-and-pumps-29": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the default methane emission factor for a high continuous bleed pneumatic controller vent in oil and gas production and gathering & boosting, per OGMP Table 1.2?",
+   "answer": "1.1 scm/hour/device (37.3 scf/hour/device).",
+   "evidence": "High continuous bleed pneumatic controller vents (\"Unmitigated\"); Methane Emission Factor (scm/hour/device): 1.1; Methane Emission Factor (scf/hour/device): 37.3."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 1.2 default methane emission factor for intermittent bleed pneumatic controller vents in oil and gas production and gathering & boosting?",
+   "answer": "0.4 scm/hour/device (13.5 scf/hour/device).",
+   "evidence": "Intermittent bleed pneumatic controller vents; Methane Emission Factor (scm/hour/device): 0.4; Methane Emission Factor (scf/hour/device): 13.5."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 1.2 default methane emission factor for low continuous bleed (mitigated) controller vents in production and gathering & boosting?",
+   "answer": "0.04 scm/hour/device (1.39 scf/hour/device).",
+   "evidence": "Low continuous bleed pneumatic controller vents (\"Mitigated\"); Methane Emission Factor (scm/hour/device): 0.04; Methane Emission Factor (scf/hour/device): 1.39."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 1.2 default methane emission factor for high continuous bleed controller vents in gas transmission & storage?",
+   "answer": "0.5 scm/hour/device (18.20 scf/hour/device).",
+   "evidence": "Gas Transmission & Storage – High continuous bleed pneumatic controller vents (\"Unmitigated\"); Methane Emission Factor (scm/hour/device): 0.5; Methane Emission Factor (scf/hour/device): 18.20."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 1.2 default methane emission factor for low continuous bleed controller vents in gas transmission & storage?",
+   "answer": "0.04 scm/hour/device (1.37 scf/hour/device).",
+   "evidence": "Gas Transmission & Storage – Low continuous bleed pneumatic controller vents (\"Mitigated\"); Methane Emission Factor (scm/hour/device): 0.04; Methane Emission Factor (scf/hour/device): 1.37."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the Table 1.2 default methane emission factor for intermittent bleed controller vents in gas transmission & storage?",
+   "answer": "0.07 scm/hour/device (2.35 scf/hour/device).",
+   "evidence": "Gas Transmission & Storage – Intermittent bleed pneumatic controller vents; Methane Emission Factor (scm/hour/device): 0.07; Methane Emission Factor (scf/hour/device): 2.35."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-34": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "Which Invalco CTU-415 pump average bleed rate of 18.00 scm/hr appears in OGMP Table 1.5?",
+   "answer": "An Invalco CTU-415 pump with an average bleed rate of 18.00 scm/hr.",
+   "evidence": "Pneumatic Device: Invalco CTU-415; Average Bleed Rate (scm/hr): 18.00; Type: Pump."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the average bleed rate of the Invalco CTS-215 pump in Table 1.5?",
+   "answer": "18.54 scm/hr.",
+   "evidence": "Pneumatic Device: Invalco CTS-215; Average Bleed Rate (scm/hr): 18.54; Type: Pump."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What average bleed rate does Table 1.5 give for the Invalco CTU-215 pump?",
+   "answer": "21.06 scm/hr.",
+   "evidence": "Pneumatic Device: Invalco CTU-215; Average Bleed Rate (scm/hr): 21.06; Type: Pump."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "Which Invalco CTU pump entry in Table 1.5 has an average bleed rate of 29.26 scm/hr?",
+   "answer": "An Invalco CTU, of type Pump.",
+   "evidence": "Pneumatic Device: Invalco CTU; Average Bleed Rate (scm/hr): 29.26; Type: Pump."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What device type is listed in Table 1.5 for an Invalco CTU with an average bleed rate of 27.85 scm/hr?",
+   "answer": "Pump.",
+   "evidence": "Pneumatic Device: Invalco CTU; Average Bleed Rate (scm/hr): 27.85; Type: Pump."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What average bleed rate does Table 1.5 list for one Invalco CTU-415 pump, besides 18.00?",
+   "answer": "16.91 scm/hr (another entry is 16.96 scm/hr).",
+   "evidence": "Pneumatic Device: Invalco CTU-415; Average Bleed Rate (scm/hr): 16.91; Type: Pump."
+  }
+ ],
+ "TGD2-Fugitives-13": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What daily rental cost does the OGMP fugitives guidance assume for an optical leak imaging camera?",
+   "answer": "$1,000 per day.",
+   "evidence": "a daily rental cost of $1,000 for an optical leak imaging camera and $400 for a highvolume sampler"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What daily rental cost does the OGMP fugitives guidance assume for a high volume sampler?",
+   "answer": "$400 per day.",
+   "evidence": "a daily rental cost of $1,000 for an optical leak imaging camera and $400 for a highvolume sampler"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What labor costs does the fugitives guidance example use for a leak survey payback?",
+   "answer": "$1,200 to $2,400.",
+   "evidence": "with labor costs of $1,200 to $2,400 (per the example above)"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What pipeline gas value does the fugitives guidance payback example assume?",
+   "answer": "$3/MMBtu.",
+   "evidence": "a pipeline gas value of $3/MMBtu"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How much natural gas saving would pay back the small and large gas processing plant survey costs in the fugitives guidance example?",
+   "answer": "900 to 1,700 thousand standard cubic feet (Mscf), or 25,000 to 50,000 scm.",
+   "evidence": "natural gas savings of 900 to 1,700 thousand standard cubic feet (Mscf) (25,000 to 50,000 standard cubic meters (scm)) would pay back"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What is assumed about leak repair costs in the fugitives payback example?",
+   "answer": "The costs to fix the leak are treated as normal maintenance costs.",
+   "evidence": "assuming costs to fix the leak are treated as normal maintenance costs"
+  }
+ ],
+ "TGD2-Fugitives-24": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What correlation equation does OGMP Table 2.5 give for connectors, all services?",
+   "answer": "1.53E-06 x (SV) 0.735.",
+   "evidence": "Source: Connectors; Service: All; Equation: 1.53E-06 x (SV) 0.735;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the pegged emission factor at 10,000 ppm for connectors in Table 2.5?",
+   "answer": "0.028.",
+   "evidence": "Source: Connectors; Service: All; Equation: 1.53E-06 x (SV) 0.735; Pegged Value 10,000 ppm: 0.028;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the default zero emission rate in scf/hr/source for connectors in Table 2.5?",
+   "answer": "2.94E-04.",
+   "evidence": "Default Zero Emission Rates scf/hr/source: 2.94E-04; Default Zero Emission Rates scm/hr/source: 8.33E-06."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What correlation equation does Table 2.5 give for flanges?",
+   "answer": "4.61E-06 x (SV) 0.703.",
+   "evidence": "Source: Flanges; Service: All; Equation: 4.61E-06 x (SV) 0.703;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What are the pegged values at 10,000 ppm and 100,000 ppm for flanges in Table 2.5?",
+   "answer": "0.085 at 10,000 ppm and 0.084 at 100,000 ppm.",
+   "evidence": "Equation: 4.61E-06 x (SV) 0.703; Pegged Value 10,000 ppm: 0.085; Pegged Value 100,000 ppm: 0.084;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What correlation equation does Table 2.5 give for open-end lines?",
+   "answer": "2.20E-06 x (SV) 0.704.",
+   "evidence": "Source: Open-End Lines; Service: All; Equation: 2.20E-06 x (SV) 0.704;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What pegged values does Table 2.5 give for open-end lines at 10,000 ppm and 100,000 ppm?",
+   "answer": "0.030 at 10,000 ppm and 0.079 at 100,000 ppm.",
+   "evidence": "Pegged Value 10,000 ppm: 0.030; Pegged Value 100,000 ppm: 0.079;"
+  }
+ ],
+ "TGD2-Fugitives-26": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the no-leak emission factor for valves at the first leak definition column of OGMP Table 2.7?",
+   "answer": "0.019 g/h/component.",
+   "evidence": "Component Type: Valves; Emission Factor Type: No-leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h): 0.019;"
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What are the four no-leak emission factors for valves in Table 2.7?",
+   "answer": "0.019, 0.043, 0.17 and 0.27 g/h/component.",
+   "evidence": "0.019; Emission Factor (g/h/component) for Specified Leak Definition (g/h): 0.043; Emission Factor (g/h/component) for Specified Leak Definition (g/h): 0.17; Emission Factor (g/h/component) for Specified Leak Definition (g/h): 0.27."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What are the four leak emission factors for valves in Table 2.7?",
+   "answer": "55, 73, 140 and 200 g/h/component.",
+   "evidence": "Emission Factor Type: leak; Emission Factor (g/h/component) for Specified Leak Definition (g/h): 55; Emission Factor (g/h/component) for Specified Leak Definition (g/h): 73; Emission Factor (g/h/component) for Specified Leak Definition (g/h): 140; Emission Factor (g/h/component) for Specified Leak Definition (g/h): 200."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which paper is cited for the derivation of new emission factors when using optical gas imaging in the fugitives guidance?",
+   "answer": "Epperson, Siegell and Ritter, Derivation of new emission factors for quantification of mass emissions when using optical gas imaging for detecting leaks (J Air Waste Manag Assoc, 2007).",
+   "evidence": "24 Epperson D., Siegell J., Ritter K. Derivation of new emission factors for quantification of mass emissions when using optical gas imaging for detecting leaks."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which API publication is cited for Table E-4 in the fugitives guidance?",
+   "answer": "The American Petroleum Institute Compendium of Greenhouse Gas Emissions Estimation Methodologies for the Oil and Natural Gas Industry (August 2009).",
+   "evidence": "23 American Petroleum Institute. Compendium of Greenhouse Gas Emissions Estimation Methodologies for the Oil and Natural Gas Industry. August 2009. Table E-4 page E-6."
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-03": [
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does OGMP Table 3.1 classify wet seal oil degassed at atmospheric pressure with the gas routed to an open vent stack?",
+   "answer": "Unmitigated.",
+   "evidence": "Seal oil is degassed at atmospheric pressure and the gas is routed to an open vent stack. Exhibit; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option A for wet oil seal compressor degassing systems?",
+   "answer": "Degassing at intermediate pressure with the intermediate pressure gas routed to productive use (e.g. compressor suction, fuel gas) or flare, and degassing again at atmospheric pressure.",
+   "evidence": "Seal oil is degassed at intermediate pressure and intermediate pressure gas is routed to productive use (e.g., compressor suction, fuel gas) or routed to flare"
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option B for wet oil seal compressors in Table 3.1?",
+   "answer": "Degassing at atmospheric pressure with the gas recovered and used (e.g. routed to a VRU or other destination and not vented) or flared.",
+   "evidence": "Seal oil is degassed at atmospheric pressure and the gas is recovered and used (e.g., routed to a vapor recovery unit (VRU) or other destination and not vented) or flared."
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option C for wet oil seal compressors?",
+   "answer": "Replacing the wet oil seal with a mechanical dry seal.",
+   "evidence": "Wet oil seal is replaced by a mechanical dry seal. Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION C)."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does Table 3.1 classify intermediate pressure degassing whose gas goes to an open vent stack?",
+   "answer": "Unmitigated.",
+   "evidence": "Seal oil is degassed at intermediate pressure and intermediate pressure gas is routed to an open vent stack; seal oil is degassed again at atmospheric pressure, venting the small portion of gas remaining in the oil to the atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does footnote A mean in Table 3.1 for wet seal degassing systems?",
+   "answer": "Expected emissions levels considering the mitigation option is in place and functioning properly (e.g. intermediate degassing system, dry seal and flare not malfunctioning).",
+   "evidence": "A Expected emissions levels considering mitigation option is in place and functioning properly (e.g., intermediate degassing system is not malfunctioning, dry seal is not malfunctioning, flare is not extinguished, etc.)."
+  }
+ ]
+}

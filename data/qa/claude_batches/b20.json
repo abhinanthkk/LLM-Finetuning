@@ -1,0 +1,164 @@
+{
+ "TGD4-Reciprocating-Compressors-04": [
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "How does OGMP Table 4.1 classify a reciprocating compressor whose rod packing rings are replaced only on a schedule that exceeds every 26,000 hours or three years?",
+   "answer": "Unmitigated.",
+   "evidence": "rings are replaced only on a schedule that exceeds every 26,000 hours or three years.; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "How does Table 4.1 classify a reciprocating compressor whose rod packing rings are replaced at least every 26,000 hours or no less frequently than every three years?",
+   "answer": "Mitigated.",
+   "evidence": "rings are replaced at least every 26,000 hours or no less frequently than every three years.; Mitigated or Unmitigated: Mitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "When is a reciprocating compressor source considered mitigated if maintenance identifies excessive leakage, according to Table 4.1?",
+   "answer": "When the Partner identifies and stops excessive leakage whenever maintenance occurs, and leak identification and any repair are planned between main engine overhauls.",
+   "evidence": "Partner identifies and stops excessive leakage. If leakage identification is planned for, and repair, if required, occurs between main engine overhauls, the source will be considered mitigated."
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "How often does the Partner measure emissions around each rod seal in the periodic measurement configuration of Table 4.1?",
+   "answer": "Annually (periodic annual emissions measurement around each rod seal), replacing rings/rods on seals/packing found to be excessively leaking.",
+   "evidence": "Partner conducts periodic (annual) emissions measurement around each rod seal for excessive seal/packing leakage, and replaces rings/rods on seals/packing found to be excessively leaking"
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "What device makes a reciprocating compressor rod distance piece or packing case a mitigated configuration in Table 4.1?",
+   "answer": "A leak indicating device, with rings/packing cups/gaskets replaced when the rod packing exhibits excessive leaking.",
+   "evidence": "is equipped with a leak indicating device and rings/packing cups/gaskets are replaced when the rod packing exhibits excessive leaking"
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option B for reciprocating compressor rod packing vents?",
+   "answer": "Routing the distance piece or rod packing vents to recovery (for example a vapor recovery unit, VRU) or flare.",
+   "evidence": "are routed to recovery (e.g., vapor recovery unit, or VRU) or flare."
+  }
+ ],
+ "TGD4-Reciprocating-Compressors-11": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What factor should be applied to default operating emission factors for compressors in standby under pressure?",
+   "answer": "A factor of 150%.",
+   "evidence": "A factor of 150% should be applied to default operating emission factors for standby under pressure factors."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "What does Mitigation Option A involve for reciprocating compressor rod packing?",
+   "answer": "Rod packing vented to the atmosphere, with periodic (annual) checks of each rod seal for excessive seal/packing leakage and replacement of rings/rods found to be excessively leaking.",
+   "evidence": "Rod packing is vented to the atmosphere and Partner conducts periodic (annual) checks to each rod seal for excessive seal/packing leakage and replace rings/rods on seals/packing found to be excessively leaking."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why does the reciprocating compressors guidance refer to a maximum replacement frequency for rod packing?",
+   "answer": "Time-based rod packing replacement periods are required by regulations in some jurisdictions.",
+   "evidence": "Time-based, rod packing replacement periods are required by regulations in some jurisdictions."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which report is cited for Table 4-8 on page 39 of the equipment leaks volume in the reciprocating compressors guidance?",
+   "answer": "EPA/GRI, Methane Emissions from the Natural Gas Industry: Volume 8 - Equipment Leaks (1996).",
+   "evidence": "12 EPA/GRI. Methane Emissions from the Natural Gas Industry: Volume 8 - Equipment Leaks. Table 4-8. pg 39. 1996."
+  }
+ ],
+ "Appendix-A-06": [
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which quantification equipment does OGMP Appendix A list for reciprocating compressor rod seal and packing vents?",
+   "answer": "Vane anemometer, hotwire anemometer, turbine meter, calibrated vent bag, high volume sampler, acoustic detection device (for through-valve leaks) and an orifice meter (vent flow measurement device).",
+   "evidence": "Vane Anemometer · Hotwire Anemometer · Turbine meter · Calibrated Vent Bag · High volume sampler · Acoustic Detection Device (for through-valve leaks) · Orifice meter (vent flow · measurement device)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which quantification equipment does Appendix A list for hydrocarbon liquid storage tanks?",
+   "answer": "Turbine meter, calibrated vent bag, vane anemometer, hotwire anemometer and high volume sampler (the last four marked with an asterisk).",
+   "evidence": "Turbine Meter · Calibrated vent bag* · Vane anemometer* · Hotwire anemometer* · High volume sampler*."
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which quantification equipment does Appendix A list for casinghead gas venting?",
+   "answer": "Turbine meter, hotwire anemometer and vane anemometer.",
+   "evidence": "Turbine Meter · Hotwire anemometer · Vane anemometer."
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which equipment does Appendix A list for glycol dehydrators?",
+   "answer": "Optical leak imaging for detection, and vane anemometer, hotwire anemometer and turbine meter for quantification.",
+   "evidence": "Glycol dehydrators; · Optical leak Imaging: · Optical leak Imaging; · Vane Anemometer · Hotwire Anemometer · Turbine meter: · Vane Anemometer · Hotwire Anemometer · Turbine meter."
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which equipment does Appendix A list for well venting for liquids unloading?",
+   "answer": "Optical leak imaging for detection, and vane anemometer, hotwire anemometer and turbine meter for quantification.",
+   "evidence": "Well venting for liquids unloading; · Optical leak Imaging: · Optical leak Imaging; · Vane Anemometer · Hotwire Anemometer · Turbine meter: · Vane Anemometer · Hotwire Anemometer · Turbine meter."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-06": [
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "How does OGMP Table 1.1 classify a high-bleed pneumatic controller, and how much does it bleed?",
+   "answer": "Unmitigated; it bleeds on average more than 6 scfh (0.17 scmh) of natural gas to the atmosphere.",
+   "evidence": "A \"high-bleed\" pneumatic controller bleeds on average greater than 6 scfh (0.17 scmh) natural gas to the atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "What is a low-bleed pneumatic controller in Table 1.1, and is it mitigated?",
+   "answer": "One that bleeds on average 6 scfh (0.17 scmh) or less of natural gas; it is mitigated (Mitigation Option A).",
+   "evidence": "A \"low-bleed\" pneumatic controller bleeds on average less than or equal to 6 scfh (0.17 scmh) natural gas. (Mitigation Option A) Exhibit; Mitigated or Unmitigated: Mitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "table",
+   "question": "When does an intermittent bleed controller vent, and which mitigation option is it?",
+   "answer": "Only during the de-actuation portion of a control cycle, with no emission when the valve is stationary; Mitigation Option B.",
+   "evidence": "An intermittent bleed controller only vents/emits natural gas during the de-actuation portion of a control cycle; there is no emission when the valve is in a stationary position (Mitigation Option B)"
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "Which mitigation option covers pneumatic controllers and pumps powered by compressed air?",
+   "answer": "Mitigation Option C.",
+   "evidence": "Pneumatic controllers and pumps are powered by compressed air (Mitigation Option C)"
+  },
+  {
+   "type": "mitigation",
+   "kind": "table",
+   "question": "What is Mitigation Option D for natural gas driven pneumatic pumps?",
+   "answer": "A pneumatically powered pump whose natural gas emissions are routed through a closed vent system to a control device or process.",
+   "evidence": "A pump is pneumatically powered and natural gas emissions are routed through a closed vent system to a control device or process. (Mitigation Option D)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "How does Table 1.1 classify a pneumatically powered pump that vents natural gas to the atmosphere?",
+   "answer": "Unmitigated.",
+   "evidence": "A pump is pneumatically powered and vents natural gas to the atmosphere. Exhibit D; Mitigated or Unmitigated: Unmitigated."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which pneumatic controllers are not part of the unmitigated source category?",
+   "answer": "Pneumatic controllers driven by solar, electric or instrument air.",
+   "evidence": "Note: pneumatic controller driven by solar, electric or instrument air are not part of the \"unmitigated\" source category."
+  }
+ ]
+}

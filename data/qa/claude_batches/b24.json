@@ -1,0 +1,342 @@
+{
+ "TGD4-Reciprocating-Compressors-17": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What leak reduction in scmh makes packing ring replacement pay back in 12 months in OGMP Table 4.3?",
+   "answer": "4.2 scmh (148 scfh).",
+   "evidence": "Leak Reduction Expected (scmh): 4.2; Leak Reduction Expected (scfh): 148; Payback Period (months): 12."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What payback period does Table 4.3 give for an expected leak reduction of 2.2 scmh?",
+   "answer": "24 months.",
+   "evidence": "Leak Reduction Expected (scmh): 2.2; Leak Reduction Expected (scfh): 78; Payback Period (months): 24."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What payback period does Table 4.3 give for an expected leak reduction of 1.5 scmh?",
+   "answer": "36 months.",
+   "evidence": "Leak Reduction Expected (scmh): 1.5; Leak Reduction Expected (scfh): 54; Payback Period (months): 36."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What leak reduction corresponds to a 48 month payback for packing ring replacement in Table 4.3?",
+   "answer": "1.2 scmh (43 scfh).",
+   "evidence": "Leak Reduction Expected (scmh): 1.2; Leak Reduction Expected (scfh): 43; Payback Period (months): 48."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What payback period does Table 4.3 give for a 1.0 scmh leak reduction?",
+   "answer": "60 months (36 scfh).",
+   "evidence": "Leak Reduction Expected (scmh): 1.0; Leak Reduction Expected (scfh): 36; Payback Period (months): 60."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What gas value and operating hours does the Table 4.3 payback assume?",
+   "answer": "$250/thousand scm ($3.00/Mscf) and 8,000 operating hours/year.",
+   "evidence": "Note: Assumes a gas value of $250/thousand scm ($3.00/Mscf) with 8,000 operating hours/year."
+  }
+ ],
+ "TGD7-Liquids-unloading-28": [
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What methane emissions factor does OGMP Table 7.4 give for manual venting without plunger lift with fewer than 10 events per year?",
+   "answer": "609 scm/event (21,500 scf methane/event), averaging 2.9 events per year.",
+   "evidence": "Liquids Unloading without Plunger Lift (manual venting to atmosphere) – < 10 events per year; Methane Emissions Factor scm/event: 609; Methane Emissions Factor scf methane/event: 21,500; Methane Emissions Factor Average Events/Year: 2.9."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What methane emissions factor does Table 7.4 give for manual venting without plunger lift at 11 to 50 events per year?",
+   "answer": "682 scm/event (24,100 scf/event), averaging 20.3 events per year.",
+   "evidence": "11 to 50 events per year; Methane Emissions Factor scm/event: 682; Methane Emissions Factor scf methane/event: 24,100; Methane Emissions Factor Average Events/Year: 20.3."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What methane emissions factor does Table 7.4 give for manual venting without plunger lift at 51 to 200 events per year?",
+   "answer": "991 scm/event (35,000 scf/event), averaging 75.6 events per year.",
+   "evidence": "51 to 200 events per year; Methane Emissions Factor scm/event: 991; Methane Emissions Factor scf methane/event: 35,000; Methane Emissions Factor Average Events/Year: 75.6."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the average number of events per year for plunger lift with fewer than 100 events per year in Table 7.4?",
+   "answer": "7.7 events per year.",
+   "evidence": "Plunger Lift < 100 events/year; Methane Emissions Factor scm/event: 273; Methane Emissions Factor scf methane/event: 9,650; Methane Emissions Factor Average Events/Year: 7.7."
+  },
+  {
+   "type": "quantification",
+   "kind": "table",
+   "question": "What is the average number of events per year for plunger lift with more than 100 events per year in Table 7.4?",
+   "answer": "1200 events per year.",
+   "evidence": "Plunger Lift > 100 events/year; Methane Emissions Factor scm/event: 36; Methane Emissions Factor scf methane/event: 1,260; Methane Emissions Factor Average Events/Year: 1200."
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which study is the source of the Table 7.4 methane emission factors for liquids unloading?",
+   "answer": "The UT Study.",
+   "evidence": "Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 )"
+  }
+ ],
+ "TGD9-Casinghead-venting-09": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "By how much can Partners reduce casinghead gas methane emissions after implementing the compressor or VRU project?",
+   "answer": "By approximately 95 percent.",
+   "evidence": "Partners can reduce methane emission from by approximately 95 percent after implementing this project."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why does the casinghead gas project use an operating factor of 95 percent?",
+   "answer": "It allows for 5 percent annual compressor downtime due to maintenance.",
+   "evidence": "an operating factor of 95 percent allows for 5 percent annual compressor downtime due to maintenance."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which major costs are associated with the casinghead gas compressor project?",
+   "answer": "Equipment costs of the compressor package/VRU system, piping, liquid treatment equipment and pressure regulators; installation costs; and annual O&M costs for electricity or fuel.",
+   "evidence": "Equipment costs of compressor package/VRU system, piping, liquid treatment equipment, pressure regulators.\n- Installation costs.\n- Annual operating and maintenance (O&M) costs for electricity or fuel."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What capital cost does the casinghead gas scenario give for connecting to a new 30-HP electric rotary compressor?",
+   "answer": "Approximately $12,500.",
+   "evidence": "Capital costs for connecting casinghead gas to a new compressor would be approximately $12,500 for a 30-HP electric rotary compressor"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which Natural Gas STAR document is the casinghead gas cost scenario taken from?",
+   "answer": "Install Compressors to Capture Casinghead Gas.",
+   "evidence": "The following scenario example is taken from the Natural Gas STAR technical document Install Compressors to Capture Casinghead Gas."
+  }
+ ],
+ "TGD2-Fugitives-fig-turbinemeter-p18": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What does the display housing of the turbine meter in the fugitives guidance picture have on top?",
+   "answer": "A red ring.",
+   "evidence": "a display housing with a red ring on top"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What is the body of the turbine meter in the fugitives guidance picture like?",
+   "answer": "A round body with a small turbine inside.",
+   "evidence": "a round body with a small turbine inside"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What is next to the turbine meter on the tank roof in the fugitives guidance photo?",
+   "answer": "A flanged opening.",
+   "evidence": "next to a flanged opening"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What is the turbine meter with totalizer fitted to in the fugitives guidance photo?",
+   "answer": "A vent pipe on the roof of a tank.",
+   "evidence": "fitted to a vent pipe on the roof of a tank"
+  }
+ ],
+ "TGD2-Fugitives-fig-acousticdetection-p19": [
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What is the picture of the acoustic detection device for through valve leaks labelled?",
+   "answer": "Ultrasonic Meter.",
+   "evidence": "A picture labelled Ultrasonic Meter shows the mounting hardware for the meter"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "How many frames with threaded rods does the acoustic detection device hardware picture show?",
+   "answer": "Two frames with long threaded rods and clamp blocks.",
+   "evidence": "two frames with long threaded rods and clamp blocks"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What colour are the clamp blocks in the acoustic detection hardware picture?",
+   "answer": "Black.",
+   "evidence": "two pairs of black clamp blocks with threaded rods"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Where is the ultrasonic meter mounting hardware laid out in the fugitives guidance picture?",
+   "answer": "On a table.",
+   "evidence": "laid out on a table"
+  }
+ ],
+ "Appendix-A-04": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which method does Appendix A consider in principle the most accurate for quantifying methane emissions?",
+   "answer": "Direct measurement.",
+   "evidence": "In principle, direct measurement can be considered as the most accurate method for quantifying methane emissions."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What can measurement contribute when a sound basis is in place, according to OGMP Appendix A?",
+   "answer": "Greater certainty on emissions levels and economic costs and benefits (value of gas saved).",
+   "evidence": "Where a sound basis is in place, measurement can contribute to greater certainty on emissions levels and economic costs and benefits (i.e., value of gas saved)."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Is the equipment information in OGMP Appendix A a comprehensive guide?",
+   "answer": "No; it is a compilation of experiences and methodologies, not a comprehensive guide to the available equipment.",
+   "evidence": "This information is not intended to be a comprehensive guide to the available methane emission measurement and detection equipment, but rather a compilation of experiences and methodologies."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How many methane emissions sources does Appendix A Exhibit 1 relate the equipment to?",
+   "answer": "Nine, the sources described in the source-specific Technical Guidance Documents.",
+   "evidence": "how they apply to the nine methane emissions sources described earlier in the source-specific Technical Guidance Documents."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why are later field surveys more efficient according to Appendix A?",
+   "answer": "They are based on data from previous surveys, which shows what equipment will be needed.",
+   "evidence": "equipment will be needed in future surveys, and subsequent surveys are more efficient based on data from previous surveys."
+  }
+ ],
+ "Appendix-A-12": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What concentration range can the flame ionization detector of an OVA measure?",
+   "answer": "9 to 10,000 parts per million (ppm).",
+   "evidence": "An OVA consists of a flame ionization detector (FID), which is capable of measuring the organic vapor concentration ranging from 9 to 10,000 parts per million (ppm)."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How does a TVA measure concentrations above 10,000 ppm?",
+   "answer": "It combines an FID, sensitive to methane, with a photoionization detector (PID), sensitive to other hydrocarbons but insensitive to methane.",
+   "evidence": "a TVA combines an FID, which is particularly sensitive\nto methane, with a photoionization detector (PID), which is sensitive to other hydrocarbons but insensitive to methane, to measure total organic vapor concentrations over 10,000 ppm."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How close must the suction probe of an OVA or TVA be to a seal or opening during screening?",
+   "answer": "No more than one centimetre.",
+   "evidence": "placing the suction probe in close proximity, no more than one centimetre, of a seal or an opening where methane leakage can occur."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What is recorded as the leak screening value when using an OVA or TVA?",
+   "answer": "The maximum concentration reading found as the probe is slowly moved along the seal interface or opening.",
+   "evidence": "Once a maximum concentration reading is determined, it is then recorded as the leak screening value."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How can OVA and TVA concentrations be converted to approximate mass emission rates?",
+   "answer": "Using SOCMI correlation equations.",
+   "evidence": "the concentrations can be converted to an approximate mass emissions rates using SOCMI correlation equations."
+  }
+ ],
+ "Appendix-A-13": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What do acoustic screening devices detect for through valve leaks?",
+   "answer": "The acoustic signal made when gas under pressure escapes through a valve plug or gate that is not tightly closed or sealing.",
+   "evidence": "detect the resulting acoustic signal when gas under pressure escapes through a valve plug or gate that is not tightly closed or tightly sealing."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Why does a larger leak give a higher reading on an acoustic detector?",
+   "answer": "A leak with a higher emissions rate gives a higher or louder reading.",
+   "evidence": "a leak with a higher emissions rate will give a higher or \"louder\" reading."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "Which acoustic detection is best in noisy environments such as compressor rooms?",
+   "answer": "High frequency acoustic detection.",
+   "evidence": "In noisy environments (e.g., compressor rooms), high frequency acoustic detection is best"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What frequency range do airborne ultrasonic signals cover in ultrasonic leak detection?",
+   "answer": "20 to 100 kHz.",
+   "evidence": "For airborne ultrasonic signals (frequency range: 20 to 100 kHz), ultrasonic leak detection is used."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What can acoustic leak detectors cost operators?",
+   "answer": "$1,000 to $20,000, depending on instrument sensitivity, size and any associated equipment/parts.",
+   "evidence": "Devices can cost operators $1,000 to $20,000 depending on instrument sensitivity, size, and any associated equipment/parts."
+  }
+ ],
+ "Appendix-A-14": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What flow does a 2-inch mini turbine meter handle in OGMP Appendix A?",
+   "answer": "Flows exceeding 0.283 standard m3/minute or 10 standard ft3 (scf)/minute.",
+   "evidence": "A 2-inch mini turbine meter is used on hydrocarbon emissions with flows exceeding or 0.283 standard m 3 /minute or 10 standard ft 3 (scf)/minute."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What is the accuracy of the turbine meter within its stated range?",
+   "answer": "±1 percent.",
+   "evidence": "The accuracy of the turbine meter is ±1 percent if within the stated range"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What is the turbine meter accuracy outside its stated range?",
+   "answer": "±25 percent.",
+   "evidence": "If operating outside of the range, the turbine meter's accuracy is ±25 percent."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "In what sizes are electronic turbine meters available?",
+   "answer": "From 10 to 30 centimeters (4 to 12 inches).",
+   "evidence": "This device is also available in sizes from 10 to 30 centimeters (4 to 12 inches) and fully electronic."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What is the operational temperature range of the turbine meter?",
+   "answer": "-18 to 104 °C (0 to 219 °F).",
+   "evidence": "Its operational temperature range is -18 to 104 °C (0 to 219 °F)."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What units can the Daniel MRT-97 totalizer display?",
+   "answer": "Gallons (GAL), barrels (BBL), thousand cubic feet (MCF) or cubic meters (M^3).",
+   "evidence": "The totalizer will display units of gallons (GAL), barrels (BBL), thousand cubic feet (MCF), or cubic meters (M^3)."
+  }
+ ]
+}

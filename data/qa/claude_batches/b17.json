@@ -1,0 +1,423 @@
+{
+ "TGD5-Glycol-Dehydrators-fig-exhibitE-p10": [
+  {
+   "type": "definition",
+   "kind": "diagram",
+   "question": "What does OGMP glycol dehydrator Exhibit E show?",
+   "answer": "A glycol dehydrator with an electric circulation pump.",
+   "evidence": "A glycol dehydrator with an electric circulation pump."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which items are crossed out in red in glycol dehydrator Exhibit E, and what does that show?",
+   "answer": "The motive gas bypass and the driver; they are not used.",
+   "evidence": "The motive gas bypass and the driver are crossed out in red, showing they are not used."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What returns lean TEG to the contactor in glycol dehydrator Exhibit E?",
+   "answer": "An electric motor driven pump.",
+   "evidence": "lean TEG returns through an electric motor driven pump to the contactor"
+  },
+  {
+   "type": "quantification",
+   "kind": "diagram",
+   "question": "What gas rate call-out is on the rich TEG line in glycol dehydrator Exhibit E?",
+   "answer": "1 cubic foot gas per 1 gallon TEG.",
+   "evidence": "with a call-out of 1 cubic foot gas per 1 gallon TEG"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What goes from the regenerator vent to the atmosphere in glycol dehydrator Exhibit E?",
+   "answer": "Water, methane, VOCs and HAPs.",
+   "evidence": "Water, methane, VOCs and HAPs go from the regenerator vent to the atmosphere"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Where does rich TEG go from the contactor in glycol dehydrator Exhibit E?",
+   "answer": "To the glycol reboiler/regenerator.",
+   "evidence": "Rich TEG goes from the contactor to the glycol reboiler/regenerator"
+  }
+ ],
+ "TGD6-Storage-Tanks-fig-exhibitA-p12": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP storage tanks Exhibit A show?",
+   "answer": "An unstabilized hydrocarbon liquid storage tank vented to the atmosphere, seen through an IR camera.",
+   "evidence": "An unstabilized hydrocarbon liquid storage tank vented to the atmosphere, seen through an IR camera (IR Camera View)."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What rises from the top of the tank in the IR camera view of storage tanks Exhibit A?",
+   "answer": "A thick gray plume of gas.",
+   "evidence": "a thick gray plume of gas rising from the top of the tank"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "How does the tank roof look in the black and white infrared image of storage tanks Exhibit A?",
+   "answer": "As a dark shape.",
+   "evidence": "the tank roof is a dark shape"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What else is visible at the right of the infrared image in storage tanks Exhibit A?",
+   "answer": "A pipe and a stair rail.",
+   "evidence": "and a pipe and a stair rail at the right"
+  }
+ ],
+ "TGD6-Storage-Tanks-fig-exhibitB-p13": [
+  {
+   "type": "definition",
+   "kind": "diagram",
+   "question": "What does OGMP storage tanks Exhibit B show?",
+   "answer": "An unstabilized hydrocarbon liquid storage tank with a vapor recovery unit.",
+   "evidence": "An unstabilized hydrocarbon liquid storage tank with a vapor recovery unit."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What is on top of the crude oil stock tank in the storage tank vapor recovery diagram?",
+   "answer": "A vent line and back pressure valve and a control pilot.",
+   "evidence": "the crude oil stock tank(s) with a vent line and back pressure valve and a control pilot on top"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Where does the suction line run in the storage tank vapor recovery diagram?",
+   "answer": "From the tank to the suction scrubber.",
+   "evidence": "A suction line runs from the tank to the suction scrubber"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Where does gas go from the scrubber in the storage tank vapor recovery diagram?",
+   "answer": "To an electric driven rotary compressor, then past a check valve to the gas sales meter run and out as gas.",
+   "evidence": "gas goes from the scrubber to an electric driven rotary compressor and then past a check valve to the gas sales meter run and out as gas"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Where does liquid from the scrubber go in the storage tank vapor recovery diagram?",
+   "answer": "Through a liquid transfer pump to condensate return and sales.",
+   "evidence": "Liquid from the scrubber goes through a liquid transfer pump to condensate return and sales."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the photo below the diagram in storage tanks Exhibit B show?",
+   "answer": "A well site with a gray storage tank and a tall vent stack, a blue vapor recovery unit skid in the foreground and a red fuel tank on a stand.",
+   "evidence": "a photo of a well site with a gray storage tank and a tall vent stack, a blue vapor recovery unit skid in the foreground and a red fuel tank on a stand"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which source is cited for the storage tank vapor recovery unit diagram?",
+   "answer": "Evans & Nelson (1968).",
+   "evidence": "Source: Evans & Nelson (1968)."
+  }
+ ],
+ "TGD7-Liquids-unloading-fig-exhibitA-p16": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does the photo in OGMP liquids unloading Exhibit A show?",
+   "answer": "A wellhead at the left of an open gravel site discharging a large white plume of gas and liquid that spreads horizontally across the site.",
+   "evidence": "a wellhead at the left of an open gravel site discharges a large white plume of gas and liquid that spreads horizontally across the site"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Where is the wellhead in the liquids unloading venting photo of Exhibit A?",
+   "answer": "At the left of an open gravel site.",
+   "evidence": "a wellhead at the left of an open gravel site"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Who took the Exhibit A photograph of well venting for liquids unloading?",
+   "answer": "The Arlington Fire Department, from a Star-Telegram article.",
+   "evidence": "taken by Arlington Fire Department, from a Star-Telegram article"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "How does the plume spread in the Exhibit A well venting photograph?",
+   "answer": "Horizontally across the site.",
+   "evidence": "spreads horizontally across the site"
+  }
+ ],
+ "TGD7-Liquids-unloading-fig-exhibitB-p16": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which wellhead equipment does the labelled drawing in liquids unloading Exhibit B (plunger lift system) name?",
+   "answer": "The lubricator, solar panel, controller, drip pot, upper outlet, needle valve, plunger catcher and arrival sensor, motor valve, master valve, lower outlet and the flow line.",
+   "evidence": "names the lubricator, solar panel, controller, drip pot, upper outlet, needle valve, plunger catcher and arrival sensor, motor valve, master valve, lower outlet and the flow line"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which downhole parts does the plunger lift drawing in Exhibit B name?",
+   "answer": "The casing, tubing, fluid, plunger, gas, bottom hole bumper spring and standing valve, seating nipple/tubing stop and gas lift valve.",
+   "evidence": "down the well it names the casing, tubing, fluid, plunger, gas, bottom hole bumper spring and standing valve, seating nipple/tubing stop and gas lift valve"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the photo in liquids unloading Exhibit B show?",
+   "answer": "A weatherproof controller box marked CEO and Weatherford, with a solar panel, on a red valve assembly.",
+   "evidence": "A photo shows a weatherproof controller box marked CEO and Weatherford, with a solar panel, on a red valve assembly."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What does the cross-section of the well in plunger lift Exhibit B show underground?",
+   "answer": "The liquids above the plunger, the plunger, a gas/fluid mix, gas, the bottom hole bumper spring and the gas and oil formation at the bottom.",
+   "evidence": "and underground the liquids above the plunger, the plunger, a gas/fluid mix, gas, the bottom hole bumper spring and the gas and oil formation at the bottom"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which surface equipment does the plunger lift well cross-section of Exhibit B show?",
+   "answer": "The lubricator, catcher, sensor, solar panel, controller, drip pot and motor valve.",
+   "evidence": "A cross-section of the well shows the lubricator, catcher, sensor, solar panel, controller, drip pot and motor valve at the surface"
+  },
+  {
+   "type": "quantification",
+   "kind": "diagram",
+   "question": "How many pictures does OGMP liquids unloading Exhibit B (plunger lift system) contain?",
+   "answer": "Three.",
+   "evidence": "shown with three pictures"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Which company name appears on the controller box in the plunger lift photograph?",
+   "answer": "Weatherford.",
+   "evidence": "marked CEO and Weatherford"
+  }
+ ],
+ "TGD7-Liquids-unloading-fig-exhibitC-p18": [
+  {
+   "type": "definition",
+   "kind": "diagram",
+   "question": "What does OGMP liquids unloading Exhibit C show?",
+   "answer": "Well liquids unloading with a beam pump.",
+   "evidence": "Well liquids unloading with a beam pump."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the photo in liquids unloading Exhibit C show?",
+   "answer": "A red beam pumping unit on a well site.",
+   "evidence": "A photo shows a red beam pumping unit on a well site."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which parts of the rod pump does the Exhibit C beam pump drawing name?",
+   "answer": "Upper traveling valve, pull tube #1 (inner), pump barrel #2 (middle), pump barrel #3 (outside), plunger, lower traveling valve, barrel stop (no-go), standing valve and cup type hold down.",
+   "evidence": "upper traveling valve, pull tube #1 (inner), pump barrel #2 (middle), pump barrel #3 (outside), plunger, lower traveling valve, barrel stop (no-go), standing valve and cup type hold down"
+  },
+  {
+   "type": "definition",
+   "kind": "diagram",
+   "question": "Which tube is labelled pull tube #1 in the beam pump rod pump drawing?",
+   "answer": "The inner tube.",
+   "evidence": "pull tube #1 (inner)"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which pump barrels does the beam pump rod pump drawing name, and where are they?",
+   "answer": "Pump barrel #2 (middle) and pump barrel #3 (outside).",
+   "evidence": "pump barrel #2 (middle), pump barrel #3 (outside)"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which parts does the second drawing of beam pump Exhibit C show in the well?",
+   "answer": "Sucker rods and tubing, perforations, rod pump, seating nipple, tubing anchor, perforated mud anchor, gas anchor (dip tube) and the water level.",
+   "evidence": "the pump in the well with the sucker rods and tubing, perforations, rod pump, seating nipple, tubing anchor, perforated mud anchor, gas anchor (dip tube) and the water level"
+  },
+  {
+   "type": "definition",
+   "kind": "diagram",
+   "question": "What is the gas anchor also called in the beam pump drawing of liquids unloading Exhibit C?",
+   "answer": "A dip tube.",
+   "evidence": "gas anchor (dip tube)"
+  }
+ ],
+ "TGD8-Well-completions-fig-exhibitA-p7": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP well completions Exhibit A show?",
+   "answer": "Post hydraulic fracture backflow to an open tank or pit, shown with two photos.",
+   "evidence": "Post hydraulic fracture backflow to an open tank or pit, shown with two photos."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the first photo in well completions Exhibit A show?",
+   "answer": "A drilling or workover rig at the right, a large dark tank in the background, two workers in coveralls, a pickup truck, and flowback equipment lying at the front with vapor rising near the truck.",
+   "evidence": "a drilling or workover rig at the right, a large dark tank in the background, two workers in coveralls, a pickup truck, and flowback equipment lying at the front with vapor rising near the truck"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the second photo in well completions Exhibit A show?",
+   "answer": "A close-up of a pipe discharging a spray of fluid and gas straight onto the ground.",
+   "evidence": "The second is a close-up of a pipe discharging a spray of fluid and gas straight onto the ground."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What lies at the front of the first post hydraulic fracture backflow photograph?",
+   "answer": "Flowback equipment, with vapor rising near the truck.",
+   "evidence": "flowback equipment lying at the front with vapor rising near the truck"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What kind of rig is at the right of the first post hydraulic fracture backflow photo?",
+   "answer": "A drilling or workover rig.",
+   "evidence": "a drilling or workover rig at the right"
+  }
+ ],
+ "TGD8-Well-completions-fig-exhibitB-p8": [
+  {
+   "type": "definition",
+   "kind": "diagram",
+   "question": "What does OGMP well completions Exhibit B show?",
+   "answer": "Post hydraulic fracture backflow through a reduced emissions completion skid.",
+   "evidence": "Post hydraulic fracture backflow through a reduced emissions completion skid."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What flow does the process diagram of the reduced emissions completion skid show?",
+   "answer": "From the wellhead through valves to a sand trap, then to a separator.",
+   "evidence": "the flow from the wellhead through valves to a sand trap, then to a separator"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Where does gas from the separator go in the reduced emissions completion skid diagram?",
+   "answer": "To the de-hydrator.",
+   "evidence": "a separator whose gas goes to the de-hydrator"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Where do the flare lines branch off in the reduced emissions completion skid diagram?",
+   "answer": "Before the sand trap and the separator, with valves.",
+   "evidence": "flare lines with valves branch off before the sand trap and the separator"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the photo of the reduced emissions completion skid label?",
+   "answer": "A sand vessel and a gas vessel, two tall tan pressure vessels connected by pipework.",
+   "evidence": "labels a sand vessel and a gas vessel, two tall tan pressure vessels connected by pipework"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Where does the condensate go from the separator in the reduced emissions completion skid diagram?",
+   "answer": "Out a separate line.",
+   "evidence": "whose condensate goes out a separate line"
+  }
+ ],
+ "TGD9-Casinghead-venting-fig-exhibitA-p9": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP casinghead gas Exhibit A show?",
+   "answer": "Manually venting casinghead gas, shown with two photos.",
+   "evidence": "Manually venting casinghead gas, shown with two photos."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the worker do in the first casinghead gas Exhibit A photograph?",
+   "answer": "Opens a valve on the casing of a wellhead beside a green fenced pumping unit.",
+   "evidence": "a worker in a hard hat and brown jacket opens a valve on the casing of a wellhead beside a green fenced pumping unit"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the second photograph in casinghead gas Exhibit A show?",
+   "answer": "A beam pumping unit with a red counterweight on a flat site, with a worker at the wellhead on the right and a small horizontal tank on the left.",
+   "evidence": "a beam pumping unit with a red counterweight stands on a flat site, with a worker at the wellhead on the right and a small horizontal tank on the left"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What colour is the counterweight of the beam pumping unit in the second manual venting photo?",
+   "answer": "Red.",
+   "evidence": "a beam pumping unit with a red counterweight"
+  }
+ ],
+ "TGD9-Casinghead-venting-fig-exhibitB-p9": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP casinghead gas Exhibit B show?",
+   "answer": "Casinghead gas recovered by a wellhead compressor, shown with two photos.",
+   "evidence": "Casinghead gas recovered by a wellhead compressor, shown with two photos."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the first casinghead gas Exhibit B photograph show?",
+   "answer": "A tan compressor unit with a tall scrubber vessel mounted on a trailer being towed by a service truck.",
+   "evidence": "The first shows a tan compressor unit with a tall scrubber vessel mounted on a trailer being towed by a service truck."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the second casinghead gas Exhibit B photograph show?",
+   "answer": "A skid-mounted compressor unit with a cooler sitting on the ground next to a beam pumping unit, with a hose and piping running to the wellhead.",
+   "evidence": "The second shows a skid-mounted compressor unit with a cooler sitting on the ground next to a beam pumping unit, with a hose and piping running to the wellhead."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What runs to the wellhead from the skid-mounted wellhead compressor unit?",
+   "answer": "A hose and piping.",
+   "evidence": "with a hose and piping running to the wellhead"
+  }
+ ],
+ "TGD9-Casinghead-venting-fig-exhibitC-p10": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP casinghead gas Exhibit C show?",
+   "answer": "Casinghead gas routed to a flare.",
+   "evidence": "Casinghead gas routed to a flare."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the photo in casinghead gas Exhibit C show?",
+   "answer": "A beam pumping unit at dusk next to a crop field, with a short vertical pipe in the foreground burning a flame as the gas is flared.",
+   "evidence": "A photo of a beam pumping unit at dusk next to a crop field, with a short vertical pipe in the foreground burning a flame as the gas is flared."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What is burning in the foreground of the casinghead gas flare photo?",
+   "answer": "The gas flared from a short vertical pipe.",
+   "evidence": "a short vertical pipe in the foreground burning a flame as the gas is flared"
+  }
+ ]
+}

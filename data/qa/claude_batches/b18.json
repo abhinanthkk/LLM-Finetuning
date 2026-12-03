@@ -1,0 +1,270 @@
+{
+ "Appendix-A-fig-exhibit1-p3": [
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which detection equipment does OGMP Appendix A Exhibit 1 list for natural gas driven pneumatic controllers and pumps?",
+   "answer": "Optical leak imaging (Exhibit A) and laser leak detector (Exhibit B).",
+   "evidence": "For natural gas driven pneumatic controllers and pumps: detection by optical leak imaging (Exhibit A) and laser leak detector (Exhibit B)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which quantification equipment does Appendix A Exhibit 1 list for natural gas driven pneumatic controllers and pumps?",
+   "answer": "Calibrated vent bag (Exhibit F), high volume sampler (Exhibit G) and flow meter (Exhibit H).",
+   "evidence": "quantification by calibrated vent bag (Exhibit F), high volume sampler (Exhibit G) and flow meter (Exhibit H)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which detection equipment does Appendix A Exhibit 1 list for fugitive equipment and process leaks?",
+   "answer": "Optical leak imaging, laser leak detector, soap bubble screening, OVAs and TVAs, and acoustic leak detection.",
+   "evidence": "detection by optical leak imaging (Exhibit A), laser leak detector (Exhibit B), soap bubble screening (Exhibit C), organic vapor analysers (OVAs) and toxic vapor analysers (TVAs) (Exhibit D) and acoustic leak detection (Exhibit E)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which Appendix A exhibit shows soap bubble screening?",
+   "answer": "Exhibit C.",
+   "evidence": "soap bubble screening (Exhibit C)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which Appendix A exhibit shows organic vapor analysers and toxic vapor analysers?",
+   "answer": "Exhibit D.",
+   "evidence": "organic vapor analysers (OVAs) and toxic vapor analysers (TVAs) (Exhibit D)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which quantification equipment does Appendix A Exhibit 1 list for fugitive equipment and process leaks?",
+   "answer": "Calibrated vent bag, high volume sampler, vane and hotwire anemometers, turbine meter, and an acoustic detection device for through-valve leaks.",
+   "evidence": "quantification by calibrated vent bag (Exhibit F), high volume sampler (Exhibit G), vane anemometer and hotwire anemometer (Exhibit H), turbine meter (Exhibit I) and acoustic detection device for through-valve leaks (Exhibit J)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which Appendix A exhibit shows the turbine meter?",
+   "answer": "Exhibit I.",
+   "evidence": "turbine meter (Exhibit I)"
+  },
+  {
+   "type": "lookup",
+   "kind": "table",
+   "question": "Which Appendix A exhibit shows the acoustic detection device for through-valve leaks?",
+   "answer": "Exhibit J.",
+   "evidence": "acoustic detection device for through-valve leaks (Exhibit J)"
+  }
+ ],
+ "Appendix-A-fig-exhibitA-p14": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit A show?",
+   "answer": "Photographs of optical gas imaging cameras and what they show.",
+   "evidence": "Photographs of optical gas imaging cameras and what they show."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Which cameras appear in the top row of Appendix A Exhibit A?",
+   "answer": "Two different optical gas imaging cameras, one compact with a display and one larger with a lens barrel.",
+   "evidence": "The top row shows two different optical gas imaging cameras, one compact with a display and one larger with a lens barrel."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the middle row of Appendix A Exhibit A show?",
+   "answer": "An infrared image in which a leak plume appears as smoke, and a worker in a hard hat holding a camera to his eye.",
+   "evidence": "The middle row shows an infrared image in which a leak plume appears as smoke, and a worker in a hard hat holding a camera to his eye."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the bottom row of Appendix A Exhibit A show?",
+   "answer": "A storage tank in an ordinary photo and the same tank in the camera's black and white infrared view, where a dark plume of gas rises from the tank roof.",
+   "evidence": "The bottom row shows a storage tank in an ordinary photo and the same tank in the camera's black and white infrared view, where a dark plume of gas rises from the tank roof."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "How does a leak plume appear in the infrared image of Appendix A Exhibit A?",
+   "answer": "As smoke.",
+   "evidence": "an infrared image in which a leak plume appears as smoke"
+  }
+ ],
+ "Appendix-A-fig-exhibitB-p15": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit B show?",
+   "answer": "A laser leak detector: two photos of workers in orange safety vests holding a hand-held laser detector with a back-mounted unit.",
+   "evidence": "Laser leak detector. Two photos show workers in orange safety vests holding a hand-held laser detector with a back-mounted unit, one in a yard and one at a fenced piping site."
+  },
+  {
+   "type": "quantification",
+   "kind": "diagram",
+   "question": "What scan distance does the Appendix A Exhibit B laser leak detector example use?",
+   "answer": "15 m (50 ft).",
+   "evidence": "from a scan distance of 15 m (50 ft)"
+  },
+  {
+   "type": "quantification",
+   "kind": "diagram",
+   "question": "What IR beam footprint does the Appendix A laser leak detector example give?",
+   "answer": "4.9 m (16 ft) x .3 m (11 inches) at 15 m (50 ft).",
+   "evidence": "the IR beam footprint is 4.9 m (16 ft) x .3 m (11 inches) at 15 m (50 ft)"
+  },
+  {
+   "type": "quantification",
+   "kind": "diagram",
+   "question": "Which background methane and average plume concentration does the Appendix A laser leak detector example use?",
+   "answer": "Background methane of 1 ppm and an average plume concentration of 20 ppm.",
+   "evidence": "background methane is 1 ppm; average plume concentration is 20 ppm"
+  },
+  {
+   "type": "quantification",
+   "kind": "diagram",
+   "question": "What plume width does the Appendix A RMLD worked example use?",
+   "answer": "2 m, the distance the IR beam passes through the plume.",
+   "evidence": "plume width (distance the IR beam passes through the plume) is 2 m"
+  },
+  {
+   "type": "quantification",
+   "kind": "diagram",
+   "question": "What RMLD reading does the Appendix A example give, and how is it calculated?",
+   "answer": "55 ppm-m, from background + leak = (15 m x 1 ppm) + (2 m x 20 ppm).",
+   "evidence": "The RMLD reading is background + leak = (15 m x 1 ppm) + (2 m x 20 ppm) = 55 ppm-m."
+  }
+ ],
+ "Appendix-A-fig-exhibitC-p16": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit C show?",
+   "answer": "Soap bubble leak detection, shown with two photos.",
+   "evidence": "Soap bubble leak detection, shown with two photos."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the first photo of soap bubble leak detection in Appendix A Exhibit C show?",
+   "answer": "A red flanged pipe joint with white soap foam on and around its bolts, where gas is leaking through the joint.",
+   "evidence": "The first shows a red flanged pipe joint with white soap foam on and around its bolts, where gas is leaking through the joint."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the second photo of soap bubble leak detection show?",
+   "answer": "A small valve on a brown pipe with large soap bubbles forming on the fitting.",
+   "evidence": "The second shows a small valve on a brown pipe with large soap bubbles forming on the fitting."
+  }
+ ],
+ "Appendix-A-fig-exhibitD-p17": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit D show?",
+   "answer": "An organic vapor analyzer (OVA) and a toxic vapor analyzer (TVA).",
+   "evidence": "Organic vapor analyzer (OVA) and toxic vapor analyzer (TVA)."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the photo in Appendix A Exhibit D show?",
+   "answer": "A worker in an orange hard hat and safety vest holding the probe of a hand-held analyzer to a pipe fitting outdoors, with the instrument box on his chest.",
+   "evidence": "A photo shows a worker in an orange hard hat and safety vest holding the probe of a hand-held analyzer to a pipe fitting outdoors, with the instrument box on his chest."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the picture titled Toxic Vapor Analyzer in Appendix A Exhibit D show?",
+   "answer": "The instrument with a keypad, a display and a probe with a hand-held readout.",
+   "evidence": "A second picture, titled Toxic Vapor Analyzer, shows the instrument with a keypad, a display and a probe with a hand-held readout."
+  }
+ ],
+ "Appendix-A-fig-exhibitE-p17": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit E show?",
+   "answer": "Acoustic leak detectors.",
+   "evidence": "Acoustic leak detectors."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the photo titled Acoustic Leak in Appendix A Exhibit E show?",
+   "answer": "A worker in a hard hat holding a probe against a valve while carrying a portable meter.",
+   "evidence": "A photo titled Acoustic Leak shows a worker in a hard hat holding a probe against a valve while carrying a portable meter."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the ultrasonic probe picture in Appendix A Exhibit E show?",
+   "answer": "A black pistol-grip ultrasonic probe held in a hand.",
+   "evidence": "one picture shows a black pistol-grip ultrasonic probe held in a hand"
+  },
+  {
+   "type": "quantification",
+   "kind": "photo",
+   "question": "What reading is displayed on the ultrasonic leak detection meter in Appendix A Exhibit E?",
+   "answer": "58dB 40KHz.",
+   "evidence": "the meter with a display reading 58dB 40KHz"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Which controls are labelled on the ultrasonic leak detection meter in Exhibit E?",
+   "answer": "Sensitivity, Store and Phones.",
+   "evidence": "controls labelled Sensitivity, Store and Phones"
+  }
+ ],
+ "Appendix-A-fig-exhibitF-p18": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit F show?",
+   "answer": "A calibrated vent bag: a worker holding a pink inflatable bag over the end of a vent pipe.",
+   "evidence": "Calibrated vent bag. A worker in a hard hat, ear defenders and a safety harness holds a pink inflatable bag over the end of a vent pipe with an orange cone fitted to collect the gas."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "How is the calibrated vent bag fitted to the vent in Appendix A Exhibit F?",
+   "answer": "A pink inflatable bag is held over the end of a vent pipe with an orange cone fitted to collect the gas.",
+   "evidence": "holds a pink inflatable bag over the end of a vent pipe with an orange cone fitted to collect the gas"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "Which safety gear does the worker wear in the calibrated vent bag photo?",
+   "answer": "A hard hat, ear defenders and a safety harness.",
+   "evidence": "A worker in a hard hat, ear defenders and a safety harness"
+  }
+ ],
+ "Appendix-A-fig-exhibitG-p18": [
+  {
+   "type": "definition",
+   "kind": "photo",
+   "question": "What does OGMP Appendix A Exhibit G show?",
+   "answer": "A high volume sampler used for leak measurement.",
+   "evidence": "High volume sampler. Under Leak Measurement Using High Volume Sampler, one photo shows a worker in a hard hat wearing a backpack unit and holding a hose probe against a large pipe fitting at a gas site."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the first photo of the high volume sampler in Appendix A Exhibit G show?",
+   "answer": "A worker in a hard hat wearing a backpack unit and holding a hose probe against a large pipe fitting at a gas site.",
+   "evidence": "one photo shows a worker in a hard hat wearing a backpack unit and holding a hose probe against a large pipe fitting at a gas site"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What does the second photo of the high volume sampler show?",
+   "answer": "A worker using a portable sampler box with controls and displays, with a hose held against a corroded pipe flange.",
+   "evidence": "A second photo shows a worker using a portable sampler box with controls and displays, with a hose held against a corroded pipe flange."
+  }
+ ]
+}
