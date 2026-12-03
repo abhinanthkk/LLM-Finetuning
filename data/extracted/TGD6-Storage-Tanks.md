@@ -29,12 +29,12 @@ The composition of tank vapors varies based on the type of production and the ty
 
 may be configured in a variety of ways, and the configuration should be identified to determine whether the source is mitigated or unmitigated. Some options include the following:
 
-Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks A: Configuration: Tank vapors are emitted to the atmosphere via routing through an open vent, unlit flare 2 , and/or through openings in the fixed roof of an oil or condensate production tank (e.g., open/unsealed thief hatch, cracks/corrosion in tank roof, weighted pressure/vacuum relief valve). Exhibit; Mitigated or Unmitigated: Unmitigated.
-Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks A: Configuration: Tank vapors are recovered by routing to a Vapor Recovery Unit (VRU) system and directing to productive use (e.g., fuel gas, compressor suction, gas lift). Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low B or no emissions) (OPTION A).
-Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks A: Configuration: Stabilization towers are installed ahead of tanks to reduce the amount of entrained gas and flash gas emitted from the tank(s).; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low B or no emissions) (OPTION B).
-Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks A: Configuration: Tank vapors are routed to a flare/combustion device.; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low B or no emissions) (OPTION C).
+Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks: Configuration: Tank vapors are emitted to the atmosphere via routing through an open vent, unlit flare 2 , and/or through openings in the fixed roof of an oil or condensate production tank (e.g., open/unsealed thief hatch, cracks/corrosion in tank roof, weighted pressure/vacuum relief valve). Exhibit; Mitigated or Unmitigated: Unmitigated.
+Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks: Configuration: Tank vapors are recovered by routing to a Vapor Recovery Unit (VRU) system and directing to productive use (e.g., fuel gas, compressor suction, gas lift). Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low B or no emissions) (OPTION A).
+Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks: Configuration: Stabilization towers are installed ahead of tanks to reduce the amount of entrained gas and flash gas emitted from the tank(s).; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low B or no emissions) (OPTION B).
+Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks: Configuration: Tank vapors are routed to a flare/combustion device.; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low B or no emissions) (OPTION C).
 
-[Table 6.1: Configurations for A]
+[Table 6.1: Configurations for]
 
 A Hydrocarbon liquids withdrawn from an atmospheric pressure storage tank or vessel, or from a vapor stripping tower, are considered stabilized (i.e. volatile gases are expelled). Stabilized oil can be stored in a floating roof
 

@@ -113,14 +113,13 @@ emission factor per cylinder and the average number of cylinders for compressors
 
 [Emission Factors]
 
-Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing A,B,C: Industry Sector; Methane Emission Factor: Methane Emission Factor (scm/hour-compressor); Methane Emission Factor: Methane Emission Factor (scf/hour-compressor).
-Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing A,B,C: Production (Well Pads) 17; Methane Emission Factor: 0.031; Methane Emission Factor: 1.08.
-Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing A,B,C: Gathering & Boosting 18; Methane Emission Factor: 2.4; Methane Emission Factor: 85.5.
-Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing A,B,C: Processing 19; Methane Emission Factor: 4.03; Methane Emission Factor: 142.5.
-Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing A,B,C: Transmission 20; Methane Emission Factor: 5.3; Methane Emission Factor: 188.1.
-Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing A,B,C: Storage 21; Methane Emission Factor: 6.5; Methane Emission Factor: 229.5.
+Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing: Industry Sector: Production (Well Pads); Methane Emission Factor (scm/hour-compressor): 0.031; Methane Emission Factor (scf/hour-compressor): 1.08.
+Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing: Industry Sector: Gathering & Boosting; Methane Emission Factor (scm/hour-compressor): 2.4; Methane Emission Factor (scf/hour-compressor): 85.5.
+Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing: Industry Sector: Processing; Methane Emission Factor (scm/hour-compressor): 4.03; Methane Emission Factor (scf/hour-compressor): 142.5.
+Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing: Industry Sector: Transmission; Methane Emission Factor (scm/hour-compressor): 5.3; Methane Emission Factor (scf/hour-compressor): 188.1.
+Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing: Industry Sector: Storage; Methane Emission Factor (scm/hour-compressor): 6.5; Methane Emission Factor (scf/hour-compressor): 229.5.
 
-[Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing A,B,C]
+[Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing]
 
 A These compressor-based operating emission factors assume an average number of cylinders per compressor as follows: Production (4), Gathering and Boosting (3.3), Processing (2.5), Transmission (3.3), and Storage (4.5).
 

@@ -61,8 +61,7 @@ Table 7.1: Configurations for Well Liquids Unloading: Configuration: Plunger lif
 
 [Table 7.1: Configurations for Well Liquids Unloading]
 
-Table 7.1: Configurations for Well Liquids Unloading: Configuration: Pumps (e.g., electric submersible pump, jet pump, progressive cavity pumps) are used to removed liquids from the well and abate or negate the need for manual unloading (Option D). Exhibit; Mitigated or Unmitigated: Mitigated.
-Table 7.1: Configurations for Well Liquids Unloading: Configuration: Gas lift or wellsite compressor is used to remove or reduce liquids in the well (and hence abate the need for manual unloading) (Option D).; Mitigated or Unmitigated: Mitigated.
+Table 7.1: Configurations for Well Liquids Unloading: operator has optimized the plunger lift operations such that vented emissions are substantially less than manual liquids unloading venting (Option C). Exhibit B Pumps (e.g., electric submersible pump, jet pump, progressive cavity pumps) are used to removed liquids from the well and abate or negate the need for manual unloading (Option D). Exhibit: Gas lift or wellsite compressor is used to remove or reduce liquids in the well (and hence abate the need for manual unloading) (Option D).; Mitigated: Mitigated.
 
 Configurations that are not identified above as "mitigated" for methane emissions should be quantified and evaluated for mitigation, as described in the sections below. Even in the mitigated situations described above, operators should evaluate the system to ensure that it is not malfunctioning, which could result in higher methane emission levels.
 
@@ -382,27 +381,23 @@ For wells that employ or are equipped with liquid unloading methods that remove 
 
 Emissions factors were developed from available public data are summarized in the Tables below.
 
-Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 ): Source; Methane Emission Factor: (thousand scm/year/well); Methane Emission Factor: (thousand scf/year/well).
-Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 ): Liquids Unloading Venting - without using plunger lifts; Methane Emission Factor: 9; Methane Emission Factor: 304.
-Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 ): Liquids Unloading Venting - using plunger lifts; Methane Emission Factor: 14; Methane Emission Factor: 345.
+Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 ): Source: Liquids Unloading Venting - without using plunger lifts; Methane Emission Factor (thousand scm/year/well): 9; Methane Emission Factor (thousand scf/year/well): 304.
+Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 ): Source: Liquids Unloading Venting - using plunger lifts; Methane Emission Factor (thousand scm/year/well): 14; Methane Emission Factor (thousand scf/year/well): 345.
 
 [Table 7.2: Methane Emission Factors (Source: API and ANGA report 18 )]
 
 18 From API, ANGA. Characterizing Pivotal Sources of Methane Emissions from Natural Gas Production. Sept 21, 2012. Retrieved from: http://www.api.org/~/media/Files/News/2012/12-October/API-ANGA-Survey-Report.pdf.
 
+[Table 7.3: Methane Emission Factors (Source: Adapted from 2012 and 2013 reports to the US Greenhouse Gas Reporting Program 19 )]
 
-## Table 7.3: Methane Emission Factors (Source: Adapted from 2012 and 2013 reports to the US Greenhouse Gas Reporting Program 19 )
+Table 7.3: Methane Emission Factors (Source: Adapted from 2012 and 2013 reports to the US Greenhouse Gas Reporting Program 19 ): Source: Liquids Unloading Venting - without using plunger lifts; Methane Emission Factor (scm/year/event): 96.3; Methane Emission Factor (scf/year/event): 3,400.
+Table 7.3: Methane Emission Factors (Source: Adapted from 2012 and 2013 reports to the US Greenhouse Gas Reporting Program 19 ): Source: Liquids Unloading Venting - using plunger lifts; Methane Emission Factor (scm/year/event): 4.7; Methane Emission Factor (scf/year/event): 166.
 
-Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 ): Source; Methane Emission Factor: (scm/year/event); Methane Emission Factor: (scf/year/event).
-Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 ): Liquids Unloading Venting - without using plunger lifts; Methane Emission Factor: 96.3; Methane Emission Factor: 3,400.
-Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 ): Liquids Unloading Venting - using plunger lifts; Methane Emission Factor: 4.7; Methane Emission Factor: 166.
-
-Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Source; Methane Emissions Factor: scm/event; Methane Emissions Factor: scf methane/event; Methane Emissions Factor: Average Events/Year.
-Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Liquids Unloading without Plunger Lift (manual venting to atmosphere) – < 10 events per year; Methane Emissions Factor: 609; Methane Emissions Factor: 21,500; Methane Emissions Factor: 2.9.
-Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Liquids Unloading without Plunger Lift (manual venting to atmosphere) – 11 to 50 events per year; Methane Emissions Factor: 682; Methane Emissions Factor: 24,100; Methane Emissions Factor: 20.3.
-Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Liquids Unloading without Plunger Lift (manual venting to atmosphere) – 51 to 200 events per year; Methane Emissions Factor: 991; Methane Emissions Factor: 35,000; Methane Emissions Factor: 75.6.
-Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Liquids Unloading with Plunger Lift – Plunger Lift < 100 events/year; Methane Emissions Factor: 273; Methane Emissions Factor: 9,650; Methane Emissions Factor: 7.7.
-Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Liquids Unloading with Plunger Lift – Plunger Lift > 100 events/year; Methane Emissions Factor: 36; Methane Emissions Factor: 1,260; Methane Emissions Factor: 1200.
+Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Source: Liquids Unloading without Plunger Lift (manual venting to atmosphere) – < 10 events per year; Methane Emissions Factor scm/event: 609; Methane Emissions Factor scf methane/event: 21,500; Methane Emissions Factor Average Events/Year: 2.9.
+Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Source: Liquids Unloading without Plunger Lift (manual venting to atmosphere) – 11 to 50 events per year; Methane Emissions Factor scm/event: 682; Methane Emissions Factor scf methane/event: 24,100; Methane Emissions Factor Average Events/Year: 20.3.
+Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Source: Liquids Unloading without Plunger Lift (manual venting to atmosphere) – 51 to 200 events per year; Methane Emissions Factor scm/event: 991; Methane Emissions Factor scf methane/event: 35,000; Methane Emissions Factor Average Events/Year: 75.6.
+Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Source: Liquids Unloading with Plunger Lift – Plunger Lift < 100 events/year; Methane Emissions Factor scm/event: 273; Methane Emissions Factor scf methane/event: 9,650; Methane Emissions Factor Average Events/Year: 7.7.
+Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 ): Source: Liquids Unloading with Plunger Lift – Plunger Lift > 100 events/year; Methane Emissions Factor scm/event: 36; Methane Emissions Factor scf methane/event: 1,260; Methane Emissions Factor Average Events/Year: 1200.
 
 [Table 7.4: Methane Emissions Factors (Source: UT Study 20 )]
 

@@ -87,11 +87,10 @@ gas hydrocarbon composition, wet gas flow rate, wet gas temperature and pressure
 
 If direct measurement or engineering calculation with software is not selected, Partners can instead use an emission factor method. Using this method, Partners apply an emission factor that represents emissions of methane volume per year per dehydrator, adjusted for the actual operating factor of the dehydrators. Partners are encouraged to use emission factors that best represent conditions and practices at their facilities. Table 5.2 presents default methane emission factors for glycol dehydrators. The recommended methane emission factor varies by industry segment and do not include the emissions from gas-assisted glycol pumps or stripping gas, which can be a significant source of CH4 emissions.
 
-Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Industry Segment; Methane Emission Factor 7: (scm/MM scm throughput); Methane Emission Factor 7: (scf/MMscf throughput).
-Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Production; Methane Emission Factor 7: 275.6; Methane Emission Factor 7: 275.6.
-Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Processing; Methane Emission Factor 7: 121.6; Methane Emission Factor 7: 121.6.
-Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Transmission; Methane Emission Factor 7: 93.72; Methane Emission Factor 7: 93.72.
-Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Storage; Methane Emission Factor 7: 117.2; Methane Emission Factor 7: 117.2.
+Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Industry Segment: Production; Methane Emission Factor (scm/MM scm throughput): 275.6; Methane Emission Factor (scf/MMscf throughput): 275.6.
+Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Industry Segment: Processing; Methane Emission Factor (scm/MM scm throughput): 121.6; Methane Emission Factor (scf/MMscf throughput): 121.6.
+Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Industry Segment: Transmission; Methane Emission Factor (scm/MM scm throughput): 93.72; Methane Emission Factor (scf/MMscf throughput): 93.72.
+Table 5.2: Default Emission Factors from Glycol Dehydrator Vents: Industry Segment: Storage; Methane Emission Factor (scm/MM scm throughput): 117.2; Methane Emission Factor (scf/MMscf throughput): 117.2.
 
 [Table 5.2: Default Emission Factors from Glycol Dehydrator Vents]
 

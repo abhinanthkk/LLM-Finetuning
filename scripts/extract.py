@@ -35,7 +35,15 @@ def is_number(v):
 
 def drop_marker(cell):
     """Remove a footnote letter left after a label ('controller vents A'); 'Option A', 'Type B', 'Level A' stay."""
-    return re.sub(r"(?<!Option)(?<!Type)(?<!Level)(?<=[a-z)”\"]) [A-C]$", "", cell).strip()
+    cell = re.sub(r"(?<!Option)(?<!Type)(?<!Level)(?<=[a-z)”\"]) [A-C]$", "", cell)
+    return re.sub(r"(?<!Option)(?<!Type)(?<!Level)(?<=[A-Za-z)])\s\d{1,2}$", "", cell).strip()     # 'Production (Well Pads) 17'
+
+
+def drop_header_marker(h):
+    """Footnote marks in a header: 'Service a' -> 'Service', 'EF (scf) b' -> 'EF (scf)', 'Factor A' / 'Factor 7' -> 'Factor'."""
+    h = re.sub(r"\s+[a-c](?=\s|$)", "", h)
+    h = re.sub(r"(?<=[a-z])\s+(?:[A-C]|\d{1,2})(?=\s*\()", "", h)          # 'Factor A (scm/h)' -> 'Factor (scm/h)'
+    return re.sub(r"(?<=[a-z)])\s+(?:[A-C]|\d{1,2})$", "", h).strip()
 
 
 def table_sentences(rows, header, caption, state=None):
@@ -64,24 +72,32 @@ def table_sentences(rows, header, caption, state=None):
 
 
 def table_parts(table):
-    """(header, rows) of a Docling table: header rows (cells flagged as column headers) merged per column,
-    so a two-row header becomes 'Methane Emission Factor (scm/hour)'."""
+    """(header, rows) of a Docling table. The header is the rows Docling flags as column headers, plus a following
+    row without numbers when the header has merged (empty or repeated) cells: 'Methane Emission Factor' over
+    '(scm/hour)' becomes 'Methane Emission Factor (scm/hour)'. Footnote marks are removed from it."""
     grid = [[clean(c.text) for c in row] for row in table.data.grid]
     flags = [all(c.column_header for c in row) for row in table.data.grid]
-    n_head = next((i for i, f in enumerate(flags) if not f), len(grid)) or 1     # leading header rows, at least one
+    n = next((i for i, f in enumerate(flags) if not f), len(grid)) or 1       # leading header rows, at least one
+    merged = lambda row: any(not c for c in row) or any(a == b for a, b in zip(row, row[1:]))
+    has_number = lambda row: any(re.search(r"\d", c) and is_number(c) for c in row)
+    while n < len(grid) - 1 and merged(grid[n - 1]) and any(grid[n]) and not has_number(grid[n]) and n < 3:
+        n += 1
     header = []
     for j in range(len(grid[0])):
         parts = []
-        for r in grid[:n_head]:
+        for r in grid[:n]:
             if r[j] and r[j] not in parts:
                 parts.append(r[j])
-        header.append(" ".join(parts))
-    return header, grid[n_head:]
+        parts = [p for p in parts if not any(p != q and p in q for q in parts)]   # 'Factor' inside 'Factor (scm/h)': keep the longer
+        header.append(drop_header_marker(" ".join(parts).replace("Classificatio n", "Classification")))   # word wrapped by the PDF cell
+    return header, grid[n:]
 
 
 def tidy_caption(text):
     """Caption without trailing footnote numbers ('... Devices 37'), with a space after 'Table 4.3:'."""
     text = re.sub(r"\s+\d{1,3}(,\d{1,3})*$", "", clean(text))
+    text = re.sub(r"(?<!Option)(?<!Type)(?<!Level)(?<=[a-z)])\s+[A-C](,[A-C])*$", "", text)       # 'Rod Packing A,B,C'
+
     return re.sub(r"^(Table \d+\.\d+):(?=\S)", r"\1: ", text)
 
 
@@ -117,33 +133,53 @@ def doc_title(header):
     return re.sub(r"^Number (\d+):?\s*", r"Number \1: ", re.sub(r"\s+", " ", m.group(1)).strip(" :"))
 
 
-def read_document(doc, words):
+GOLD = json.loads((OUT / "gold" / "tables.json").read_text(encoding="utf-8")) if (OUT / "gold" / "tables.json").exists() else {}
+
+
+def read_document(doc, words, short=""):
     """Walk a Docling document in reading order and return (title, sections), sections being a list of
     (heading, pages, text). The page header `words` are stripped wherever Docling put them, footers are dropped,
     footnotes are kept."""
     title = doc_title(" ".join(words))
 
-    sections, heading, pages, buf, last_table = [], "Introduction", set(), [], None
+    sections, heading, pages, buf, last_table, pending = [], "Introduction", set(), [], None, ""
     for it, _ in doc.iterate_items():
         label, page = it.label.value, (it.prov[0].page_no if it.prov else 0)
         if label == "picture":
             continue                                             # pictures are not read yet; captions are kept below
         if label == "table":
             header_row, rows = table_parts(it)
-            caption = tidy_caption(it.caption_text(doc))
+            first = [clean(c.text) for c in it.data.grid[0]]
+            caption = tidy_caption(it.caption_text(doc)) or pending     # Docling sometimes leaves a caption unattached
+            pending = ""
+            # a table without caption continues the previous one when it has no header of its own: its first row is data
+            # (it has numbers) or repeats the previous header
+            continued = (not caption and last_table is not None and len(header_row) == len(last_table[0])
+                         and (any(is_number(c) for c in first) or header_row == last_table[0]))
+            if continued and last_table[3]:
+                continue                                           # continuation of a table replaced by its verified version
+            gold = GOLD.get(f"{short}|{(re.match(r'Table \d+\.\d+', caption) or re.match('x', 'x')).group(0)}")
+            if gold:                                               # hand-verified rows replace Docling's (merged cells were split)
+                header_row, rows, caption = gold["header"], gold["rows"], gold["caption"]
             state = None
-            if not caption and last_table and len(header_row) == len(last_table[0]):    # table continued on a new page
-                if rows and [clean(c) for c in rows[0]] == last_table[0]:
+            if continued:
+                if any(is_number(c) for c in first):
+                    rows = [first] + rows                          # the first row is data, not a header
+                elif rows and [clean(c) for c in rows[0]] == last_table[0]:
                     rows = rows[1:]
                 header_row, caption, state = last_table[0], last_table[1], last_table[2]
             sents, state = table_sentences(rows, header_row, caption, state)
-            last_table = (header_row, caption, state)
+            if not sents and caption and any(header_row):          # a blank form: keep its column names
+                sents = [f"[{caption}] This form has the columns: " + "; ".join(h for h in header_row if h) + "."]
+            last_table = (header_row, caption, state, bool(gold))
             if sents:
                 buf.append("\n".join(sents)); pages.add(page)
             continue
         text = strip_header(clean(it.text), words)
         if not re.search(r"[A-Za-z]", text):
             continue                                             # stray symbols, or an item that was only the header
+        if label == "section_header" and re.match(r"^Table \d+\.\d+", text):
+            label = "caption"                                    # Docling sometimes reads a table caption as a heading
         if label == "section_header":
             if re.match(r"^(TECHNICAL GUIDANCE DOCUMENT|APPENDIX A)", text):
                 continue                                         # document title block
@@ -151,6 +187,7 @@ def read_document(doc, words):
                 sections.append((heading, pages, "\n\n".join(buf)))
             heading, pages, buf = text, set(), []
             continue
+        pending = tidy_caption(text) if label == "caption" and text.startswith("Table") else ""     # a caption right before a table
         if label == "caption":
             text = f"[{tidy_caption(text) if text.startswith('Table') else text}]"
         elif label == "list_item":
@@ -229,7 +266,7 @@ def main():
     for pdf in sorted(SRC.glob("*.pdf")):
         short = re.search(r"OGMP-(.+?)_CCAC", pdf.name).group(1)              # short document id, e.g. TGD3-Centrifugal-Compressors
         words = headers[short] = header_words(pdf)
-        title, sections = read_document(convert(converter, pdf, short), words)
+        title, sections = read_document(convert(converter, pdf, short), words, short)
         sections[0:0] = [("Introduction", {1}, " ".join(words))]              # the page header, kept once at the start
         md = [f"# {title}\n"] + [f"\n## {h}\n\n{t}\n" for h, _, t in sections]
         (OUT / "extracted" / f"{short}.md").write_text("\n".join(md), encoding="utf-8")
@@ -274,6 +311,9 @@ assert table_sentences([["Transmission", "Transmission", "Transmission"], ["High
     "T: Source: Transmission – Low bleed; EF (scf): 1.4."]          # repeated merged cell = section row; number not copied down
 assert tidy_caption("Table 1.5: High-Bleed Pneumatic Devices 37") == "Table 1.5: High-Bleed Pneumatic Devices"
 assert tidy_caption("Table 4.3:Typical Costs") == "Table 4.3: Typical Costs"
+assert tidy_caption("Table 4.2: Default Factors for Rod Packing A,B,C") == "Table 4.2: Default Factors for Rod Packing"
+assert drop_header_marker("Methane Emission Factor A (scm/h)") == "Methane Emission Factor (scm/h)" and drop_header_marker("Service a") == "Service"
+assert drop_header_marker("EF (scf THC/h/source) b") == "EF (scf THC/h/source)" and drop_header_marker("Methane Emissions Factor 14 (scf)") == "Methane Emissions Factor (scf)"
 assert doc_title("CCAC OGMP - Technical Guidance Document Number 5 Glycol Dehydrators Modified: April 2017") == "Number 5: Glycol Dehydrators"
 assert doc_title("APPENDIX A: CONDUCTING EMISSIONS SURVEYS, INCLUDING EMISSION DETECTION AND QUANTIFICATION EQUIPMENT May 2017") == (
     "APPENDIX A: CONDUCTING EMISSIONS SURVEYS, INCLUDING EMISSION DETECTION AND QUANTIFICATION EQUIPMENT")

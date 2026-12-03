@@ -408,16 +408,19 @@ B GRI. Methane Emissions from the Natural Gas Industry. Volume 12. Page 52. June
 https://www.epa.gov/sites/production/files/2016-08/documents/12_pneumatic.pdf.
 
 
-## Table 1.3: Default Emission Factors for Pneumatic Pumps
+## APPENDIX
 
-Table 1.2: Default Emission Factors for Pneumatic Controller Vents: Sector/Source: Oil & Gas Production – Pneumatic pumps - Diaphragm ("Unmitigated"); Methane Emission Factor (scm/hour/device): 0.53; Methane Emission Factor (scf/hour/device): 18.58.
-Table 1.2: Default Emission Factors for Pneumatic Controller Vents: Sector/Source: Oil & Gas Production – Pneumatic pumps - Piston ("Unmitigated"); Methane Emission Factor (scm/hour/device): 0.06; Methane Emission Factor (scf/hour/device): 2.03.
-Table 1.2: Default Emission Factors for Pneumatic Controller Vents: Sector/Source: Oil & Gas Production – Solar, electric, or instrument air pump ("Mitigated"); Methane Emission Factor (scm/hour/device): 0.0; Methane Emission Factor (scf/hour/device): 0.0.
+[Table 1.3: Default Emission Factors for Pneumatic Pumps]
+
+Table 1.3: Default Emission Factors for Pneumatic Pumps: Sector/Source: Oil & Gas Production – Pneumatic pumps - Diaphragm ("Unmitigated"); Methane Emission Factor (scm/hour/pump): 0.53; Methane Emission Factor (scf/hour/pump): 18.58.
+Table 1.3: Default Emission Factors for Pneumatic Pumps: Sector/Source: Oil & Gas Production – Pneumatic pumps - Piston ("Unmitigated"); Methane Emission Factor (scm/hour/pump): 0.06; Methane Emission Factor (scf/hour/pump): 2.03.
+Table 1.3: Default Emission Factors for Pneumatic Pumps: Sector/Source: Oil & Gas Production – Solar, electric, or instrument air pump ("Mitigated"); Methane Emission Factor (scm/hour/pump): 0.0; Methane Emission Factor (scf/hour/pump): 0.0.
 
 A Table 7-2, Control Technique Guidelines, USEPA (August 18, 2015), Data Source: EPA/GRI. Methane Emissions from the Natural Gas Industry, Volume 13: Chemical Injection Pumps. June 1996. (EPA-600/R -96-080m), Sections 5.1 - Diaphragm Pumps and 5.2 - Piston Pumps.
 
+[Table 1.4: Pneumatic Controller Survey Form]
 
-## Table 1.4: Pneumatic Controller Survey Form
+[Table 1.4: Pneumatic Controller Survey Form] This form has the columns: Company Device Identifier; Classification based on time series (intermittent (I) OR continuous (C); Manufacturer/ Model; Manufacturer Classification (High (H), Low (L)); Controller application (Level, Temperature, Pressure, Position, Safety); Tubing Diameter (in or m); Tubing Length Between Device and Control Valve (in or m); Supply Pressure(psig or kPag); Actuation frequency (average number of actuations per hour).
 
 Table 1.5: High-Bleed Pneumatic Devices: Pneumatic Device: Norriseal 1001 38; Average Bleed Rate (scm/hr): 0.19; Type: Level Controller.
 Table 1.5: High-Bleed Pneumatic Devices: Pneumatic Device: Fisher i2P-100; Average Bleed Rate (scm/hr): 0.22; Type: Transducer.
