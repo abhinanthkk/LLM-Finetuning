@@ -4,31 +4,19 @@ A domain question-answering assistant for oil and gas engineers, made by fine-tu
 **QLoRA** on the OGMP (Oil & Gas Methane Partnership) technical guidance documents. Fine-tuning only, no retrieval:
 the model answers from what it learned.
 
-## Results
+## Status
 
-Test: 70 facts from training, each asked with a new hand-written wording the model never saw.
+The project is being rebuilt with a new extraction method (layout-aware text and table extraction, plus
+diagrams and images turned into text), so `data/` and `outputs_v2/` are regenerated from scratch.
 
-| | Base | Fine-tuned |
-|---|---|---|
-| BLEU | 0.8 | 41.6 |
-| ROUGE-L F1 | 0.097 | 0.531 |
-| Relevance (embedding cosine) | 0.714 | 0.822 |
-| Manual grade: correct / partial / wrong | 0 / 4 / 66 | 32 / 14 / 24 |
-
-On 20 facts held out of all training QA pairs, both models get 1 of 20 right: the model learns facts it is trained
-to answer, not facts it only read as passages. Full results, training curves and error analysis:
-[`outputs_v2/RESULTS.md`](outputs_v2/RESULTS.md).
+The previous version, with its data and results (fine-tuned model 32 / 14 / 24 correct / partial / wrong on 70
+reworded test questions, base model 0 / 4 / 66), is kept at git tag `v2-final`
+(`git checkout v2-final`); its trained adapter is attached to the release `v2-adapter`.
 
 ## Setup
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-```
-
-The fine-tuned adapter weights (71 MB) are a release asset, not in git. To use the trained model without retraining:
-
-```bash
-gh release download v2-adapter --repo abhinanthkk/LLM-Finetuning --dir outputs_v2/adapter
 ```
 
 Download the 10 OGMP technical guidance PDFs (TGD1 to TGD9 and Appendix A) from the CCAC OGMP page into `OGMP docs/`.
