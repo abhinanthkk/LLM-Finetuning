@@ -10,13 +10,13 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
 GEN = "unsloth/Qwen3-1.7B-unsloth-bnb-4bit"          # Qwen3-1.7B, pre-quantized to 4-bit (cached locally)
-PROMPT = """Rewrite this question about oil and gas methane emissions in 5 different ways.
+PROMPT = """Rewrite this question about oil and gas methane emissions in 6 different ways.
 Rules: keep exactly the same meaning; keep every number, unit, table number and equipment name; always keep
 the equipment or emission source the question is about.
 Make each rewrite clearly different: use different words and a different sentence structure, and start each one
 with a different word than the original (for example "Which", "In the OGMP guidance,", "For", "Could you explain",
 "According to"). Each rewrite must be one question ending with "?".
-Output exactly 5 lines, one question per line, nothing else.
+Output exactly 6 lines, one question per line, nothing else.
 
 Question: {q}"""
 
@@ -63,12 +63,14 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--batch", type=int, default=24)
     ap.add_argument("--only-missing", action="store_true", help="retry questions that got no rewording, keep the rest")
+    ap.add_argument("--top-up", action="store_true", help="ask again for questions with fewer than 4 rewordings and add the new ones")
     args = ap.parse_args()
     pairs = [json.loads(l) for l in open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8")][:args.limit]
     previous = {}
-    if args.only_missing:
+    if args.only_missing or args.top_up:
         previous = {r["id"]: r for r in map(json.loads, open(ROOT / "data/qa/paraphrases.jsonl", encoding="utf-8"))}
-        pairs = [p for p in pairs if not previous.get(p["id"], {}).get("paraphrases")]
+        need = 4 if args.top_up else 1
+        pairs = [p for p in pairs if len(previous.get(p["id"], {}).get("paraphrases", [])) < need]
 
     tok = AutoTokenizer.from_pretrained(GEN)
     tok.padding_side = "left"
@@ -79,12 +81,12 @@ def main():
         enc = tok.apply_chat_template(msgs, add_generation_prompt=True, enable_thinking=False, padding=True,
                                       return_tensors="pt", return_dict=True).to("cuda")
         with torch.no_grad():
-            out = model.generate(**enc, max_new_tokens=360, do_sample=True, temperature=0.9, top_p=0.9,
+            out = model.generate(**enc, max_new_tokens=440, do_sample=True, temperature=0.9, top_p=0.9,
                                  pad_token_id=tok.pad_token_id)
         for g in out:
             text = tok.decode(g[enc["input_ids"].shape[1]:], skip_special_tokens=True)
             lines = [re.sub(r"^\s*(\d+[.)]|[-*])\s*", "", l).strip() for l in text.split("\n")]
-            raw.append([l for l in lines if l][:5])
+            raw.append([l for l in lines if l][:6])
         print(f"  {min(k + args.batch, len(pairs))}/{len(pairs)}", flush=True)
     del model
     torch.cuda.empty_cache()
@@ -94,12 +96,12 @@ def main():
     reasons, kept = {}, 0
     results = dict(previous)
     for p, cands in zip(pairs, raw):
-        good = []
+        good = list(previous.get(p["id"], {}).get("paraphrases", []))
         if cands:
             E = emb.encode([p["question"]] + cands, normalize_embeddings=True)
             for c, s in zip(cands, (E[1:] @ E[0]).tolist()):
                 r = valid(c, p["question"], s, p["answer"])
-                if r is None and c not in good and len(good) < 3:
+                if r is None and c not in good and len(good) < 4:
                     good.append(c)
                 else:
                     reasons[r or "duplicate"] = reasons.get(r or "duplicate", 0) + 1
