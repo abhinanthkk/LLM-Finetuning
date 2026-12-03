@@ -1,0 +1,993 @@
+[
+ {
+  "id": "Appendix-A-p3-exhibit1",
+  "doc": "Appendix-A",
+  "page": 3,
+  "rect": [
+   36.0,
+   425.5,
+   576.0,
+   710.5
+  ],
+  "caption": "Exhibit 1: Summary of Methane Emissions Sources and Applicable Emissions Detection and",
+  "real_text": [
+   "Quantification Equipment",
+   "Emissions Source",
+   "Emissions Detection",
+   "Emissions Quantification Equipment",
+   "Equipment",
+   "Natural gas driven",
+   "pneumatic controllers",
+   "and pumps",
+   "",
+   "Optical leak Imaging",
+   "Exhibit A",
+   "",
+   "Calibrated Vent Bag      Exhibit F",
+   "",
+   "High volume sampler    Exhibit G",
+   "",
+   "Flow meter                      Exhibit H",
+   "",
+   "Laser leak detector",
+   "Exhibit B",
+   "Fugitive equipment and",
+   "process leaks",
+   "",
+   "Optical leak Imaging     Exhibit A",
+   "",
+   "Laser leak detector       Exhibit B",
+   "",
+   "Soap Bubble Screening Exhibit C",
+   "",
+   "Organic Vapor Analysers (OVAs)",
+   "and Toxic Vapor Analysers",
+   "(TVAs)                              Exhibit D",
+   "",
+   "Acoustic Leak Detection",
+   "Exhibit E",
+   "",
+   "Calibrated Vent Bag         Exhibit F",
+   "",
+   "High volume sampler       Exhibit G",
+   "",
+   "Vane anemometer           Exhibit H",
+   "",
+   "Hotwire anemometer      Exhibit H",
+   "",
+   "Turbine meter                   Exhibit I",
+   "",
+   "Acoustic Detection Device (for",
+   "through-valve leaks)        Exhibit J",
+   ""
+  ],
+  "label_images": 3,
+  "image": "data/figures/Appendix-A-p3-exhibit1.png"
+ },
+ {
+  "id": "Appendix-A-p14-exhibitA",
+  "doc": "Appendix-A",
+  "page": 14,
+  "rect": [
+   36.0,
+   126.4,
+   576.0,
+   610.2
+  ],
+  "caption": "Exhibit A – Optical Gas Imaging Camera36,37,38",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/Appendix-A-p14-exhibitA.png"
+ },
+ {
+  "id": "Appendix-A-p15-exhibitB",
+  "doc": "Appendix-A",
+  "page": 15,
+  "rect": [
+   36.0,
+   126.4,
+   576.0,
+   643.4
+  ],
+  "caption": "Exhibit B – Laser Leak Detector39,40",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/Appendix-A-p15-exhibitB.png"
+ },
+ {
+  "id": "Appendix-A-p16-exhibitC",
+  "doc": "Appendix-A",
+  "page": 16,
+  "rect": [
+   36.0,
+   167.8,
+   576.0,
+   688.3
+  ],
+  "caption": "Exhibit C – Soap Bubble Leak Detection41",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/Appendix-A-p16-exhibitC.png"
+ },
+ {
+  "id": "Appendix-A-p17-exhibitD",
+  "doc": "Appendix-A",
+  "page": 17,
+  "rect": [
+   36.0,
+   126.4,
+   576.0,
+   415.1
+  ],
+  "caption": "Exhibit D – Organic Vapor Analyzer (OVA) and Toxic Vapor Analyzer (TVA)42",
+  "real_text": [
+   "Toxic Vapor Analyzer"
+  ],
+  "label_images": 0,
+  "image": "data/figures/Appendix-A-p17-exhibitD.png"
+ },
+ {
+  "id": "Appendix-A-p17-exhibitE",
+  "doc": "Appendix-A",
+  "page": 17,
+  "rect": [
+   36.0,
+   416.1,
+   576.0,
+   655.2
+  ],
+  "caption": "Exhibit E – Acoustic Leak Detectors43",
+  "real_text": [
+   "Acoustic Leak",
+   "Ultrasonic Leak Detection – Probe and Meter"
+  ],
+  "label_images": 1,
+  "image": "data/figures/Appendix-A-p17-exhibitE.png"
+ },
+ {
+  "id": "Appendix-A-p18-exhibitF",
+  "doc": "Appendix-A",
+  "page": 18,
+  "rect": [
+   36.0,
+   126.4,
+   576.0,
+   401.3
+  ],
+  "caption": "Exhibit F – Calibrated Vent Bag44",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/Appendix-A-p18-exhibitF.png"
+ },
+ {
+  "id": "Appendix-A-p18-exhibitG",
+  "doc": "Appendix-A",
+  "page": 18,
+  "rect": [
+   36.0,
+   402.3,
+   576.0,
+   643.4
+  ],
+  "caption": "Exhibit G – High Volume Sampler45",
+  "real_text": [
+   "Leak Measurement Using High Volume Sampler",
+   "Leak Measurement Using a High"
+  ],
+  "label_images": 1,
+  "image": "data/figures/Appendix-A-p18-exhibitG.png"
+ },
+ {
+  "id": "Appendix-A-p19-exhibitH",
+  "doc": "Appendix-A",
+  "page": 19,
+  "rect": [
+   36.0,
+   154.0,
+   576.0,
+   594.5
+  ],
+  "caption": "Exhibit H –Hot Wire and Vane Anemometer46,47,48",
+  "real_text": [
+   "Vane Anemometer"
+  ],
+  "label_images": 1,
+  "image": "data/figures/Appendix-A-p19-exhibitH.png"
+ },
+ {
+  "id": "Appendix-A-p20-exhibitI",
+  "doc": "Appendix-A",
+  "page": 20,
+  "rect": [
+   36.0,
+   126.4,
+   576.0,
+   373.7
+  ],
+  "caption": "Exhibit I – Turbine Meter49",
+  "real_text": [
+   "Turbine Meter"
+  ],
+  "label_images": 1,
+  "image": "data/figures/Appendix-A-p20-exhibitI.png"
+ },
+ {
+  "id": "Appendix-A-p20-exhibitJ",
+  "doc": "Appendix-A",
+  "page": 20,
+  "rect": [
+   36.0,
+   374.7,
+   576.0,
+   655.2
+  ],
+  "caption": "Exhibit J – Acoustic Detection for Through Valve Leak50",
+  "real_text": [
+   "Ultrasonic Meter"
+  ],
+  "label_images": 0,
+  "image": "data/figures/Appendix-A-p20-exhibitJ.png"
+ },
+ {
+  "id": "TGD1-Pneumatic-controls-and-pumps-p18-exhibitA",
+  "doc": "TGD1-Pneumatic-controls-and-pumps",
+  "page": 18,
+  "rect": [
+   36.0,
+   111.7,
+   576.0,
+   395.2
+  ],
+  "caption": "Exhibit A Continuous Bleed Throttling Control Loop39,40",
+  "real_text": [
+   "Pneumatic",
+   "Controller",
+   "Process",
+   "Measurement",
+   "Liquid Level",
+   "Pressure",
+   "Temperature",
+   "Flow",
+   "Actuator Vent",
+   "(Bleed)",
+   "Intermittent",
+   "Variable Process Flow",
+   "Throttling Control Valve",
+   "Valve Actuator",
+   "Actuator",
+   "Gas",
+   "Weak Pneumatic",
+   "Continuous Signal",
+   "(3 - 15 psi)",
+   "Regulator",
+   "Natural Gas",
+   "100+ psi",
+   "Regulated Gas Supply",
+   "20 - 30 psi",
+   "Liquid level measurement"
+  ],
+  "label_images": 32,
+  "image": "data/figures/TGD1-Pneumatic-controls-and-pumps-p18-exhibitA.png"
+ },
+ {
+  "id": "TGD1-Pneumatic-controls-and-pumps-p18-exhibitB",
+  "doc": "TGD1-Pneumatic-controls-and-pumps",
+  "page": 18,
+  "rect": [
+   36.0,
+   396.2,
+   576.0,
+   645.6
+  ],
+  "caption": "Exhibit B Intermittent Bleed Control Loop41",
+  "real_text": [
+   "Pneumatic",
+   "Controller",
+   "Process",
+   "Measurement",
+   "Liquid Level",
+   "Pressure",
+   "Temperature",
+   "Flow",
+   "Actuator Vent",
+   "Intermittent",
+   "Valve Closes",
+   "On/Off Process Flow",
+   "Snap Acting Valve",
+   "(Open Position)",
+   "Valve Actuator",
+   "Actuator",
+   "Gas",
+   "Pneumatic Signal",
+   "On/Off",
+   "(20 - 30 psi)",
+   "Regulator",
+   "Natural Gas",
+   "100+ psi",
+   "Regulated Gas Supply",
+   "20 - 30 psi"
+  ],
+  "label_images": 33,
+  "image": "data/figures/TGD1-Pneumatic-controls-and-pumps-p18-exhibitB.png"
+ },
+ {
+  "id": "TGD1-Pneumatic-controls-and-pumps-p19-exhibitC",
+  "doc": "TGD1-Pneumatic-controls-and-pumps",
+  "page": 19,
+  "rect": [
+   36.0,
+   109.8,
+   576.0,
+   420.2
+  ],
+  "caption": "Exhibit C Instrument Air Control Loop42",
+  "real_text": [
+   "Gas",
+   "Out",
+   "Pressure Controller",
+   "Air from",
+   "Atmosphere",
+   "Inlet",
+   "gas and",
+   "liquid",
+   "Liquid",
+   "Out",
+   "Utility",
+   "Services",
+   "Instrumentation",
+   "and Control",
+   "Systems Piping",
+   "Network",
+   "20-30 PSI",
+   "Network",
+   "Level",
+   "Control",
+   "Air",
+   "Drier",
+   "Compressor",
+   "Volume",
+   "Tank"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD1-Pneumatic-controls-and-pumps-p19-exhibitC.png"
+ },
+ {
+  "id": "TGD1-Pneumatic-controls-and-pumps-p19-exhibitD",
+  "doc": "TGD1-Pneumatic-controls-and-pumps",
+  "page": 19,
+  "rect": [
+   36.0,
+   421.2,
+   576.0,
+   665.1
+  ],
+  "caption": "Exhibit D Gas Pneumatic Pump43",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD1-Pneumatic-controls-and-pumps-p19-exhibitD.png"
+ },
+ {
+  "id": "TGD1-Pneumatic-controls-and-pumps-p20-exhibitE",
+  "doc": "TGD1-Pneumatic-controls-and-pumps",
+  "page": 20,
+  "rect": [
+   36.0,
+   108.9,
+   576.0,
+   382.0
+  ],
+  "caption": "Exhibit E Gas Pneumatic Pump Discharge Routed to a Control Device44,45",
+  "real_text": [
+   "Crude Oil",
+   "Stock",
+   "Tank(s)",
+   "Control",
+   "Pilot",
+   "Vent Line",
+   "Back Pressure Valve",
+   "Suction",
+   "Scrubber",
+   "Suction",
+   "Line",
+   "Condensate",
+   "Return",
+   "Bypass",
+   "Valve",
+   "Electric",
+   "Control",
+   "Panel",
+   "Electric Driven",
+   "Rotary Compressor",
+   "Gas Sales",
+   "Meter Run",
+   "Gas",
+   "Liquid",
+   "Transfer Pump",
+   "Check Valve",
+   "Source: Evans & Nelson (1968)",
+   "Sales"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD1-Pneumatic-controls-and-pumps-p20-exhibitE.png"
+ },
+ {
+  "id": "TGD1-Pneumatic-controls-and-pumps-p20-exhibitF",
+  "doc": "TGD1-Pneumatic-controls-and-pumps",
+  "page": 20,
+  "rect": [
+   36.0,
+   383.0,
+   576.0,
+   633.0
+  ],
+  "caption": "Exhibit F Solar-Electric Chemical Pumps46,47",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD1-Pneumatic-controls-and-pumps-p20-exhibitF.png"
+ },
+ {
+  "id": "TGD2-Fugitives-p15-exhibitA",
+  "doc": "TGD2-Fugitives",
+  "page": 15,
+  "rect": [
+   36.0,
+   101.2,
+   576.0,
+   409.1
+  ],
+  "caption": "Exhibit A – Sources of Equipment/Component Leaks25",
+  "real_text": [
+   "PC",
+   "PC",
+   "Compressor",
+   "FC",
+   "DC",
+   "LC",
+   "TC",
+   "VC",
+   "FTS",
+   "FC",
+   "LC",
+   "LC",
+   "Dehydrator",
+   "Reboiler",
+   "Pressure",
+   "Relief",
+   "Valve",
+   "Drain",
+   "Valve",
+   "Pneumatic",
+   "Controller",
+   "Flanges",
+   "Threaded fittings",
+   "Stem packing"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD2-Fugitives-p15-exhibitA.png"
+ },
+ {
+  "id": "TGD2-Fugitives-p15-exhibitB",
+  "doc": "TGD2-Fugitives",
+  "page": 15,
+  "rect": [
+   36.0,
+   410.1,
+   576.0,
+   670.0
+  ],
+  "caption": "Exhibit B – Leak Detection Using Hand-Held Instruments26,27",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD2-Fugitives-p15-exhibitB.png"
+ },
+ {
+  "id": "TGD2-Fugitives-p16-exhibitC",
+  "doc": "TGD2-Fugitives",
+  "page": 16,
+  "rect": [
+   36.0,
+   114.7,
+   576.0,
+   648.0
+  ],
+  "caption": "Exhibit C – Leak Detection Using Remote Leak Detection Instruments28,29",
+  "real_text": [
+   "IR gas imaging cameras",
+   "Laser Remote Methane Leak Detector30"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD2-Fugitives-p16-exhibitC.png"
+ },
+ {
+  "id": "TGD2-Fugitives-p17-exhibitD",
+  "doc": "TGD2-Fugitives",
+  "page": 17,
+  "rect": [
+   36.0,
+   114.7,
+   576.0,
+   601.6
+  ],
+  "caption": "Exhibit D – Leak Quantification Instruments31,32",
+  "real_text": [
+   "Hot Wire (left) and Vane (middle, right) Anemometers33,34",
+   "Leak Measurement Using High Volume Sampler",
+   "Vane Anemometer"
+  ],
+  "label_images": 1,
+  "image": "data/figures/TGD2-Fugitives-p17-exhibitD.png"
+ },
+ {
+  "id": "TGD3-Centrifugal-Compressors-p2-figure31",
+  "doc": "TGD3-Centrifugal-Compressors",
+  "page": 2,
+  "rect": [
+   36.0,
+   75.0,
+   576.0,
+   266.5
+  ],
+  "caption": "Figure 3.1: Typical Wet Seal Setup3",
+  "real_text": [
+   "p"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD3-Centrifugal-Compressors-p2-figure31.png"
+ },
+ {
+  "id": "TGD3-Centrifugal-Compressors-p12-exhibitA",
+  "doc": "TGD3-Centrifugal-Compressors",
+  "page": 12,
+  "rect": [
+   36.0,
+   87.9,
+   576.0,
+   328.6
+  ],
+  "caption": "Exhibit A – Wet (Oil) Seal Centrifugal that Vents Seal Oil Degassing Tank to Atmosphere28",
+  "real_text": [
+   "Seal oil circulation pump",
+   "Gas vented to",
+   "atmosphere",
+   "Atmospheric seal",
+   "oil degassing",
+   "drum",
+   "Seal oil discharge",
+   "pressure = 96.3",
+   "atm",
+   "Seals"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD3-Centrifugal-Compressors-p12-exhibitA.png"
+ },
+ {
+  "id": "TGD3-Centrifugal-Compressors-p12-exhibitB",
+  "doc": "TGD3-Centrifugal-Compressors",
+  "page": 12,
+  "rect": [
+   36.0,
+   329.6,
+   576.0,
+   655.9
+  ],
+  "caption": "Exhibit B – Wet (Oil) Seal Centrifugal that Captures/Recycles Seal Oil Degassing Tank Vent29",
+  "real_text": [
+   "Shaft",
+   "Seal",
+   "•",
+   "Typical process flow for a Seal Oil Degassing",
+   "Capture System"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD3-Centrifugal-Compressors-p12-exhibitB.png"
+ },
+ {
+  "id": "TGD3-Centrifugal-Compressors-p13-exhibitC",
+  "doc": "TGD3-Centrifugal-Compressors",
+  "page": 13,
+  "rect": [
+   36.0,
+   101.2,
+   576.0,
+   688.2
+  ],
+  "caption": "Exhibit C – Wet (Oil) Seal Centrifugal Compressor with Wet Seal Replaced With Mechanical (Dry) Seal30",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD3-Centrifugal-Compressors-p13-exhibitC.png"
+ },
+ {
+  "id": "TGD4-Reciprocating-Compressors-p2-figure41",
+  "doc": "TGD4-Reciprocating-Compressors",
+  "page": 2,
+  "rect": [
+   36.0,
+   147.1,
+   576.0,
+   415.0
+  ],
+  "caption": "Figure 4.1: Typical Rod Packing System2",
+  "real_text": [
+   "gasket prevent leakage around the case. The rings are available in a variety of materials including bronze",
+   "and carbon-impregnated Teflon."
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD4-Reciprocating-Compressors-p2-figure41.png"
+ },
+ {
+  "id": "TGD5-Glycol-Dehydrators-p8-exhibitA",
+  "doc": "TGD5-Glycol-Dehydrators",
+  "page": 8,
+  "rect": [
+   36.0,
+   112.8,
+   576.0,
+   353.6
+  ],
+  "caption": "Exhibit A – Glycol Dehydrator with Energy Exchange Pump and without Flash Tank Separator11",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD5-Glycol-Dehydrators-p8-exhibitA.png"
+ },
+ {
+  "id": "TGD5-Glycol-Dehydrators-p8-exhibitB",
+  "doc": "TGD5-Glycol-Dehydrators",
+  "page": 8,
+  "rect": [
+   36.0,
+   354.6,
+   576.0,
+   676.6
+  ],
+  "caption": "Exhibit  B – Glycol Dehydrator with Flash Tank Vented to Atmosphere12",
+  "real_text": [
+   "Con",
+   "tactor",
+   "Flash",
+   "Tank",
+   "Gas to",
+   "Atmosphere",
+   "Water Vapor",
+   "Regenerator"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD5-Glycol-Dehydrators-p8-exhibitB.png"
+ },
+ {
+  "id": "TGD5-Glycol-Dehydrators-p9-exhibitC",
+  "doc": "TGD5-Glycol-Dehydrators",
+  "page": 9,
+  "rect": [
+   36.0,
+   112.8,
+   576.0,
+   380.4
+  ],
+  "caption": "Exhibit C – Glycol Dehydrator with Flash Tank Separator (FTS) Gas Not Vented13",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD5-Glycol-Dehydrators-p9-exhibitC.png"
+ },
+ {
+  "id": "TGD5-Glycol-Dehydrators-p9-exhibitD",
+  "doc": "TGD5-Glycol-Dehydrators",
+  "page": 9,
+  "rect": [
+   36.0,
+   381.4,
+   576.0,
+   676.6
+  ],
+  "caption": "Exhibit D – Glycol Dehydrator with All Vents Captured or Flared14",
+  "real_text": [
+   "Flash",
+   "Tank",
+   "Gas to VRU",
+   "or Flare",
+   "Skimmer gas",
+   "(methane) to",
+   "Fuel or Flare",
+   "Vent",
+   "Condenser",
+   "Regenerator",
+   "Con",
+   "tactor"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD5-Glycol-Dehydrators-p9-exhibitD.png"
+ },
+ {
+  "id": "TGD5-Glycol-Dehydrators-p10-exhibitE",
+  "doc": "TGD5-Glycol-Dehydrators",
+  "page": 10,
+  "rect": [
+   36.0,
+   86.0,
+   576.0,
+   698.5
+  ],
+  "caption": "Exhibit E – Glycol Dehydrator with Electric Circulation Pump15",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD5-Glycol-Dehydrators-p10-exhibitE.png"
+ },
+ {
+  "id": "TGD6-Storage-Tanks-p12-exhibitA",
+  "doc": "TGD6-Storage-Tanks",
+  "page": 12,
+  "rect": [
+   36.0,
+   109.9,
+   576.0,
+   697.6
+  ],
+  "caption": "Exhibit A --- Unstabilized Hydrocarbon Liquid Storage Tank Vented to the Atmosphere",
+  "real_text": [
+   "20",
+   "IR Camera View"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD6-Storage-Tanks-p12-exhibitA.png"
+ },
+ {
+  "id": "TGD6-Storage-Tanks-p13-exhibitB",
+  "doc": "TGD6-Storage-Tanks",
+  "page": 13,
+  "rect": [
+   36.0,
+   109.9,
+   576.0,
+   697.6
+  ],
+  "caption": "Exhibit B --- Unstabilized Hydrocarbon Liquid Storage Tank with Vapor Recovery Unit",
+  "real_text": [
+   "21",
+   "Crude Oil",
+   "Stock",
+   "Tank(s)",
+   "Control",
+   "Pilot",
+   "Vent Line",
+   "Back Pressure",
+   "Valve",
+   "Suction",
+   "Scrubber",
+   "Suction",
+   "Line",
+   "Condensate",
+   "Return",
+   "Bypass",
+   "Valve",
+   "Electric",
+   "Control",
+   "Panel",
+   "Electric Driven",
+   "Rotary Compressor",
+   "Gas Sales",
+   "Meter Run",
+   "Gas",
+   "Liquid",
+   "Transfer Pump",
+   "Check Valve",
+   "Source: Evans & Nelson (1968)",
+   "Sales"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD6-Storage-Tanks-p13-exhibitB.png"
+ },
+ {
+  "id": "TGD7-Liquids-unloading-p16-exhibitA",
+  "doc": "TGD7-Liquids-unloading",
+  "page": 16,
+  "rect": [
+   36.0,
+   99.2,
+   559.3,
+   326.6
+  ],
+  "caption": "Exhibit A – Well Venting for Liquids Unloading21",
+  "real_text": [
+   "Taken by Arlington Fire Department. From Star-Telegram article"
+  ],
+  "label_images": 0,
+  "image": "data/figures/TGD7-Liquids-unloading-p16-exhibitA.png"
+ },
+ {
+  "id": "TGD7-Liquids-unloading-p16-exhibitB",
+  "doc": "TGD7-Liquids-unloading",
+  "page": 16,
+  "rect": [
+   36.0,
+   327.6,
+   559.3,
+   724.5
+  ],
+  "caption": "Exhibit B – Well Liquids Unloading with Plunger Lift System22",
+  "real_text": [],
+  "label_images": 0,
+  "page2": 17,
+  "rect2": [
+   36.0,
+   75.0,
+   559.3,
+   447.7
+  ],
+  "image": "data/figures/TGD7-Liquids-unloading-p16-exhibitB.png"
+ },
+ {
+  "id": "TGD7-Liquids-unloading-p18-exhibitC",
+  "doc": "TGD7-Liquids-unloading",
+  "page": 18,
+  "rect": [
+   36.0,
+   99.2,
+   559.3,
+   735.0
+  ],
+  "caption": "Exhibit C – Well Liquids Unloading with Beam Pump23",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD7-Liquids-unloading-p18-exhibitC.png"
+ },
+ {
+  "id": "TGD8-Well-completions-p7-exhibitA",
+  "doc": "TGD8-Well-completions",
+  "page": 7,
+  "rect": [
+   36.0,
+   98.8,
+   559.0,
+   735.0
+  ],
+  "caption": "Exhibit A – Post Hydraulic Fracture Backflow to an Open Tank or Pit15,16",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD8-Well-completions-p7-exhibitA.png"
+ },
+ {
+  "id": "TGD8-Well-completions-p8-exhibitB",
+  "doc": "TGD8-Well-completions",
+  "page": 8,
+  "rect": [
+   36.0,
+   112.3,
+   559.0,
+   735.0
+  ],
+  "caption": "Exhibit B – Post Hydraulic Fracture Backflow Through Reduced Emissions Completion Skid17",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD8-Well-completions-p8-exhibitB.png"
+ },
+ {
+  "id": "TGD9-Casinghead-venting-p9-exhibitA",
+  "doc": "TGD9-Casinghead-venting",
+  "page": 9,
+  "rect": [
+   36.0,
+   101.2,
+   576.0,
+   328.6
+  ],
+  "caption": "Exhibit A – Manually Venting Casinghead Gas21",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD9-Casinghead-venting-p9-exhibitA.png"
+ },
+ {
+  "id": "TGD9-Casinghead-venting-p9-exhibitB",
+  "doc": "TGD9-Casinghead-venting",
+  "page": 9,
+  "rect": [
+   36.0,
+   329.6,
+   576.0,
+   674.4
+  ],
+  "caption": "Exhibit B – Casinghead Gas Recovered by a Wellhead Compressor22",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD9-Casinghead-venting-p9-exhibitB.png"
+ },
+ {
+  "id": "TGD9-Casinghead-venting-p10-exhibitC",
+  "doc": "TGD9-Casinghead-venting",
+  "page": 10,
+  "rect": [
+   36.0,
+   168.4,
+   576.0,
+   697.4
+  ],
+  "caption": "Exhibit C – Casinghead Gas Routed to a Flare23",
+  "real_text": [],
+  "label_images": 0,
+  "image": "data/figures/TGD9-Casinghead-venting-p10-exhibitC.png"
+ },
+ {
+  "id": "TGD2-Fugitives-p18-calibratedventbag",
+  "doc": "TGD2-Fugitives",
+  "page": 18,
+  "rect": [
+   36,
+   129,
+   576,
+   424
+  ],
+  "caption": "Calibrated Vent Bag",
+  "real_text": [],
+  "label_images": 0,
+  "extra": true,
+  "image": "data/figures/TGD2-Fugitives-p18-calibratedventbag.png"
+ },
+ {
+  "id": "TGD2-Fugitives-p18-turbinemeter",
+  "doc": "TGD2-Fugitives",
+  "page": 18,
+  "rect": [
+   36,
+   424,
+   576,
+   645
+  ],
+  "caption": "Turbine Meter with Totalizer",
+  "real_text": [],
+  "label_images": 0,
+  "extra": true,
+  "image": "data/figures/TGD2-Fugitives-p18-turbinemeter.png"
+ },
+ {
+  "id": "TGD2-Fugitives-p19-acousticdetection",
+  "doc": "TGD2-Fugitives",
+  "page": 19,
+  "rect": [
+   36,
+   116,
+   576,
+   340
+  ],
+  "caption": "Acoustic Detection Device with Calibration Algorithm for Through Valve Leaks",
+  "real_text": [
+   "Ultrasonic Meter"
+  ],
+  "label_images": 0,
+  "extra": true,
+  "image": "data/figures/TGD2-Fugitives-p19-acousticdetection.png"
+ },
+ {
+  "id": "TGD7-Liquids-unloading-p6-equation",
+  "doc": "TGD7-Liquids-unloading",
+  "page": 6,
+  "rect": [
+   72,
+   450,
+   560,
+   520
+  ],
+  "caption": "Plunger Lift Unloading Calculation",
+  "real_text": [],
+  "label_images": 0,
+  "extra": true,
+  "image": "data/figures/TGD7-Liquids-unloading-p6-equation.png"
+ },
+ {
+  "id": "TGD4-Reciprocating-Compressors-p8-equation",
+  "doc": "TGD4-Reciprocating-Compressors",
+  "page": 8,
+  "rect": [
+   72,
+   592,
+   540,
+   668
+  ],
+  "caption": "Discount factor equation",
+  "real_text": [
+   "The discount factor term is used for capital recovery for equal annual revenues and is calculated using the",
+   "following equation:",
+   "Wh"
+  ],
+  "label_images": 0,
+  "extra": true,
+  "image": "data/figures/TGD4-Reciprocating-Compressors-p8-equation.png"
+ }
+]
