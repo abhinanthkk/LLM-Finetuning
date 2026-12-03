@@ -1,0 +1,7 @@
+[
+ {"id": "TGD2-Fugitives-p18-calibratedventbag", "doc": "TGD2-Fugitives", "page": 18, "rect": [36, 129, 576, 424], "caption": "Calibrated Vent Bag"},
+ {"id": "TGD2-Fugitives-p18-turbinemeter", "doc": "TGD2-Fugitives", "page": 18, "rect": [36, 424, 576, 645], "caption": "Turbine Meter with Totalizer"},
+ {"id": "TGD2-Fugitives-p19-acousticdetection", "doc": "TGD2-Fugitives", "page": 19, "rect": [36, 116, 576, 340], "caption": "Acoustic Detection Device with Calibration Algorithm for Through Valve Leaks"},
+ {"id": "TGD7-Liquids-unloading-p6-equation", "doc": "TGD7-Liquids-unloading", "page": 6, "rect": [72, 450, 560, 520], "caption": "Plunger Lift Unloading Calculation"},
+ {"id": "TGD4-Reciprocating-Compressors-p8-equation", "doc": "TGD4-Reciprocating-Compressors", "page": 8, "rect": [72, 592, 540, 668], "caption": "Discount factor equation"}
+]

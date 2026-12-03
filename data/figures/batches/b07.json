@@ -1,0 +1,23 @@
+{
+ "TGD2-Fugitives-p18-calibratedventbag": "Calibrated vent bag. A worker in a hard hat, ear defenders and a safety harness holds a pink inflatable bag over the end of a vent pipe fitted with an orange cone, to collect the gas from the vent.",
+ "TGD2-Fugitives-p18-turbinemeter": "Turbine meter with totalizer. A picture labelled Turbine Meter shows the meter, a round body with a small turbine inside and a display housing with a red ring on top. A photo shows the same kind of meter fitted to a vent pipe on the roof of a tank, next to a flanged opening.",
+ "TGD2-Fugitives-p19-acousticdetection": "Acoustic detection device with calibration algorithm for through valve leaks. A picture labelled Ultrasonic Meter shows the mounting hardware for the meter: two frames with long threaded rods and clamp blocks, and two pairs of black clamp blocks with threaded rods, laid out on a table.",
+ "TGD7-Liquids-unloading-p6-equation": {
+  "text": "The plunger lift unloading calculation, an equation for E_s, the annual natural gas emissions of a sub-basin in standard cubic feet: E_s = sum over p = 1 to W of [ V_p x ( (0.37 x 10^-3) x TD_p^2 x WD_p x SP_p ) + sum over q = 1 to V_p of ( SFR_p x ( HR_p,q - 0.5 ) x Z_p,q ) ]. W is the number of wells with plunger lift assist, V_p the number of unloading events of well p, TD_p its tubing internal diameter in inches, WD_p its tubing depth to the plunger bumper in feet, SP_p its flow-line pressure in psia, SFR_p its average flow-line gas rate in scf/h, HR_p,q the hours it was left open to the atmosphere during unloading event q, and Z_p,q is 0 if HR_p,q is less than 0.5 and 1 if it is 0.5 or more. The 0.5 is the hours for an average well to blow down the tubing volume at flow-line pressure.",
+  "verified_numbers": [
+   "0.37",
+   "10",
+   "3",
+   "2",
+   "1",
+   "0.5",
+   "0"
+  ]
+ },
+ "TGD4-Reciprocating-Compressors-p8-equation": {
+  "text": "The discount factor equation: DF = i(1 + i)^n / ( (1 + i)^n - 1 ). The discount factor term is used for capital recovery for equal annual revenues. Here i is the discount rate or Partner hurdle rate (expressed as a decimal) and n is the payback period selected.",
+  "verified_numbers": [
+   "1"
+  ]
+ }
+}

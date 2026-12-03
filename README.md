@@ -6,8 +6,10 @@ the model answers from what it learned.
 
 ## Status
 
-The project is being rebuilt with a new extraction method (layout-aware text and table extraction, plus
-diagrams and images turned into text), so `data/` and `outputs_v2/` are regenerated from scratch.
+The project is being rebuilt with a new extraction method (issue #1). Done: Docling for text, footnotes and tables,
+plus a text description of every figure, exhibit and picture-only equation (`data/chunks.jsonl`: 271 chunks).
+Next: regenerate the QA pairs from these chunks, then retrain and evaluate. `data/qa*/` and `outputs_v2/` do not exist
+yet in this version.
 
 The previous version, with its data and results (fine-tuned model 32 / 14 / 24 correct / partial / wrong on 70
 reworded test questions, base model 0 / 4 / 66), is kept at git tag `v2-final`
@@ -19,7 +21,7 @@ reworded test questions, base model 0 / 4 / 66), is kept at git tag `v2-final`
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-Download the 10 OGMP technical guidance PDFs (TGD1 to TGD9 and Appendix A) from the CCAC OGMP page into `OGMP docs/`.
+Install the Tesseract OCR program (`sudo apt install tesseract-ocr`). Download the 10 OGMP technical guidance PDFs (TGD1 to TGD9 and Appendix A) from the CCAC OGMP page into `OGMP docs/`.
 QA generation with Gemini needs `GEMINI_API_KEY=...` in a `.env` file (git-ignored); the generated pairs are
 already in `data/qa/`, so this step is optional.
 
@@ -28,8 +30,11 @@ already in `data/qa/`, so this step is optional.
 | Stage | Script | Output |
 |---|---|---|
 | 0 | `scripts/smoke_test.py` | memory and speed check on a 4 GB GPU |
-| 1 | `scripts/extract.py` | `data/chunks.jsonl`, `data/extracted/*.md`: PDF text and tables as clean sections |
-| 2 | `scripts/make_qa.py --from-cache` | `data/qa/qa_raw.jsonl`: 714 evidence-checked QA pairs (table templates, Gemini, written in chat via `claude_batch.py`) |
+| 1 | `scripts/extract.py` | `data/chunks.jsonl`, `data/extracted/*.md`: text, footnotes and tables as clean sections (Docling) |
+| 1 | `scripts/figures.py` | `data/figures/*.png`, `figures.json`: every captioned figure cropped, with its real text |
+| 1 | `scripts/save_descriptions.py FILE` | `data/figures/descriptions.json`: hand-written descriptions, each number checked against the figure |
+| 1 | `scripts/add_figures.py` | appends one chunk per described figure to `data/chunks.jsonl` |
+| 2 | `scripts/make_qa.py` | `data/qa/qa_raw.jsonl`: evidence-checked QA pairs (table templates, an LLM, or written in chat via `claude_batch.py`); to be regenerated |
 | 2 | `scripts/check_qa.py` | audit of every pair |
 | 2 | `scripts/paraphrase.py` | `data/qa/paraphrases.jsonl`: question rewordings (Qwen3-1.7B) |
 | 2 | `scripts/select_v2.py`, `scripts/build_v2.py` | `data/qa_v2/`: train, validation, seen-fact test, unseen-fact test |
@@ -44,18 +49,23 @@ Every function has a docstring and the key lines are commented. `extract.py`, `m
 test their own helpers on known cases each time they run, and `check_qa.py` audits all 714 pairs (4 known false
 alarms remain: yes/no questions answered "Only briefly ...").
 
-## How the PDFs are processed (`extract.py`)
+## How the PDFs are processed
 
-- **Text**: PyMuPDF gives every word with its font, size and position. Lines above y = 80 or below y = 735 (header,
-  page footer) and text under 9.5 pt (footnotes) are dropped; subscripts (CO2) and unit exponents (m3) are kept.
-  Bold lines become section headings; Figure/Table captions are kept.
-- **Tables**: `find_tables()` gives the grid, each cell is read from its own box, two-row headers are merged,
-  footnote letters removed, and every row becomes one sentence (`Table 2.3: ...: Component: Valve; ...: 4.9.`).
-  Empty label cells inherit from the row above; empty number cells never do.
-- **Images and diagrams**: not extracted. Their regions are found so that labels inside them are dropped; captions stay.
-- **Chunks**: text is grouped by heading, small sections merged (< 120 tokens), big ones split (> 500 tokens),
-  counted with the Qwen tokenizer; the introduction repeated in every document is kept once.
-  Result: 168 chunks, 66,132 tokens.
+- **Text, footnotes, tables (`extract.py`)**: Docling reads each PDF in reading order. Tables come from its cell grid:
+  two-row headers are merged, and every row becomes one sentence (`Table 2.3: ...: Component: Valve; ...: 4.9.`);
+  a row of identical cells is a section heading, empty label cells inherit from above, empty number cells never do.
+  Footnotes are kept. Every table number is checked to exist in its PDF.
+- **Page header**: found as the words most pages begin with, removed everywhere (also where Docling glued it to a
+  heading) and kept once per document. The "Page N of M" footer is dropped. The Docling conversion is cached in
+  `data/docling_cache/` (git-ignored).
+- **Diagrams and photos (`figures.py`, `save_descriptions.py`, `add_figures.py`)**: 41 captioned figures and exhibits
+  plus 5 extras listed in `data/figures/extra_figures.json` (3 plain-captioned figures, 2 equations stored as pictures)
+  are cropped to images and described in text. The descriptions were written from the images and each number in one
+  must appear in the figure's caption, real text or OCR text (Tesseract). A local vision model (Qwen2.5-VL-3B) was
+  tested first and rejected: it made confident technical errors that no automatic check caught.
+- **Chunks**: text is grouped by heading, small sections merged (< 120 tokens), big ones split (> 500 tokens), counted
+  with the Qwen tokenizer; the introduction repeated in every document is kept once. Result: 271 chunks (225 text,
+  46 figures and equations).
 
 ## The app
 
