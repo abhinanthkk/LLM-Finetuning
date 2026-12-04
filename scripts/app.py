@@ -50,10 +50,10 @@ C_EMB = emb.encode([c["text"] for c in chunks], normalize_embeddings=True, conve
 @torch.no_grad()
 def generate(question, adapter_on):
     """Greedy answer to one question, from the fine-tuned model (adapter on) or the base model (adapter off).
-    An answer that hits the 256-token limit without finishing gets a trailing "…"."""
+    An answer that hits the 1024-token limit without finishing gets a trailing "…"."""
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
     enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True).to("cuda")
-    run = lambda: model.generate(**enc, max_new_tokens=256, do_sample=False, temperature=None, top_p=None, top_k=None,
+    run = lambda: model.generate(**enc, max_new_tokens=1024, do_sample=False, temperature=None, top_p=None, top_k=None,
                                  pad_token_id=tok.pad_token_id)
     if adapter_on:
         out = run()
@@ -62,7 +62,7 @@ def generate(question, adapter_on):
             out = run()
     new = out[0][enc["input_ids"].shape[1]:]
     text = tok.decode(new, skip_special_tokens=True).strip()
-    return text + ("\u2009\u2026" if tok.eos_token_id not in new.tolist() and len(new) >= 256 else "")
+    return text + ("\u2009\u2026" if tok.eos_token_id not in new.tolist() and len(new) >= 1024 else "")
 
 
 def metrics(answers, ref):
@@ -97,7 +97,7 @@ def pane(title, who, answer, cls=""):
         body = f"<p class='waiting' role='status'>Writing the answer</p>{SKELETON}"
     else:
         n = len(answer.split())
-        cut = ", <span class='cut-off'>cut off at the 256-token limit</span>" if answer.endswith("\u2026") else ""
+        cut = ", <span class='cut-off'>cut off at the 1024-token limit</span>" if answer.endswith("\u2026") else ""
         body = f"<div class='answer'>{E(answer)}</div><p class='count'>{n} word{'s' * (n != 1)}{cut}</p>"
     return f"<article class='pane {cls}'><h2>{title}</h2><p class='who'>{who}</p>{body}</article>"
 

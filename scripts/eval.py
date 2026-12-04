@@ -19,7 +19,7 @@ EMBED = "BAAI/bge-small-en-v1.5"
 
 
 @torch.no_grad()
-def generate(model, tok, prompts, batch=8, max_new=256):
+def generate(model, tok, prompts, batch=8, max_new=1024):
     """Greedy answers for a list of chat prompts, 8 at a time."""
     tok.padding_side = "left"                                  # decoder-only models generate from the right edge
     out = []
@@ -28,9 +28,16 @@ def generate(model, tok, prompts, batch=8, max_new=256):
                                       padding=True, return_dict=True).to("cuda")
         gen = model.generate(**enc, max_new_tokens=max_new, do_sample=False, temperature=None, top_p=None, top_k=None,
                              pad_token_id=tok.pad_token_id)
-        out += [tok.decode(g[enc["input_ids"].shape[1]:], skip_special_tokens=True).strip() for g in gen]
+        new = gen[:, enc["input_ids"].shape[1]:]
+        done = (new == tok.eos_token_id).any(1) | (new == tok.convert_tokens_to_ids("<|im_end|>")).any(1)
+        generate.unfinished += int((~done).sum())                  # answers that hit max_new without ending
+        out += [tok.decode(g, skip_special_tokens=True).strip() for g in new]
         print(f"  {min(k + batch, len(prompts))}/{len(prompts)}", flush=True)
+    print(f"  unfinished answers (hit the {max_new}-token limit): {generate.unfinished} of {len(prompts)}")
     return out
+
+
+generate.unfinished = 0
 
 
 def bootstrap_diff(a, b, n=2000, seed=0):
