@@ -90,6 +90,12 @@ def assign(pairs, weight, fact, seed=42):
 def main():
     """Write train/val/test (+ test_seen, test_unseen) .jsonl from qa_raw.jsonl + paraphrases.jsonl and check the rules."""
     pairs = [json.loads(l) for l in open(QA / "qa_raw.jsonl", encoding="utf-8")]
+    long = json.loads((QA / "long_answers.json").read_text(encoding="utf-8")) if "--long" in sys.argv else {}
+    for p in pairs:                                            # --long: 50-100 word answers (expand_answers.py), written to data/qa/long/
+        assert not long or p["id"] in long, f"no long answer for {p['id']}"
+        p["short_answer"], p["answer"] = p["answer"], long.get(p["id"], p["answer"])
+    out_dir = QA / "long" if long else QA
+    out_dir.mkdir(exist_ok=True)
     para = {r["id"]: r["paraphrases"] for r in map(json.loads, open(QA / "paraphrases.jsonl", encoding="utf-8"))}
     weight = {p["id"]: 1 + len(para.get(p["id"], [])) for p in pairs}
     fact = facts_of(pairs)
@@ -134,7 +140,7 @@ def main():
 
     rows["test"] = rows["test_seen"] + rows["test_unseen"]
     for name in ("train", "val", "test", "test_seen", "test_unseen"):
-        with open(QA / f"{name}.jsonl", "w", encoding="utf-8") as f:
+        with open(out_dir / f"{name}.jsonl", "w", encoding="utf-8") as f:
             f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows[name])
     total = sum(len(rows[n]) for n in ("train", "val", "test"))
     print(f"{total} rows from {len(pairs)} base pairs")

@@ -1,17 +1,19 @@
-"""Per-kind scores and error categories for the fine-tuned model -> outputs_v3/error_analysis.md."""
+"""Per-kind scores and error categories for the fine-tuned model -> $OUTD/error_analysis.md."""
 import csv, json, re, collections
 import numpy as np
 from pathlib import Path
+import os
 R = Path(__file__).resolve().parent.parent
+OUTD, DATA = os.environ.get("OUTD", "outputs_v3"), os.environ.get("DATA", "data/qa")
 kind = {}
 for s in ("test_seen", "test_unseen"):
-    for l in open(R / f"data/qa/{s}.jsonl", encoding="utf-8"):
+    for l in open(R / f"{DATA}/{s}.jsonl", encoding="utf-8"):
         r = json.loads(l); kind[r["id"]] = r["kind"]
 nums = lambda s: set(re.findall(r"\d+(?:\.\d+)?", s))
 md = ["# Error analysis (fine-tuned model; judge = gemini-3.5-flash-lite, 1-5)\n"]
 for t in ("seen", "unseen"):
-    rows = list(csv.DictReader(open(R / f"outputs_v3/eval_answers_{t}.csv", encoding="utf-8")))
-    j = json.load(open(R / f"outputs_v3/judge_{t}.json"))
+    rows = list(csv.DictReader(open(R / f"{OUTD}/eval_answers_{t}.csv", encoding="utf-8")))
+    j = json.load(open(R / f"{OUTD}/judge_{t}.json"))
     md += [f"## test_{t} (n = {len(rows)})\n", "| kind | n | ROUGE-L base | ROUGE-L ft | judge base | judge ft | ft judged >=4 |", "|---|---|---|---|---|---|---|"]
     g = collections.defaultdict(list)
     for r in rows: g[kind[r["id"]]].append(r)
@@ -32,5 +34,5 @@ for t in ("seen", "unseen"):
     md.append("Examples judged 1:\n")
     for r in worst: md.append(f"- Q: {r['question']}\n  - reference: {r['reference'][:160]}\n  - fine-tuned: {r['finetuned_answer'][:160]}")
     md.append("")
-(R / "outputs_v3/error_analysis.md").write_text("\n".join(md), encoding="utf-8")
+(R / OUTD / "error_analysis.md").write_text("\n".join(md), encoding="utf-8")
 print("\n".join(md))
