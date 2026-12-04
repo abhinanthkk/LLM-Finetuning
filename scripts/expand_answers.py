@@ -9,17 +9,34 @@ sys.path.insert(0, str(ROOT / "scripts"))
 load_dotenv(ROOT / ".env")
 import make_qa
 
-OUT = ROOT / "data/qa/long_answers.json"
+V2 = "--v2" in sys.argv                                        # v2: held-out evidence removed from the source, stricter on-topic rule
+OUT = ROOT / ("data/qa/long_answers_v2.json" if V2 else "data/qa/long_answers.json")
 PROMPT = """You expand short answers about methane emissions in oil and gas (OGMP technical guidance) into complete answers.
 For each item write ONE answer of 55 to 95 words that:
 - starts by directly answering the QUESTION and keeps every fact and number of the SHORT ANSWER;
 - then adds relevant context, conditions, reasons or related values taken ONLY from the SOURCE text;
 - never adds a fact, number or name that is not in the SOURCE; never mentions "the passage", "the text" or "the source";
 - is plain sentences in one paragraph (no lists, no markdown).
-Return only a JSON object mapping each item id to its answer.
+{extra}Return only a JSON object mapping each item id to its answer.
 
 {items}"""
 nums = lambda s: set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
+
+
+STRICT = """- every added sentence must stay about THIS question's item (its purpose, conditions, scope, how it is used, or related
+  values for the same item); do not describe other items or other table rows as if they answered the question;
+- the answer MUST be at least 55 words: if the source says little about the item, use the surrounding details of the same
+  section that explain it, without drifting to other topics.
+"""
+
+
+def held_out():
+    """{chunk id: [evidence text]} of the unseen test pairs: these facts must not reach the training answers."""
+    out = {}
+    raw = {p["id"]: p for p in map(json.loads, open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8"))}
+    for b in {json.loads(l)["base_id"] for l in open(ROOT / "data/qa/long/test_unseen.jsonl", encoding="utf-8")}:
+        out.setdefault(raw[b]["chunk_id"], []).append(raw[b]["evidence"])
+    return out, set(b for b in raw if b in {json.loads(l)["base_id"] for l in open(ROOT / "data/qa/long/test_unseen.jsonl", encoding="utf-8")})
 
 
 def ok(ans, pair, chunk):
@@ -33,19 +50,24 @@ def main():
     pairs = [json.loads(l) for l in open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8")]
     chunks = {c["id"]: c["text"] for c in map(json.loads, open(ROOT / "data/chunks.jsonl", encoding="utf-8"))}
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
+    held, unseen = held_out() if V2 else ({}, set())
+    for c, evs in held.items():                                # remove each held-out evidence from the chunk the OTHER pairs are expanded from
+        sents = re.split(r"(?<=[.!?])\s+|\n", chunks[c])      # whole sentences go: a figure description packs several facts in one sentence
+        chunks[c + "#masked"] = " ".join(x for x in sents if not any(e.strip(" .;") in x or x.strip(" .;") in e for e in evs if x.strip()))
+    src = lambda p: chunks[p["chunk_id"] + "#masked"] if p["chunk_id"] in held and p["id"] not in unseen else chunks[p["chunk_id"]]
     todo = [p for p in pairs if p["id"] not in done][:limit]
     client = httpx.Client(base_url=make_qa.BASE_URL, timeout=300,
                           headers={"Authorization": f"Bearer {os.environ['GEMINI_API_KEY']}"})
     for k in range(0, len(todo), 25):
         group = todo[k:k + 25]
-        text = "\n\n".join(f"ITEM {p['id']}\nQUESTION: {p['question']}\nSHORT ANSWER: {p['answer']}\nSOURCE: {chunks[p['chunk_id']]}" for p in group)
-        raw = make_qa.call_llm(client, model, PROMPT.format(items=text))
+        text = "\n\n".join(f"ITEM {p['id']}\nQUESTION: {p['question']}\nSHORT ANSWER: {p['answer']}\nSOURCE: {src(p)}" for p in group)
+        raw = make_qa.call_llm(client, model, PROMPT.format(items=text, extra=STRICT if V2 else ""))
         try:
             got = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])
         except json.JSONDecodeError:                           # malformed reply: leave this batch for the next pass
             print(f"batch {k // 25}: unreadable reply, skipped", flush=True)
             continue
-        good = {p["id"]: got[p["id"]].strip() for p in group if isinstance(got.get(p["id"]), str) and ok(got[p["id"]], p, chunks[p["chunk_id"]])}
+        good = {p["id"]: got[p["id"]].strip() for p in group if isinstance(got.get(p["id"]), str) and ok(got[p["id"]], p, src(p))}
         done.update(good)
         OUT.write_text(json.dumps(done, indent=0, ensure_ascii=False))
         print(f"batch {k // 25}: {len(good)}/{len(group)} accepted; total {len(done)}", flush=True)
