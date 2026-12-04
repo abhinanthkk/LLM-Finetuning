@@ -30,6 +30,18 @@ def load(split, tok, max_len, data_dir=ROOT / "data/qa_v2"):
     return rows
 
 
+def load_passages(tok, max_len, copies):  # shortcut: windows capped at 96 tokens, the full-vocab logits of longer ones overflow 4 GB
+    """Plain-text examples from every chunk (loss on all tokens), cut into windows of at most max_len tokens."""
+    rows = []
+    for line in open(ROOT / "data/chunks.jsonl", encoding="utf-8"):
+        ids, max_len = tok(json.loads(line)["text"])["input_ids"], min(max_len, 96)
+        for k in range(0, len(ids), max_len):
+            piece = ids[k:k + max_len]
+            if len(piece) >= 16:
+                rows += [{"ids": piece, "labels": piece}] * copies
+    return rows
+
+
 def batches(rows, size, pad_id, shuffle, rng):
     """Yield padded (input_ids, labels, attention_mask) tensors, `size` examples at a time."""
     order = list(range(len(rows)))
@@ -99,6 +111,8 @@ def main():
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--rank", type=int, default=16)
+    ap.add_argument("--dropout", type=float, default=0.05, help="LoRA dropout")
+    ap.add_argument("--passages", type=int, default=0, help="copies of every document chunk added as plain-text examples (0 = none)")
     ap.add_argument("--max-len", type=int, default=256)        # QA examples are at most 195 tokens; 13 long passages get cut
     ap.add_argument("--eval-every", type=int, default=50)
     ap.add_argument("--patience", type=int, default=4, help="evaluations without improvement before stopping")
@@ -117,7 +131,9 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(MODEL)
     train, val = load("train", tok, args.max_len, ROOT / args.data), load("val", tok, args.max_len, ROOT / args.data)
-    print(f"train {len(train)} examples, val {len(val)}")
+    if args.passages:
+        train += load_passages(tok, args.max_len, args.passages)
+    print(f"train {len(train)} examples (incl. passages x{args.passages}), val {len(val)}")
 
     model = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=torch.bfloat16,
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
@@ -126,7 +142,7 @@ def main():
     # not prepare_model_for_kbit_training: it would copy the 151k-token embedding to fp32 (~0.9 GB)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
-    model = get_peft_model(model, LoraConfig(r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.05,
+    model = get_peft_model(model, LoraConfig(r=args.rank, lora_alpha=2 * args.rank, lora_dropout=args.dropout,
         task_type="CAUSAL_LM", target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
     model.print_trainable_parameters()
     model.train()

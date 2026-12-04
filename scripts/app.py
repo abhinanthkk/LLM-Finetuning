@@ -20,7 +20,7 @@ MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 MATCH = 0.85   # calibrated: hand rewordings of dataset questions score 0.83-0.97, off-topic questions <= 0.77
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--adapter", default="outputs_v2/adapter")
+ap.add_argument("--adapter", default="outputs_v5/adapter")
 ap.add_argument("--share", action="store_true", help="also create a public gradio.live link")
 args = ap.parse_args()
 
@@ -36,6 +36,9 @@ model = PeftModel.from_pretrained(base, str(ROOT / args.adapter)).eval()
 emb = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cuda")
 rouge = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
 pairs = [json.loads(l) for l in open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8")]
+long = json.loads((ROOT / "data/qa/long_answers.json").read_text(encoding="utf-8"))   # the model is trained on these 50-100 word answers
+for p in pairs:
+    p["answer"] = long.get(p["id"], p["answer"])
 para = {r["id"]: r["paraphrases"] for r in map(json.loads, open(ROOT / "data/qa/paraphrases.jsonl", encoding="utf-8"))}
 known_q, known_pair = [], []
 for p in pairs:

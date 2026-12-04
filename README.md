@@ -8,7 +8,7 @@ the model answers from what it learned.
 
 Done: Docling extraction (269 chunks), a QA dataset of **5,026 rows** (text, tables, diagrams, photos, equations):
 1,122 distinct question/answer pairs (written in chat, each checked against its source chunk) plus 3,904 rewordings,
-split 70/20/10 by `scripts/split_final.py` into `data/qa/`:
+split 70/20/10 by `scripts/split_final.py` into `data/qa/` (short answers) and `data/qa/long/` (50 to 93 word answers, same rows):
 
 | File | Rows | Content |
 |---|---|---|
@@ -18,27 +18,39 @@ split 70/20/10 by `scripts/split_final.py` into `data/qa/`:
 | `test_unseen.jsonl` | 268 (67 distinct) | facts removed from training entirely |
 | `test.jsonl` | 489 (9.7%) | the two test sets together |
 
-Training (`outputs_v3/`): 2,210 steps, 105 min, validation loss 2.94 to 0.023, no early stop. An earlier run that
-validated on unseen facts overfitted (validation loss rose while training loss fell), which is why validation now uses
-rewordings and generalization is measured on the two test sets.
+**Final model: long answers (`outputs_v5/`).** Reference answers were only about 18 words, so the first model answered in
+14 to 19 words. `scripts/expand_answers.py` rewrote all 1,122 answers as 50 to 93 words (mean 64) using only the source
+chunk (Gemini; every number must be in the chunk or the question; one answer was written by hand). The same split is
+written to `data/qa/long/` by `split_final.py --long`, and the model is trained on it: 2,210 steps, 157 min, validation
+loss 2.79 to 0.021, 2.98 GiB peak GPU. Its answers average 63 words, 93% have 50 words or more, and none of the 489 test
+answers hit the 1,024-token limit.
 
-Results (fine-tuned vs base; full tables in `outputs_v3/eval_report_*.md`, per-kind scores and error analysis in
-`outputs_v3/error_analysis.md`):
-
-| | Seen facts (221) | Unseen facts (268) |
+| Fine-tuned vs base | Seen facts (221) | Unseen facts (268) |
 |---|---|---|
-| BLEU | 0.7 to 24.8 | 0.5 to 12.7 |
-| ROUGE-L | 0.059 to 0.328 | 0.065 to 0.237 |
-| Relevance | 0.654 to 0.751 | 0.666 to 0.706 |
-| LLM judge (1-5, gemini-3.5-flash-lite) | 2.25 to 2.57 | 2.20 to 2.55 |
-| Judged correct (4-5) | 20 to 63 of 221 | 18 to 62 of 268 |
-| Answer length (words) | 183 to 14 | 198 to 19 |
+| BLEU | 2.9 to 24.5 | 2.4 to 15.8 |
+| ROUGE-L | 0.153 to 0.361 | 0.150 to 0.278 |
+| Relevance | 0.806 to 0.855 | 0.822 to 0.852 |
+| LLM judge (1-5, gemini-3.5-flash-lite) | 1.98 to 2.69 | 2.15 to 2.50 |
+| Judged correct (4-5) | 12 to 60 of 221 | 25 to 50 of 268 |
+| Answer length (words) | 183 to 63 | 198 to 63 |
+
+BLEU and ROUGE-L are scored against the long references, so they cannot be compared with the short-answer runs. The judge
+score can: the short-answer model (`outputs_v3/`) scored 2.57 / 2.55 (63 and 62 judged correct), so the longer answers
+cost no quality on seen facts and a little on unseen facts. Per-kind scores and error analysis are in
+`outputs_v5/error_analysis.md`: text and diagram answers are best on seen facts, tables are the best kind on unseen
+facts (judge 3.23), and the model often copies a table-row answer in the right form with a wrong number (seen tables:
+ROUGE-L 0.57, 1 of 18 judged correct). Equation rows are too few (5) to score.
+
+Other runs, kept for comparison: `outputs_v3/` (short answers, 5 epochs; validation loss 2.94 to 0.023; judge 2.57 /
+2.55) and `outputs_v4/` (short answers plus the chunk text as plain-text training examples, 3 epochs at 1e-4, dropout
+0.1): it scored slightly lower on seen facts (ROUGE-L 0.290 vs 0.328) and the same on unseen facts, so reading the text
+did not help. An earlier run that validated on unseen facts overfitted, which is why validation now uses rewordings
+and generalization is measured on the two test sets.
 
 Limits: only 1,122 distinct questions (rewordings come from a 1.7B model and are shallow), the test sets hold 52 and
-67 distinct questions so error bars are wide, and there are only 5 equation rows in the unseen test set. The model
-learns the style and some facts but often gives plausible, invented answers, and gives different answers to
-rewordings of the same question. A second judge (gemini-3.5-flash) on the seen set was stricter (1.43 to 2.11) but
-ranked the models the same way. Answers never hit the 1,024-token limit (0 of 489).
+67 distinct questions so error bars are wide, and the longer answers add detail that is true to the chunk but not always
+about the question. The model often gives plausible, invented answers to facts it has not seen. A second judge
+(gemini-3.5-flash) on the short-answer seen set was stricter (1.43 to 2.11) but ranked the models the same way.
 
 The previous version, with its data and results, is kept at git tag `v2-final` (`git checkout v2-final`); its trained
 adapter is attached to the release `v2-adapter`.
@@ -65,12 +77,13 @@ already in `data/qa/`, so this step is optional.
 | 2 | `scripts/make_qa.py` | `data/qa/qa_raw.jsonl`: evidence-checked QA pairs (table templates, an LLM, or written in chat via `claude_batch.py`); to be regenerated |
 | 2 | `scripts/check_qa.py` | audit of every pair |
 | 2 | `scripts/paraphrase.py` | `data/qa/paraphrases.jsonl`: question rewordings (Qwen3-1.7B) |
-| 2 | `scripts/split_final.py` | `data/qa/`: train, validation, seen-fact test, unseen-fact test |
-| 3 | `scripts/train.py` | `outputs_v3/adapter`, `train_log.jsonl`, `loss_curves.png` (about 105 min) |
-| 4 | `scripts/eval.py --adapter outputs_v3/adapter --test data/qa/test_seen.jsonl --out outputs_v3 --tag _seen` (and `_unseen`), `scripts/judge_saved.py MODEL`, `scripts/error_analysis.py` | metrics, answers CSV, report, LLM judge scores, error analysis |
+| 2 | `scripts/expand_answers.py MODEL` | `data/qa/long_answers.json`: 50 to 100 word answers from the chunk |
+| 2 | `scripts/split_final.py` (`--long` for the long answers) | `data/qa/`: train, validation, seen-fact test, unseen-fact test |
+| 3 | `scripts/train.py` | `outputs_v5/adapter`, `train_log.jsonl`, `loss_curves.png` (about 157 min with `--data data/qa/long --out outputs_v5 --max-len 288`) |
+| 4 | `scripts/eval.py --adapter outputs_v3/adapter --test data/qa/test_seen.jsonl --out outputs_v3 --tag _seen` (and `_unseen`), `OUTD=outputs_v5 scripts/judge_saved.py MODEL`, `OUTD=outputs_v5 DATA=data/qa/long scripts/error_analysis.py` | metrics, answers CSV, report, LLM judge scores, error analysis |
 | 5 | `scripts/app.py` | Gradio app at http://127.0.0.1:7860 |
 
-`split_qa.py` holds the shared system prompt and fact grouping used by stages 2 and later. `train.py` takes `--data data/qa --out outputs_v3`; `eval.py` takes the adapter, test file and output folder as shown above.
+`split_qa.py` holds the shared system prompt and fact grouping used by stages 2 and later. `train.py` takes `--data data/qa/long --out outputs_v5`; `eval.py` takes the adapter, test file and output folder as shown above.
 
 Every function has a docstring and the key lines are commented. `extract.py`, `make_qa.py` and `paraphrase.py`
 test their own helpers on known cases each time they run, and `check_qa.py` audits every pair (a few known false
@@ -115,5 +128,5 @@ and a failed generation shows an error message. The page style is in `scripts/ui
 4-bit NF4 base with double quantisation, bf16 compute, LoRA r=16 / alpha=32 on all attention and MLP projections
 (18.5M trainable parameters, 1.2%), loss on answer tokens only, AdamW 2e-4 with cosine schedule, early stopping on
 validation loss. Sequence length 256.
-The run completed all 2,210 steps (best validation loss 0.023, base model 2.936). Peak GPU memory 2.10 GiB,
-105 minutes on an RTX 2050. Sequence length 256 covers all QA examples.
+The final run completed all 2,210 steps (best validation loss 0.021, base model 2.786). Peak GPU memory 2.98 GiB,
+157 minutes on an RTX 2050, with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (without it the long answers ran out of memory). Sequence length 288.
