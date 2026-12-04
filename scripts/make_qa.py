@@ -315,7 +315,7 @@ def cached_llm_pairs(chunks, drops):
                 continue
             seen.add(norm(p["question"]))
             out.append({"chunk_id": home["id"], "doc": home["doc"], "section": home["section"], "type": p["type"],
-                        "source": "llm", "generator": p.get("generator", "gemini"), "kind": p.get("kind"),
+                        "source": "llm", "generator": p.get("generator", "gemini"), "kind": p.get("kind"), "holdout": bool(p.get("holdout")),
                         "question": p["question"].strip(), "answer": p["answer"].strip(),
                         "evidence": p["evidence"].strip()})
     covered = {p["chunk_id"] for p in out}

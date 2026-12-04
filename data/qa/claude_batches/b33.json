@@ -1,0 +1,347 @@
+{
+ "TGD6-Storage-Tanks-16": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "How does site location affect VRU installation cost?",
+   "answer": "Installation at remote sites will likely incur higher costs.",
+   "evidence": "VRU installation at remote sites will likely incur higher costs"
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "How does a cold climate affect VRU operating and maintenance costs?",
+   "answer": "VRUs installed in a cold climate experience more wear.",
+   "evidence": "VRUs installed in a cold climate experience more wear",
+   "holdout": true
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why does paraffinic oil increase VRU maintenance?",
+   "answer": "It can clog VRUs more frequently, so more maintenance is required.",
+   "evidence": "paraffinic oil can clog VRUs more frequently and therefore require increased maintenance"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What are VRU installation costs estimated at relative to VRU capital costs?",
+   "answer": "75 percent of VRU capital costs.",
+   "evidence": "Installation costs estimated at 75 percent of VRU capital costs."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which gas qualities lead to higher corrosion rates in a VRU?",
+   "answer": "High acid content, CO2 and/or H2S.",
+   "evidence": "high acid content, CO2 and/or H2S have higher corrosion rates"
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-15": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What can a slower acting controller cause where fast control is needed?",
+   "answer": "It could damage equipment, become a safety issue, or both.",
+   "evidence": "A slower acting controller could damage equipment, become a safety issue, or both."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which other scenarios call for fast and precise pneumatic control?",
+   "answer": "Transient (non-steady) situations where a gas flow rate might fluctuate widely or unpredictably.",
+   "evidence": "Other scenarios for fast and precise control include transient (non-steady) situations where a gas flow rate might fluctuate widely or unpredictably.",
+   "holdout": true
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why are control valves deliberately selected to open or close on loss of pneumatic gas supply?",
+   "answer": "Because the pneumatic gas supply could be lost during a safety issue or emergency.",
+   "evidence": "During a safety issue or emergency, the pneumatic gas supply could be lost. For this reason, control valves are deliberately selected to either open or close on loss of pneumatic gas supply."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What kind of equipment is in place for an emergency shutdown or pressure relief valve actuation?",
+   "answer": "Spring-loaded equipment.",
+   "evidence": "the equipment in place for such an event is spring loaded"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What are pneumatic devices designed for?",
+   "answer": "Process control during normal operations, to keep the process in a normal operating state.",
+   "evidence": "Pneumatic devices are designed for process control during normal operations and to keep the process in a normal operating state."
+  }
+ ],
+ "TGD7-Liquids-unloading-03": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "How do some plunger lift systems differ in how often they vent?",
+   "answer": "Some are designed to vent on every plunger lift trip.",
+   "evidence": "Other systems are designed to vent on every plunger lift trip."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What are progressive cavity pumps in liquids unloading?",
+   "answer": "Low-speed, downhole rotary positive displacement pumps typically driven by a rod string attached to an electric or hydraulic motor on the surface.",
+   "evidence": "Installation of low-speed, downhole rotary positive displacement pumps typically driven by a rod string attached to an electric or hydraulic motor on the surface."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How do jet pumps transfer energy in liquids unloading?",
+   "answer": "They use a power liquid to transfer energy from surface pumps into reservoir fluids.",
+   "evidence": "Installation of pumps that use a power liquid to transfer energy from surface pumps into reservoir fluids.",
+   "holdout": true
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How do sucker rod or beam pumps lift liquids?",
+   "answer": "A rod pump system lifts liquids up the tubing through a series of check valves.",
+   "evidence": "Installation of a rod pump system to lift liquids up the tubing through a series of check valves."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Where does flow go in rod pump and electric submersible pump liquids unloading?",
+   "answer": "To the separator, with gas going to sales and liquids to the storage tank.",
+   "evidence": "Flow is routed to the separator with gas going to sales and liquids to the storage tank."
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-15": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What do methane emissions from an unmitigated glycol dehydrator depend on?",
+   "answer": "The glycol circulation rate and the stripping gas flow rate, if any, in normal continuous operation.",
+   "evidence": "methane emissions from an unmitigated dehydrator system depend directly on the glycol circulation rate and stripping gas flow rate if any in normal continuous operation"
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why is an excessive glycol circulation rate a problem?",
+   "answer": "It does little to improve gas moisture quality but increases emissions.",
+   "evidence": "Many dehydrators are reported to be operating at a glycol circulation rate that is higher than necessary to meet gas moisture specifications, which does little to improve the gas moisture quality but increases emissions.",
+   "holdout": true
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "What can Partners do to cut dehydrator emissions at negligible cost?",
+   "answer": "Optimize or reduce the glycol circulation rate while still meeting moisture specifications.",
+   "evidence": "Partners should consider optimizing/reducing the glycol circulation rate to reduce emissions at a negligible cost while still meeting moisture specifications."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "How can power be obtained for an electric glycol pump?",
+   "answer": "It can be purchased or generated onsite using recovered gas.",
+   "evidence": "Power can be purchased or generated onsite using recovered gas."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How is the correct electric glycol pump size determined?",
+   "answer": "Using the circulation rate and operating pressure of the dehydrator system.",
+   "evidence": "Partners need to determine the correct pump size using the circulation rate and operating pressure of the dehydrator system."
+  }
+ ],
+ "TGD8-Well-completions-04": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When is the alternative quantification methodology for well completions used?",
+   "answer": "When direct measurement is not feasible.",
+   "evidence": "An alternative quantification methodology is provided for situations in which direct measurement is not feasible."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How is the whole gas flow rate turned into methane emissions for a well completion?",
+   "answer": "It is converted using the methane content of the gas being vented, then extrapolated for the duration of the completion.",
+   "evidence": "These measurements and calculations can give a flow rate for whole gas that is then converted to methane emissions using the methane content of the gas being vented, and then extrapolated for the duration of the completion.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When may a company choose an alternative quantification methodology for completions?",
+   "answer": "If it is judged to be similar or more accurate by the company.",
+   "evidence": "Individual companies may choose an alternative quantification methodology if judged to be similar or more accurate by the company"
+  }
+ ],
+ "TGD9-Casinghead-venting-06": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What discharge pressure limits wet-screw, rotary-vane or scroll single-stage compressors?",
+   "answer": "About 100 psig (7 kg/cm2), set by the compression ratio.",
+   "evidence": "the discharge is limited to about 100 psig (7 kg/cm 2 ) by the compression ratio"
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "What is needed when the gas destination pressure is greater than 100 psig?",
+   "answer": "Two-stage compression with intercooling, which might require a reciprocating compressor.",
+   "evidence": "If the gas destination is at a pressure greater than 100 psig (7 kg/cm 2 ), Partner will need to use two-stage compression with intercooling, which might require a reciprocating compressor.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What suction pressure does a typical VRU maintain?",
+   "answer": "Near atmospheric pressure.",
+   "evidence": "A typical VRU is designed to maintain a suction pressure nearatmospheric pressure."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "How can cost be optimized when compressing casinghead gas from several wells?",
+   "answer": "Connect multiple wells to a single compressor when feasible.",
+   "evidence": "When feasible, multiple wells can be connected to a single compressor to optimize cost."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What have companies traditionally used to recover vented casinghead gas?",
+   "answer": "A skid-mounted compressor.",
+   "evidence": "Traditionally, companies have used a skid-mounted compressor to recover vented gas."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-25": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What can small-volume solar chemical injection pumps handle?",
+   "answer": "About 5 gallons per day (19 liters per day) at 1,000 psig discharge.",
+   "evidence": "Small-volume solar pumps can handle about 5 gallons per day (19 liters per day) at 1,000 psig discharge."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What can large-volume solar chemical injection pumps typically inject?",
+   "answer": "Approximately 38 to 100 gallons per day (144 to 380 liters per day) at 1,200 to 3,000 psig discharge.",
+   "evidence": "Large-volume solar pumps typically can inject approximately 38 to 100 gallons per day (144 to 380 liters per day) at 1,200 to 3,000 psig discharge.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What must be installed for each solar-powered chemical injection pump?",
+   "answer": "Solar panels and a storage battery.",
+   "evidence": "Other operating considerations are the installation of solar panels and a storage battery for each solar device."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When are low-volume chemical injection pumps candidates for electric pumps?",
+   "answer": "If the site has an electricity source, or if sunlight is available for solar-charged DC pumps.",
+   "evidence": "Low-volume chemical injection pumps at remote sites are candidates for electric pumps if the site has an electricity source or if sunlight is available for solar-charged DC pumps."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What are typical applications for converting pneumatic pumps in gas production?",
+   "answer": "Methanol injection in wells and pipelines, and corrosion inhibitor injection for wells and other applicable equipment.",
+   "evidence": "In gas production, typical applications include methanol injection in wells and pipelines and corrosion inhibitor injection for wells and other applicable equipment."
+  }
+ ],
+ "Appendix-A-08": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Does an IR camera need calibration?",
+   "answer": "No. The only change required might be replacing lenses for detecting emissions from longer distances.",
+   "evidence": "The IR camera requires no calibration. The only change required might be replacement of lenses for detecting emissions from longer distances."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "How should new IR camera operators get started?",
+   "answer": "By conducting some observations under the guidance of an experienced camera operator.",
+   "evidence": "It is beneficial for new camera operators to conduct some observations under the guidance of an experienced camera operator."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What can an IR camera cost to purchase?",
+   "answer": "$85,000 to 115,000.",
+   "evidence": "The cost to purchase an IR camera can range from $85,000 to 115,000.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What is the only unsafe part of using an IR camera?",
+   "answer": "Opening it to replace the battery.",
+   "evidence": "The only unsafe part of the camera is opening it to replace the battery"
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-20": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "Which ancillary equipment can cost up to $270,000 for wet seals?",
+   "answer": "The seal oil circulation pumps, oil heaters, fan coolers, degassing unit and controls.",
+   "evidence": "Additional costs of ancillary equipment for wet seals could be up to $270,000, which would include the seal oil circulation pumps, oil heaters, fan coolers, degassing unit, and controls."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How high can annual O&M costs be for wet seals?",
+   "answer": "As high as $140,000.",
+   "evidence": "Annual O&M costs can be as high as $140,000 for wet seals."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What do annual O&M costs for dry seals typically range from and to?",
+   "answer": "$8,400 to $14,000.",
+   "evidence": "annual O&M costs for dry seals typically range from $8,400 to $14,000",
+   "holdout": true
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How much gas per year are the operational benefits of dry seals estimated to save?",
+   "answer": "Approximately 20,000 Mscf (567 Mscm).",
+   "evidence": "estimated to save approximately 20,000 Mscf (567 Mscm) of gas per year"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What additional revenue does the saved gas equal at $3 per Mscf?",
+   "answer": "$60,000.",
+   "evidence": "At an assumed gas price of $3 per Mscf, that is equivalent to $60,000 in additional revenue."
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-12": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "At what pressures are gas and liquid separated in a glycol flash tank separator?",
+   "answer": "At either the fuel gas system pressure or a compressor suction pressure of 40 to 100 psig (2.8 to 7 kg/cm2).",
+   "evidence": "gas and liquid are separated at either the fuel gas system pressure or a compressor suction pressure of 40 to 100 psig (2.8 to 7 kg/cm 2 )"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What is the flash tank gas rich in, and what stays in solution with the TEG?",
+   "answer": "The gas is rich in methane and lighter VOCs, while water remains in solution with the TEG.",
+   "evidence": "At this lower pressure and without added heat, the gas is rich in methane and lighter VOCs but water remains in solution with the TEG.",
+   "holdout": true
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What VRU uptime does the 95 percent methane reduction assume?",
+   "answer": "VRUs operating 95 percent of the year, allowing 5 percent downtime for maintenance.",
+   "evidence": "This reduction percentage assumes VRUs operate 95 percent of the year, allowing for 5 percent of downtime for VRU maintenance."
+  }
+ ]
+}

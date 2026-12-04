@@ -31,12 +31,14 @@ STRICT = """- every added sentence must stay about THIS question's item (its pur
 
 
 def held_out():
-    """{chunk id: [evidence text]} of the unseen test pairs: these facts must not reach the training answers."""
-    out = {}
+    """({chunk id: [evidence text]}, {ids}) of the held-out pairs (unseen test + new held-out): these facts must not reach the training answers."""
     raw = {p["id"]: p for p in map(json.loads, open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8"))}
-    for b in {json.loads(l)["base_id"] for l in open(ROOT / "data/qa/long/test_unseen.jsonl", encoding="utf-8")}:
+    frozen = json.loads((ROOT / "data/qa/split_frozen.json").read_text(encoding="utf-8"))
+    ids = {b for b, v in frozen.items() if v["split"] == "test_unseen"} | {b for b, p in raw.items() if p.get("holdout")}
+    out = {}
+    for b in ids:
         out.setdefault(raw[b]["chunk_id"], []).append(raw[b]["evidence"])
-    return out, set(b for b in raw if b in {json.loads(l)["base_id"] for l in open(ROOT / "data/qa/long/test_unseen.jsonl", encoding="utf-8")})
+    return out, ids
 
 
 def ok(ans, pair, chunk):

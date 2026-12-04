@@ -1,0 +1,177 @@
+{
+ "TGD9-Casinghead-venting-15": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why would routing a casinghead gas vent to an existing wellhead flare need only additional piping?",
+   "answer": "Because the flare is already installed, all that is then required is additional piping to route the casinghead gas vent to the flare.",
+   "evidence": "if a flare is installed, all that would then be required is additional piping to route the casinghead gas vent to the flare"
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "What must Partners do if no flare exists at the wellhead when they want to flare casinghead gas?",
+   "answer": "They will have to install one.",
+   "evidence": "If no flare exists, however, Partners will have to install one."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What do Partners need to consider about the flare when deciding to implement the casinghead gas project?",
+   "answer": "The proximity of the flare to the well(s).",
+   "evidence": "Partners should also consider proximity of the flare to the well(s) when deciding to implement this project."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "When would Partners connect casinghead gas to the flare, and why?",
+   "answer": "During downtime, to minimize incremental production loss.",
+   "evidence": "Partners would connect casinghead gas to the flare during downtime to minimize incremental production loss.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When does connecting casinghead gas to a flare require a new flare stack?",
+   "answer": "When there is no existing flare in proximity.",
+   "evidence": "Flare stack (if there is no existing flare in proximity)."
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What is a flare stack at a wellhead typically installed for?",
+   "answer": "Emergency releases, blowdowns, etc.",
+   "evidence": "A wellhead can have a flare stack for emergency releases, blowdowns, etc."
+  }
+ ],
+ "TGD6-Storage-Tanks-05": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What does direct measurement need to be combined with to give the most accurate quantification of flashing losses?",
+   "answer": "Vent gas composition analysis, for flashing losses with a uniform crude oil input.",
+   "evidence": "direct measurement in conjunction with vent gas composition analysis is the most accurate method for quantifying methane emissions from flashing losses with a uniform crude oil input"
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why are standing and working losses harder to quantify by direct measurement than flashing losses?",
+   "answer": "Standing and working losses are less accurately quantified by direct measurement, and crude oil changes when it comes from multiple wells.",
+   "evidence": "However, standing and working losses are less accurately quantified by direct measurement and with changes in crude oil from multiple wells."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "What steps help Partners be more certain of storage tank emissions levels when measuring directly?",
+   "answer": "Taking steps to stop potential gas bypass and accounting for working losses.",
+   "evidence": "With direct measurement, and through taking steps to stop potential gas bypass and accounting for working losses, Partners can be more certain of emissions levels and economic costs and benefits (i.e., value of gas saved)."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which kind of tank measurement does the OGMP encourage whenever possible?",
+   "answer": "Measurement related to crude oil throughput.",
+   "evidence": "As such, measurement related to crude oil throughput is encouraged whenever possible."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What must a company do if it chooses an alternative quantification methodology for tank emissions?",
+   "answer": "Document and explain the alternative methodology in the Annual Report.",
+   "evidence": "Individual companies may choose an alternative quantification methodology if judged to be more accurate by the company, in which case the alternative methodology will be documented and explained in the Annual Report.",
+   "holdout": true
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why are partner companies encouraged to use one of the recommended tank quantification methodologies?",
+   "answer": "To facilitate consistent, comparable approaches to quantifying emissions levels and evaluating potential reduction volumes.",
+   "evidence": "partner companies are encouraged to use one of the following methodologies in order to facilitate consistent, comparable approaches to quantifying emissions levels and evaluating potential reduction volumes"
+  }
+ ],
+ "TGD2-Fugitives-08": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What does the annual leak survey typically focus on?",
+   "answer": "Components and equipment in methane-containing gas service that were found to be leak-prone in the Baseline Leak Survey or in later surveys.",
+   "evidence": "This survey typically focuses on components and equipment in methane-containing gas service that were found to be leak-prone in the Baseline Leak Survey or subsequent leak surveys."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "When are leaks repaired after an annual leak survey?",
+   "answer": "On the spot when feasible, and within 12 months of the leak identification when economic.",
+   "evidence": "Leak repairs are made on the spot when feasible, and within 12 months of the leak identification when economic."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What does the annual leak survey identify?",
+   "answer": "Individually leaking components within the boundary of the participating facility.",
+   "evidence": "This survey identifies individually leaking components within the boundary of the participating facility."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What leak survey findings are recorded for the OGMP Annual Report when a Partner reports fugitive emission reductions?",
+   "answer": "The dates, the component types and the quantity of methane emission reductions, measured or estimated.",
+   "evidence": "leak survey findings are recorded including the dates, component types and the quantity of methane emission reductions, measured or estimated",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which equipment identifies leaking components in the annual leak survey?",
+   "answer": "Emissions detection equipment listed in Appendix A or equivalent.",
+   "evidence": "Leaking components are identified with emissions detection equipment listed in Appendix A or equivalent."
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-00": [
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "When does the OGMP assume mitigation actions that require shutting down non-redundant equipment will be carried out?",
+   "answer": "During regularly scheduled maintenance activities.",
+   "evidence": "The OGMP assumes that methane emission mitigation actions that require shut-downs of non-redundant equipment/processes (e.g., that would stop operations) would be carried out during regularly scheduled maintenance activities"
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "When may a Partner shut equipment down earlier than scheduled maintenance for a mitigation action?",
+   "answer": "When the Partner deems the corrective action worthy of an early or additional shut-down.",
+   "evidence": "unless the Partner deems the corrective action to be worthy of an early/additional shut-down",
+   "holdout": true
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why must operational conditions be evaluated case by case in the OGMP guidance?",
+   "answer": "Because the equipment is found in a variety of operations, including onshore, offshore and remote ones, and quantification and mitigation may vary across locations and operational environments.",
+   "evidence": "The OGMP recognizes that the equipment and processes described in these documents are found in a variety of oil and gas operations, including onshore, offshore, and remote operations, and the way in which the emissions are quantified and mitigated may vary across locations and operational environments."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-05": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "How does a gas pneumatic pump work according to the OGMP guidance?",
+   "answer": "It uses pressurized natural gas to move a piston or diaphragm, which pumps liquids on the opposite side of the piston or diaphragm.",
+   "evidence": "pump means a pump that uses pressurized natural gas to move a piston or diaphragm, which pumps liquids on the opposite side of the piston or diaphragm."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What should Partners identify for each pneumatic controller and pump?",
+   "answer": "Its configuration.",
+   "evidence": "Partners should identify the configuration for each controller and pump."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Is the list of mitigation options in the pneumatics guidance a comprehensive list of all mitigation technologies?",
+   "answer": "No. The list is not meant to be comprehensive, and Partners may identify additional mitigation options.",
+   "evidence": "The Partners may identify additional mitigation options and the following list is not meant to be a comprehensive list of all mitigation technologies."
+  }
+ ]
+}

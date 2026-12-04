@@ -1,0 +1,299 @@
+{
+ "TGD7-Liquids-unloading-11": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When can an emission factor approach be used for liquids unloading emissions?",
+   "answer": "When direct measurement is not selected or is not feasible or practical, as an option to engineering equations.",
+   "evidence": "If the direct measurement approach is not selected or is not feasible nor practical, an emission factor approach can be used as an option to engineering equations."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which operating parameters adjust a liquids unloading emission factor?",
+   "answer": "Whether the well has a plunger lift and the frequency of vented events.",
+   "evidence": "Operating parameters include whether the well does or does not have a plunger lift and the frequency of vented events.",
+   "holdout": true
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What should a liquids unloading emission factor represent?",
+   "answer": "Emissions of methane volume per year per well or per event, adjusted for operating parameters.",
+   "evidence": "An emission factor that represents emissions of methane volume per year per well or per event should be applied , adjusted for operating parameters."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Where does the liquids unloading guidance provide default methane emission factors?",
+   "answer": "In Tables 7.2-7.4.",
+   "evidence": "Default methane emission factors are provided in Tables 7.2-7.4"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which emission factors are Partners encouraged to use for liquids unloading?",
+   "answer": "Those that best represent conditions and practices at their facilities.",
+   "evidence": "Partners are encouraged to use emission factors that best represent conditions and practices at their facilities."
+  }
+ ],
+ "TGD7-Liquids-unloading-08": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why may direct measurement be impractical for well swabbing?",
+   "answer": "Because of the nature of the activities and the venting from the well bore or wellhead.",
+   "evidence": "Direct measurement may not be feasible or practical for well swabbing due to the nature of the activities and venting (from the well bore/wellhead)."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which liquids unloading methods do not warrant direct measurement?",
+   "answer": "Methods such as surfactants, velocity strings, downhole pumps and compressors, in which gas is not vented.",
+   "evidence": "Other liquids unloading (or removal) methods such as surfactants, velocity strings, downhole pumps, and compressors in which gas is not vented do not warrant direct measurement.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "For which well types does the liquids unloading guidance provide engineering equations?",
+   "answer": "Wells without plunger lifts (e.g., manual or intermittent unloading) and wells with plunger lifts.",
+   "evidence": "for emissions from wells without plunger lifts (e.g., manual or intermittent unloading) and wells with plunger lifts are provided below."
+  }
+ ],
+ "TGD9-Casinghead-venting-03": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How is the total gas flow rate converted to a methane flow rate for casinghead gas?",
+   "answer": "Using the methane content of the gas.",
+   "evidence": "These methodologies give the flow rate for total gas, which is then converted to methane flow rate using the methane content of the gas."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What must be done with the measured methane flow rate to get annual casinghead gas emissions?",
+   "answer": "It must be extrapolated over the entire year.",
+   "evidence": "The methane flow rate then needs to be extrapolated over the entire year."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which quantification method is in principle the most accurate for casinghead gas venting?",
+   "answer": "Direct measurement.",
+   "evidence": "In principle, direct measurement is the most accurate method for quantifying methane emissions."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Under what conditions should casinghead gas measurements be conducted?",
+   "answer": "In different operating conditions, to the extent that those can affect emissions levels.",
+   "evidence": "Measurements should also be conducted in different operating conditions, to the extent that those can affect emissions levels.",
+   "holdout": true
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What does flare mean in the casinghead gas guidance?",
+   "answer": "A vertical combustion device using an open or enclosed flame.",
+   "evidence": "refers to a vertical combustion device using an open or enclosed flame"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What should Partners generating their own emission factors base their direct measurement on?",
+   "answer": "A statistically sound number of measurements and gas analyses.",
+   "evidence": "Partners seeking to generate Emission Factors for their operations should use direct measurement based on a statistically sound number of measurements and gas analyses"
+  }
+ ],
+ "TGD7-Liquids-unloading-06": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which liquids unloading examples vent gas to the atmosphere and need their emissions quantified?",
+   "answer": "Manual liquids unloading, intermittent unloading or plunger lift unloading in which gas is vented to the atmosphere.",
+   "evidence": "Examples may include manual liquids unloading, intermittent unloading or plunger lift unloading in which gas is vented to the atmosphere."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What can measurement contribute for liquids unloading when a sound basis is in place?",
+   "answer": "Greater certainty on emissions levels and economic costs and benefits (value of gas saved).",
+   "evidence": "Where a sound basis is in place, measurement can contribute to greater certainty on emissions levels and economic costs and benefits (i.e., value of gas saved)."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "How accurate is direct measurement considered for liquids unloading emissions?",
+   "answer": "In principle it can be considered the most accurate method for quantifying methane emissions.",
+   "evidence": "In principle, direct measurement can be considered as the most accurate method for quantifying methane emissions."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When may a Partner use an alternative quantification methodology for liquids unloading?",
+   "answer": "If it is judged to be more accurate by the Partner.",
+   "evidence": "Individual Partners may choose an alternative quantification methodology if judged to be more accurate by the Partner",
+   "holdout": true
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-04": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "At what average bleed rate is a pneumatic device classed as high-bleed?",
+   "answer": "An average rate in excess of 6 scfh (0.17 scmh).",
+   "evidence": "vents (bleeds) to the atmosphere at an average rate in excess of 6 scfh (0.17 scmh)"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Do intermittent bleed pneumatic devices bleed gas when the valve is stationary?",
+   "answer": "No. They do not bleed natural gas to the atmosphere when the valve is in a stationary position and functioning properly.",
+   "evidence": "but do not bleed natural gas to the atmosphere when the valve is in a stationary position and functioning properly",
+   "holdout": true
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What determines whether the bleed stream of a low-bleed pneumatic device vents continuously?",
+   "answer": "Whether the valve actuator is accumulating gas or discharging gas.",
+   "evidence": "The bleed stream may or may not vent to the atmosphere continuously, depending on whether the valve actuator is accumulating gas or discharging gas."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which non-methane emitting pneumatic controllers discharge the valve actuation gas back into the process?",
+   "answer": "Gas pressure regulators.",
+   "evidence": "those that discharge the valve actuation gas back into the process (gas pressure regulators)"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which process conditions do intermittent bleed pneumatic devices maintain?",
+   "answer": "Liquid level, pressure, delta-pressure and temperature.",
+   "evidence": "used for automatically maintaining a process condition such as liquid level, pressure, delta-pressure, and temperature"
+  }
+ ],
+ "Appendix-A-17": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "How many people does a calibrated vent bag measurement need?",
+   "answer": "Two individuals.",
+   "evidence": "Calibrated vent bags require two individuals to perform measurement."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What does the second person do in a calibrated vent bag measurement?",
+   "answer": "Times the bag inflation and takes start and stop commands from the first individual.",
+   "evidence": "A second individual times bag inflation and takes start/stop commands from the first individual."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why are gas composition and temperature recorded during a calibrated vent bag measurement?",
+   "answer": "To adjust the measurement to standard conditions.",
+   "evidence": "Gas composition and temperature are recorded to adjust to standard conditions."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "How is a representative value obtained for a source with a calibrated vent bag?",
+   "answer": "Several measurements are taken for each source and averaged.",
+   "evidence": "Several measurements are taken for each source to arrive at an average value.",
+   "holdout": true
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why are ladders a safety issue when using calibrated vent bags?",
+   "answer": "Because the technician must have safe use of both hands during measurement.",
+   "evidence": "The technician must be able to have safe use of both hands during measurement which is a safety issue if ladders are used to access components."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "For which sources are calibrated vent bag measurements attempted?",
+   "answer": "Sources with manageable fall hazards.",
+   "evidence": "Measurements will be attempted for sources with manageable fall hazards."
+  }
+ ],
+ "TGD6-Storage-Tanks-13": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why is a source of electricity desired at a tank VRU site?",
+   "answer": "To power several of the VRU's components.",
+   "evidence": "Note that a source of electricity is highly desired to power several of the VRU's components."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "How does pumping liquids out of a storage tank stress a VRU?",
+   "answer": "The periodic, large flow of liquids causes large and rapid fluctuations in tank pressure.",
+   "evidence": "Periodic, large flow of liquids out of the storage tanks during pump-out can cause large and rapid fluctuations in tank pressure, putting stress on the VRU."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What compression ratio can a wet screw compressor reach in a single stage in a VRU?",
+   "answer": "Up to 20.",
+   "evidence": "Wet screw compressors are often chosen for VRU applications for their ability to achieve high compression ratios (up to 20 in a single stage)"
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What are the effects of coolant injection in a wet screw VRU compressor?",
+   "answer": "It lowers gas discharge temperature and improves compressor efficiency, but the volume added by the coolant decreases the effective volume for gas.",
+   "evidence": "While this coolant injection lowers gas discharge temperature and improves compressor efficiency, the volume increase caused by the coolant decreases the effective volume for gas.",
+   "holdout": true
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "At what pressure ratio is the adiabatic efficiency of a single-stage screw compressor optimal?",
+   "answer": "At approximately a 3:1 pressure ratio.",
+   "evidence": "The optimal adiabatic efficiency for a single stage screw compressor is achieved at approximately a 3:1 pressure ratio"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which tank batteries are potential sites for a VRU?",
+   "answer": "Virtually any tank battery.",
+   "evidence": "Virtually any tank battery is a potential site for a VRU."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-03": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why do pneumatic controllers matter for industry methane emissions overall?",
+   "answer": "Millions of them exist throughout the industry worldwide and together they emit significant volumes of methane.",
+   "evidence": "millions of pneumatic controllers exist throughout the industry worldwide and together emit significant volumes of methane"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Can continuous bleed pneumatic devices be low-bleed devices?",
+   "answer": "Yes. They can be either high-bleed or low-bleed devices.",
+   "evidence": "Continuous bleed devices can be either high- or low-bleed devices"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What do continuous bleed devices do when the valve is in a stationary position?",
+   "answer": "They vent gas to the atmosphere at the average bleed rate.",
+   "evidence": "and vent gas to the atmosphere at the average bleed rate when the valve is in a stationary position",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "How many basic configurations of pneumatic devices does the pneumatics guidance describe?",
+   "answer": "Three.",
+   "evidence": "Pneumatic devices within the context of this core source are designed in three basic configurations"
+  }
+ ]
+}

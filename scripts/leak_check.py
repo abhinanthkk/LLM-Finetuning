@@ -10,7 +10,7 @@ grams = lambda s, n=5: {tuple(w[i:i + n]) for w in [re.findall(r"\w+", s.lower()
 train = {}
 for r in map(json.loads, open(data / "train.jsonl", encoding="utf-8")):
     train.setdefault(r["chunk_id"], {})[r["base_id"]] = r["completion"][0]["content"]
-unseen = {r["base_id"] for r in map(json.loads, open(data / "test_unseen.jsonl", encoding="utf-8"))}
+unseen = {r["base_id"] for f in ("test_unseen.jsonl", "test_new.jsonl") if (data / f).exists() for r in map(json.loads, open(data / f, encoding="utf-8"))}
 rows = []
 for b in sorted(unseen):
     p = raw[b]; ev = grams(p["evidence"]) or {tuple(re.findall(r"\w+", p["evidence"].lower()))}

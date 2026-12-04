@@ -53,6 +53,17 @@ def facts_of(pairs):
 def assign(pairs, weight, fact, seed=42):
     """Split name per pair id. Per document: whole facts go to test_unseen (5 percent of its rows); then single pairs
     go to test_seen (5 percent), never taking the last training pair of a fact; the rest is train."""
+    frozen = QA / "split_frozen.json"
+    if frozen.exists():                                          # test_seen / test_unseen / train of the first 1,122 pairs never move
+        fr = json.loads(frozen.read_text(encoding="utf-8"))
+        for p in pairs:
+            assert p["id"] not in fr or fr[p["id"]]["q"] == p["question"], f"id {p['id']} now holds a different question"
+        split = {p["id"]: fr[p["id"]]["split"] if p["id"] in fr else ("test_new" if p.get("holdout") else "train") for p in pairs}
+        in_train = {fact[i] for i, s in split.items() if s == "train"}
+        for i, s in split.items():                               # a held-out pair that shares a fact with a training pair is not unseen: train on it
+            if s == "test_new" and fact[i] in in_train:
+                split[i] = "train"
+        return split
     rng = random.Random(seed)
     split = {p["id"]: "train" for p in pairs}
     by_doc = defaultdict(list)
@@ -129,7 +140,7 @@ def main():
     train_facts = {fact[p["id"]] for p in pairs if split[p["id"]] == "train"}
     for p in pairs:
         s, f = split[p["id"]], fact[p["id"]]
-        assert (s == "test_unseen") == (f not in train_facts) or s == "train", p["id"]       # seen / unseen as named
+        assert (s in ("test_unseen", "test_new")) == (f not in train_facts) or s == "train", p["id"]   # seen / unseen as named
     names = list(rows)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
@@ -139,19 +150,19 @@ def main():
     assert all(split[r["base_id"]] == "train" and r["reworded"] for r in rows["val"])                  # val = reworded train
 
     rows["test"] = rows["test_seen"] + rows["test_unseen"]
-    for name in ("train", "val", "test", "test_seen", "test_unseen"):
+    for name in ("train", "val", "test", "test_seen", "test_unseen", "test_new"):
         with open(out_dir / f"{name}.jsonl", "w", encoding="utf-8") as f:
             f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows[name])
-    total = sum(len(rows[n]) for n in ("train", "val", "test"))
+    total = sum(len(rows[n]) for n in ("train", "val", "test", "test_new"))
     print(f"{total} rows from {len(pairs)} base pairs")
-    for name in ("train", "val", "test", "test_seen", "test_unseen"):
+    for name in ("train", "val", "test", "test_seen", "test_unseen", "test_new"):
         rs = rows[name]
         print(f"  {name:11s} {len(rs):5d} ({len(rs) / total:5.1%})  base {len({r['base_id'] for r in rs}):4d}  "
               f"kinds {dict(Counter(r['kind'] for r in rs))}")
     print("  fact sizes (pairs per fact):", dict(sorted(Counter(Counter(fact.values()).values()).items())))
     for doc in sorted({p["doc"] for p in pairs}):
-        c = Counter(n for n in ("train", "val", "test_seen", "test_unseen") for r in rows[n] if r["doc"] == doc)
-        print(f"  {doc:32s} " + "  ".join(f"{n} {c[n]:4d}" for n in ("train", "val", "test_seen", "test_unseen")))
+        c = Counter(n for n in ("train", "val", "test_seen", "test_unseen", "test_new") for r in rows[n] if r["doc"] == doc)
+        print(f"  {doc:32s} " + "  ".join(f"{n} {c[n]:4d}" for n in ("train", "val", "test_seen", "test_unseen", "test_new")))
 
 
 if __name__ == "__main__":

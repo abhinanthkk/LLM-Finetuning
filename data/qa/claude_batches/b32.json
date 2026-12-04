@@ -1,0 +1,340 @@
+{
+ "TGD1-Pneumatic-controls-and-pumps-09": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How long should sampling cover for continuous bleed controllers when using the Allen et al. methods?",
+   "answer": "At least 15 minutes.",
+   "evidence": "should cover at least 15 minutes of sampling for continuous bleed controllers"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Where does a chemical injection pump typically vent methane?",
+   "answer": "Locally, with no other equipment associated with its emissions.",
+   "evidence": "A chemical injection pump typically vents methane locally and has no other equipment associated with its emissions.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "How should a high volume sampler be altered when measuring chemical injection pumps?",
+   "answer": "Ideally altered to capture 1-2 second data.",
+   "evidence": "High volume sampler (ideally altered to capture 1-2 second data)"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Where can Partners find details on each pneumatic measurement tool?",
+   "answer": "In Appendix A.",
+   "evidence": "For more details regarding each measurement tool, including applicability and measurement methods, please refer to Appendix A."
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-07": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What pressure range does seal oil exit a centrifugal compressor at?",
+   "answer": "From less than 30 psig (2 kg/cm2) suction pressure to over 1,000 psig (70 kg/cm2) discharge pressure.",
+   "evidence": "Seal oil exits a compressor at pressures ranging from less than 30 psig (2 kg/cm 2 ) suction pressure to over 1,000 psig (70 kg/cm 2 ) discharge pressure."
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What intermediate pressure range can the seal oil disengagement vessel operate at?",
+   "answer": "About 50 to 250 psig (3.5 to 17.5 kg/cm2).",
+   "evidence": "an intermediate pressure above fuel gas pressures, ranging from about 50 to 250 psig (3.5 to 17.5 kg/cm 2 )",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Where does seal oil go after the intermediate pressure disengagement vessel?",
+   "answer": "To the final existing degassing drum, where a minimal volume of remaining dissolved methane is degassed and vented to the atmosphere.",
+   "evidence": "The seal oil then flows to the final existing degassing drum where a minimal volume of remaining dissolved methane is degassed and vented to the atmosphere."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What happens to the regenerated seal oil?",
+   "answer": "It is recirculated to the compressor.",
+   "evidence": "The regenerated seal oil is then recirculated to the compressor."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "Where can gas from the intermediate pressure disengagement vessel be directed?",
+   "answer": "To beneficial use (for sale and/or use as fuel gas, compressor suction, etc.) and/or to the flare.",
+   "evidence": "This gas can then be directed to beneficial use (for sale and/or use as fuel gas, compressor suction, etc.), and/or be routed to the flare."
+  }
+ ],
+ "Appendix-A-02": [
+  {
+   "type": "comparison",
+   "kind": "text",
+   "question": "Which emissions estimation methods are the most accurate for emissions that vary with process conditions?",
+   "answer": "Equilibrium models, such as E&P Tank for liquid storage tanks and GlyCalc for glycol dehydrators.",
+   "evidence": "The most accurate methods for emissions that vary with process conditions are equilibrium models, such as E&P Tank 1 for liquid storage tank emissions and GlyCalc 2 for glycol dehydrator emissions."
+  },
+  {
+   "type": "comparison",
+   "kind": "text",
+   "question": "What is the next best emissions estimation alternative after equilibrium models?",
+   "answer": "General engineering calculation software, such as Aspen HYSYS, or first principles engineering calculations.",
+   "evidence": "The next best alternative is use of general engineering calculation software, such as Aspen HYSYS 3 or first principles engineering calculations.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What are companies encouraged to develop over the course of OGMP participation?",
+   "answer": "Site-specific emission factors from data collected in field surveys.",
+   "evidence": "Companies are encouraged over the course of OGMP participation to develop site-specific emission factors from data collected in field surveys."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What description should field personnel be given for a desktop study?",
+   "answer": "A description of the OGMP focal sources (nine core sources plus any additional sources).",
+   "evidence": "It is recommended that field personnel from participating operations are provided with a description of the OGMP focal sources (nine core sources plus any additional sources)"
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-02": [
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What pressure is supply gas typically regulated to for pneumatic controllers?",
+   "answer": "20-50 psig (1.4-3.6 kg/cm2).",
+   "evidence": "typically pressure regulated to 20-50 pounds per square inch gage (psig), (1.4-3.6 kilograms per square centimeter (kg/cm 2 ))"
+  },
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What do pneumatic control loops consist of?",
+   "answer": "Primarily a gas pressure actuated valve and a system to regulate the actuation gas.",
+   "evidence": "Pneumatic control loops consist primarily of a gas pressure actuated valve and a system to regulate the actuation gas."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which pneumatic devices are not subject to the pneumatics core source?",
+   "answer": "Manual shut-off pneumatic valves and gas pressure regulators.",
+   "evidence": "Manual shut-off pneumatic valves and gas pressure regulators are not subject to this core source.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which process parameters does a pneumatic controller valve regulate?",
+   "answer": "Temperature, pressure, flow rate and liquid level.",
+   "evidence": "The valve regulates various process parameters such as temperature, pressure, flow rate, and liquid level."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What allows the diaphragm in a pneumatic valve actuator to move back?",
+   "answer": "Venting the gas to the atmosphere at the controller lets a spring push the diaphragm back, closing or opening the valve.",
+   "evidence": "Venting this gas to the atmosphere at the controller allows a spring to push the diaphragm back, closing or opening the valve."
+  }
+ ],
+ "Appendix-A-07": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why must operators know which streams contain significant methane when using an IR camera?",
+   "answer": "Because IR cameras detect a wide variety of hydrocarbon compounds, not just methane, so they need to know which streams and components contain significant methane to identify the leaks in this source category.",
+   "evidence": "IR cameras detect a wide variety of hydrocarbon compounds, not just methane, and so a knowledge of which streams and piping or vessel components contain a significant methane content is necessary to identify the leaks subject to this source category"
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "How many components can an IR camera screen per hour?",
+   "answer": "Hundreds of components per hour, depending on the facility layout.",
+   "evidence": "This camera is capable of screening hundreds of components per hour, depending on the facility layout."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What looks the same as a hydrocarbon gas plume in an IR camera?",
+   "answer": "A steam plume, because steam plumes diffract IR light.",
+   "evidence": "Also, steam plumes diffract IR light, and appear the same as a hydrocarbon gas plume in the IR camera."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What does the zoom function of an IR camera allow the operator to do?",
+   "answer": "Close in on an emissions source.",
+   "evidence": "The zoom function allows the operator to close in on an emissions source.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which image modes can an IR camera switch between?",
+   "answer": "Visible light mode and infrared (black and white) image.",
+   "evidence": "It can be switched between visible light mode and infrared (black and white) image"
+  }
+ ],
+ "TGD8-Well-completions-06": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What can Partners use for the dehydration step of a reduced emission completion?",
+   "answer": "A permanent glycol dehydration unit or a portable glycol or desiccant dehydrator.",
+   "evidence": "Partners can conduct the dehydration step using a permanent glycol dehydration unit or a portable glycol or desiccant dehydrator."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What can be done with the condensate recovered during three-phase separation in an REC?",
+   "answer": "It may be sold for additional revenue.",
+   "evidence": "The condensate (i.e., liquid hydrocarbons) recovered during the three-phase separation may be sold for additional revenue.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When is the specialty portable REC equipment needed, and where can it go afterwards?",
+   "answer": "Only during the final stage of a well completion, and it can be transferred to another well site upon completion.",
+   "evidence": "The specialty portable equipment used during RECs is required solely during the final stage of a well completion and can be transferred to another well site upon completion."
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "What scheduling do Partners using third-party REC providers find most beneficial?",
+   "answer": "Combining the scheduling of completions with the annual drilling program.",
+   "evidence": "Partners that have used third-party providers to perform RECs find it most beneficial to combine the scheduling of completions with the annual drilling program."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What have some Partners done instead of using portable REC equipment?",
+   "answer": "Installed permanent equipment that is oversized to handle the initial flowback and remains onsite for normal operations.",
+   "evidence": "Note that some Partners have reported installing permanent equipment that is oversized to handle the initial flowback and that then remains onsite to handle the normal operations from the well."
+  }
+ ],
+ "TGD6-Storage-Tanks-08": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which empirical equations can Partners use to calculate storage tank emissions?",
+   "answer": "Vasquez-Beggs or the Griswold and Ambler GOR Chart methods.",
+   "evidence": "such as Vasquez-Beggs or the Griswold and Ambler GOR Chart methods"
+  },
+  {
+   "type": "mitigation",
+   "kind": "text",
+   "question": "What can Partners do in E&P TANKS if separator oil composition and Reid vapor pressure data are not available?",
+   "answer": "Select default values that most closely match separator pressure first and API gravity second.",
+   "evidence": "one option is to select default values in the E&P TANKS program that most closely match separator pressure first, and API gravity second",
+   "holdout": true
+  },
+  {
+   "type": "comparison",
+   "kind": "text",
+   "question": "When can computer models give more accurate tank emission estimates than direct measurement?",
+   "answer": "With additional data on crude oil property changes, tank size, shape, color, and internal and ambient temperatures, they can be more accurate over a year.",
+   "evidence": "With additional data concerning crude oil property changes, tank size, shape, color, and internal and ambient temperatures, computer models can produce more accurate emissions estimates over the course of a year than direct measurement."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What has comparing direct measurement with software calculation revealed for storage tanks?",
+   "answer": "Many instances of higher emissions, possibly from dump valve leakage.",
+   "evidence": "Comparing direct measurement results with software calculation has revealed many instances of higher emissions possibly from dump valve leakage."
+  }
+ ],
+ "TGD2-Fugitives-09": [
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Is a DI&M program mandatory?",
+   "answer": "No. DI&M is a strictly voluntary best practice of methane fugitive emissions reduction.",
+   "evidence": "DI&M is strictly voluntary best practice of methane fugitive emissions reduction."
+  },
+  {
+   "type": "comparison",
+   "kind": "text",
+   "question": "How does LDAR differ from DI&M in what it requires to be repaired?",
+   "answer": "DI&M is based on cost-effective methane emission reduction, whereas LDAR defines leaks that must be repaired even when not economical.",
+   "evidence": "The DI&M practice is based on cost-effective methane emission reduction, whereas LDAR defines leaks that must be repaired, even when not economical.",
+   "holdout": true
+  },
+  {
+   "type": "quantification",
+   "kind": "text",
+   "question": "What share of leaking components typically accounts for most emissions from leaking equipment?",
+   "answer": "A relatively small percentage of leaking components.",
+   "evidence": "and process components typically come from a relatively small percentage of leaking components"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "When is direct measurement of leak rates done?",
+   "answer": "When it is safe and feasible.",
+   "evidence": "Direct measurement is done when safe and feasible, using any one of several measurement techniques described in this document or Appendix A."
+  },
+  {
+   "type": "comparison",
+   "kind": "text",
+   "question": "How are LDAR regulations described in terms of flexibility?",
+   "answer": "They are very prescriptive and inflexible, with considerable records-keeping and retention and potential penalties for non-compliance.",
+   "evidence": "LDAR regulations are very prescriptive and inflexible, with considerable records-keeping and retention, and potential penalties for non-compliance."
+  }
+ ],
+ "TGD7-Liquids-unloading-17": [
+  {
+   "type": "definition",
+   "kind": "text",
+   "question": "What energy does a plunger lift system use?",
+   "answer": "The energy of the gas pressure build-up in the casing and reservoir, which pushes a plunger up the well.",
+   "evidence": "A plunger lift system uses the energy of the gas pressure build-up in the casing and reservoir to push a plunger up the well."
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "How can a plunger lift be operated?",
+   "answer": "Manually, with a mechanical timer, pressure controllers or an automated smart cycle timer system.",
+   "evidence": "The plunger lift can be operated manually, with a mechanical timer, pressure controllers or with an automated \"smart\" cycle timer system."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "When is a plunger lift used?",
+   "answer": "When the pressure in the casing reaches a predetermined level, because the pressure drops as the liquid level increases.",
+   "evidence": "Because the pressure drops as the liquid level increases, the plunger lift is used when the pressure in the casing reaches a predetermined level.",
+   "holdout": true
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "What happens in a plunger lift cycle after the gas line is closed off?",
+   "answer": "The plunger drops, the well is shut so pressure builds up behind the plunger, then the well is opened to the sales line, lifting the plunger with the liquids out of the well.",
+   "evidence": "The gas line is closed off, the plunger drops, the well is shut to allow pressure to build up behind the plunger in the casing, and the well is then opened to the sales line lifting the plunger with the liquids out of the well."
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-05": [
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "Why is it hard to measure vent emissions from a glycol dehydrator without a vent condenser?",
+   "answer": "Because the vent temperature is above 2500F (1200C), which is difficult to measure or sample.",
+   "evidence": "without a vent condenser on a glycol dehydrator, the vent temperature is above 2500F (1200C) and difficult to measure or sample"
+  },
+  {
+   "type": "lookup",
+   "kind": "text",
+   "question": "Which quantification method is in principle the most accurate for glycol dehydrator methane emissions?",
+   "answer": "Direct measurement.",
+   "evidence": "In principle, direct measurement is the most accurate method for quantifying methane emissions."
+  },
+  {
+   "type": "why",
+   "kind": "text",
+   "question": "What does direct measurement make Partners more certain about for glycol dehydrators?",
+   "answer": "Emissions levels and economic costs and benefits (value of gas saved).",
+   "evidence": "With direct measurement, Partners can be more certain of emissions levels and economic costs and benefits (i.e., value of gas saved).",
+   "holdout": true
+  }
+ ]
+}
