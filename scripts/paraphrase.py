@@ -64,12 +64,16 @@ def main():
     ap.add_argument("--batch", type=int, default=24)
     ap.add_argument("--only-missing", action="store_true", help="retry questions that got no rewording, keep the rest")
     ap.add_argument("--top-up", action="store_true", help="ask again for questions with fewer than 4 rewordings and add the new ones")
+    ap.add_argument("--new-only", action="store_true", help="only pairs that are not in data/qa/split_frozen.json (the frozen split must not change)")
     args = ap.parse_args()
     pairs = [json.loads(l) for l in open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8")][:args.limit]
     previous = {}
-    if args.only_missing or args.top_up:
+    if args.new_only:
+        frozen = json.loads((ROOT / "data/qa/split_frozen.json").read_text(encoding="utf-8"))
+        pairs = [p for p in pairs if p["id"] not in frozen]
+    if args.only_missing or args.top_up or args.new_only:
         previous = {r["id"]: r for r in map(json.loads, open(ROOT / "data/qa/paraphrases.jsonl", encoding="utf-8"))}
-        need = 4 if args.top_up else 1
+        need = 4 if (args.top_up or args.new_only) else 1
         pairs = [p for p in pairs if len(previous.get(p["id"], {}).get("paraphrases", [])) < need]
 
     tok = AutoTokenizer.from_pretrained(GEN)

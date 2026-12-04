@@ -58,6 +58,16 @@ def main():
             print(f"=== {c['id']} | write {missing} more | {c['doc_title']} | {c['section']}")
             print(c["text"])
             print("ALREADY ASKED:", " || ".join(have.get(c["id"], [])) or "(none)", "\n")
+    elif cmd == "rich":                                            # rich N [SKIP]: content-heavy text chunks with the fewest questions per word
+        have = existing()
+        skip = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+        rank = sorted((c for c in chunks.values() if "-fig-" not in c["id"] and not c["text"].lstrip().startswith("Table")
+                       and len(c["text"].split()) > 90),
+                      key=lambda c: -len(c["text"].split()) / (len(have.get(c["id"], [])) + 1))
+        for c in rank[skip:skip + int(sys.argv[2])]:
+            print(f"=== {c['id']} | {len(c['text'].split())} words, {len(have.get(c['id'], []))} questions | {c['section']}")
+            print(c["text"])
+            print("ALREADY ASKED:", " || ".join(have.get(c["id"], [])) or "(none)", "\n")
     elif cmd == "save":
         have = existing()
         m.CACHE.mkdir(parents=True, exist_ok=True)
