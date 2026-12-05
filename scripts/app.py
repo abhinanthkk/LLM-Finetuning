@@ -29,7 +29,8 @@ def same_subject(user_q, known_q):
     return not a or len(a & b) / len(a) >= 0.5
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--adapter", default="outputs_v7/adapter")
+ap.add_argument("--rag", action="store_true", help="give both models the top-2 retrieved guidance excerpts (uses the v9 adapter)")
+ap.add_argument("--adapter", default=None, help="default: outputs_v9/adapter with --rag, else outputs_v7/adapter")
 ap.add_argument("--share", action="store_true", help="also create a public gradio.live link")
 args = ap.parse_args()
 
@@ -39,7 +40,7 @@ tok.padding_side = "left"
 base = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=torch.bfloat16,
     quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                            bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16))
-model = PeftModel.from_pretrained(base, str(ROOT / args.adapter)).eval()
+model = PeftModel.from_pretrained(base, str(ROOT / (args.adapter or ("outputs_v9/adapter" if args.rag else "outputs_v7/adapter")))).eval()
 
 # embeddings of every known question wording (to find a reference) and of every chunk (for grounding)
 emb = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cuda")
@@ -64,6 +65,9 @@ def generate(question, adapter_on):
     """Greedy answer to one question, from the fine-tuned model (adapter on) or the base model (adapter off).
     An answer that hits the 1024-token limit without finishing gets a trailing "…"."""
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
+    if args.rag:
+        import rag
+        msgs = rag.prompt(question, rag.retrieve([question])[0])
     enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True).to("cuda")
     run = lambda: model.generate(**enc, max_new_tokens=1024, do_sample=False, temperature=None, top_p=None, top_k=None,
                                  pad_token_id=tok.pad_token_id)
