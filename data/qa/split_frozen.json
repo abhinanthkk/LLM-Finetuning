@@ -2689,7 +2689,7 @@
 },
 "TGD7-Liquids-unloading-15-q02": {
 "split": "train",
-"q": "Above what gas velocity is velocity tubing effective?"
+"q": "Above what gas velocity in a gas well's tubing is velocity tubing effective at carrying liquids out?"
 },
 "TGD7-Liquids-unloading-15-q03": {
 "split": "train",
