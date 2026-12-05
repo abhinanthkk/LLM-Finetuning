@@ -208,7 +208,7 @@
   },
   {
    "type": "lookup",
-   "question": "Above what gas velocity is velocity tubing effective?",
+   "question": "Above what gas velocity in a gas well's tubing is velocity tubing effective at carrying liquids out?",
    "answer": "Above about 1,000 feet/minute (305 meters/minute); below that it no longer works, though foaming agents can extend it.",
    "evidence": "As a rule of thumb, velocity tubing can be effective with velocities above 1,000 feet/minute (ft/min) (305 meters/minute, m/min)."
   },

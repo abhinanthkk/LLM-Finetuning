@@ -62,7 +62,7 @@ adapter is attached to the release `v2-adapter`.
   are expanded; overlap is down to 1 of 98 (`scripts/leak_check.py`). The split is frozen in `data/qa/split_frozen.json`.
 - **151 new hand-written questions** (1,273 in total, 5,683 rows); 32 are held out as a third test set `test_new`
   (31 distinct questions, 136 rows) that no earlier model saw. Train 3,926, validation 1,132, test 489 + 136.
-- **v6** (`outputs_v6/`, same settings as v5, trained on the larger set: 2,455 steps, about 11 h on the 4 GB GPU,
+- **v6** (`outputs_v6/`, same settings as v5, trained on the larger set: 2,455 steps, about 2.5 h of training on the 4 GB GPU (the log shows 11 h wall clock because the machine was suspended for a while),
   validation loss 0.024). Adapter weights are not in git; they are attached to the GitHub release `v6-adapter`.
 
 | Fine-tuned answers, judge 1-5 (gemini-3.5-flash-lite) | v5 | v6 |

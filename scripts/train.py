@@ -60,7 +60,7 @@ def batches(rows, size, pad_id, shuffle, rng):
         yield ids, labels, mask
 
 
-def answer_loss(model, ids, labels, mask):
+def answer_loss(model, ids, labels, mask, num_w=None):
     """Mean cross-entropy over answer tokens. Hidden state t predicts token t+1, so shift by one, then project
     only the answer positions through the 151k-token lm_head."""
     inner = model.base_model.model
@@ -68,9 +68,10 @@ def answer_loss(model, ids, labels, mask):
     target = labels[:, 1:]
     keep = target != -100
     x, y = h[:, :-1][keep], target[keep]
-    piece = lambda a, b: F.cross_entropy(inner.lm_head(a).float(), b, reduction="sum")
-    total = sum(checkpoint(piece, x[k:k + 256], y[k:k + 256], use_reentrant=False) for k in range(0, len(y), 256))
-    return total / len(y)                                 # logits of 256 answer tokens at a time (151k-token vocabulary), recomputed in backward
+    w = num_w[y] if num_w is not None else torch.ones(len(y), device=y.device)      # number tokens count more in training
+    piece = lambda a, b, c: (F.cross_entropy(inner.lm_head(a).float(), b, reduction="none") * c).sum()
+    total = sum(checkpoint(piece, x[k:k + 256], y[k:k + 256], w[k:k + 256], use_reentrant=False) for k in range(0, len(y), 256))
+    return total / w.sum()                                 # logits of 256 answer tokens at a time (151k-token vocabulary), recomputed in backward
 
 
 @torch.no_grad()
@@ -123,6 +124,7 @@ def main():
     ap.add_argument("--eval-every", type=int, default=50)
     ap.add_argument("--patience", type=int, default=4, help="evaluations without improvement before stopping")
     ap.add_argument("--max-steps", type=int, help="stop after N steps (quick check)")
+    ap.add_argument("--num-weight", type=float, default=1.0, help="loss weight of tokens that contain a digit (1 = off)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--data", default="data/qa_v2", help="folder with train.jsonl and val.jsonl")
     ap.add_argument("--out", default="outputs_v2", help="folder for adapter, log and curves")
@@ -136,6 +138,10 @@ def main():
     OUT.mkdir(exist_ok=True)
 
     tok = AutoTokenizer.from_pretrained(MODEL)
+    num_w = None
+    if args.num_weight != 1.0:
+        n = len(tok)                                          # shortcut: ids above len(tok) never occur as targets
+        num_w = torch.tensor([args.num_weight if any(ch.isdigit() for ch in tok.decode([i])) else 1.0 for i in range(n)]).cuda()
     train, val = load("train", tok, args.max_len, ROOT / args.data), load("val", tok, args.max_len, ROOT / args.data)
     if args.passages:
         train += load_passages(tok, args.max_len, args.passages)
@@ -168,7 +174,7 @@ def main():
     stop = False
     for epoch in range(1, args.epochs + 1):
         for ids, labels, mask in batches(train, args.batch, tok.pad_token_id, True, rng):
-            loss = answer_loss(model, ids.cuda(), labels.cuda(), mask.cuda())
+            loss = answer_loss(model, ids.cuda(), labels.cuda(), mask.cuda(), num_w)
             loss.backward()
             torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
             opt.step(); sched.step(); opt.zero_grad()                # update LoRA weights, advance the LR schedule
