@@ -3,6 +3,7 @@ against the closest question in the checked QA dataset when one exists."""
 import argparse
 import html
 import json
+import re
 from pathlib import Path
 
 import gradio as gr
@@ -17,7 +18,15 @@ from split_qa import SYSTEM
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
-MATCH = 0.85   # calibrated: hand rewordings of dataset questions score 0.83-0.97, off-topic questions <= 0.77
+MATCH = 0.88   # hand rewordings of dataset questions score 0.83-0.97; an unrelated question once matched at 0.86, so a word check backs this up
+STOP = set("what which when where how why does do the for and with from that this about according guidance ogmp explain could would should used use are is of in to a an".split())
+
+
+def same_subject(user_q, known_q):
+    """At least half of the content words of the user's question (4+ letters, stop words dropped) appear in the matched question."""
+    words = lambda t: {w[:6] for w in re.findall(r"[a-z0-9][a-z0-9.-]{3,}", t.lower())} - {w[:6] for w in STOP}
+    a, b = words(user_q), words(known_q)
+    return not a or len(a & b) / len(a) >= 0.5
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--adapter", default="outputs_v5/adapter")
@@ -119,7 +128,7 @@ def scorecard(question, basel, tuned):
     sims = (emb.encode([question], normalize_embeddings=True, convert_to_tensor=True) @ Q_EMB.T)[0]
     best = int(sims.argmax())
     sim = float(sims[best])
-    if sim >= MATCH:
+    if sim >= MATCH and same_subject(question, known_q[best]):
         p = known_pair[best]
         ref = (f"<div class='reference'><p class='matched'>Matched dataset question, similarity "
                f"<span class='sim'>{sim:.2f}</span>: {E(known_q[best])}</p>"

@@ -23,3 +23,15 @@ Consistency (answers to rewordings of one question, cosine): 0.887 over 46 quest
 | judge (1-5) | 2.146 | 2.500 | +0.354 [+0.173, +0.541] |
 
 Consistency (answers to rewordings of one question, cosine): 0.870 over 55 questions with rewordings
+
+## test_new (136 rows, 31 distinct questions)
+
+| metric | base | fine-tuned | change [95% CI, by question] |
+|---|---|---|---|
+| number recall | 0.000 | 0.092 | +0.092 [+0.000, +0.240] |
+| term recall | 0.349 | 0.262 | -0.087 [-0.152, -0.026] |
+| ROUGE-L (own ref.) | 0.132 | 0.200 | +0.068 [+0.053, +0.083] |
+| relevance | 0.823 | 0.816 | -0.007 [-0.021, +0.007] |
+| judge (1-5) | 2.088 | 2.382 | +0.294 [+0.055, +0.528] |
+
+Consistency (answers to rewordings of one question, cosine): 0.831 over 28 questions with rewordings

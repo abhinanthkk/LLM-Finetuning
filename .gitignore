@@ -18,3 +18,9 @@ data/docling_cache/
 data/figures/*.png
 outputs_v4/adapter/adapter_model.safetensors
 outputs_v5/adapter/adapter_model.safetensors
+# personal reference files kept locally
+OGMP_Presentation_Speaker_Guide.pdf
+OGMP_Project_Complete_Guide.pdf
+refernce.pdf
+OGMP Methane QA Fine-tuning Project.pptx
+outputs_v6/adapter/adapter_model.safetensors
