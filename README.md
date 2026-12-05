@@ -82,6 +82,23 @@ reliable source of numbers. Always check against the PDF.
 the memory allocator option itself. The app matches a question to a reference when similarity is 0.88 or more and the
 subject words agree.
 
+### v7 (final): number tokens weighted in the loss
+
+`train.py --num-weight 3` counts every token that contains a digit three times in the training loss (validation loss
+stays unweighted). Same data and settings as v6; 2,455 steps, 2.9 h, validation loss 0.025.
+
+| Fine-tuned answers, judge 1-5 | v5 | v6 | v7 |
+|---|---|---|---|
+| seen facts (52 questions) | 2.69 | 2.80 | 2.87 |
+| unseen facts (67) | 2.50 | 2.46 | 2.87 |
+| new questions (31) | 2.38 | 2.77 | 2.82 |
+| judged correct (4-5), seen / unseen / new | 60 / 50 / 16 | 50 / 41 / 24 | 68 / 79 / 35 |
+
+The unseen-fact gain is not judge drift (the base model scored 2.41 and 2.40 in the two runs). Number recall on seen
+facts did not change (0.32 to 0.34) and is still low (about 0.3 seen, 0.1 on new questions): the model remains an
+assistant whose numbers must be checked against the PDF. `outputs_v7/comparison.md` has the numbers; the app now
+loads `outputs_v7/adapter`; the adapter is attached to the release `v7-adapter`.
+
 ## Setup
 
 ```bash
@@ -106,7 +123,7 @@ already in `data/qa/`, so this step is optional.
 | 2 | `scripts/paraphrase.py` | `data/qa/paraphrases.jsonl`: question rewordings (Qwen3-1.7B) |
 | 2 | `scripts/expand_answers.py MODEL` | `data/qa/long_answers.json`: 50 to 100 word answers from the chunk |
 | 2 | `scripts/split_final.py` (`--long` for the long answers) | `data/qa/`: train, validation, seen-fact test, unseen-fact test |
-| 3 | `scripts/train.py` | `outputs_v6/adapter`, `train_log.jsonl`, `loss_curves.png` (about 157 min with `--data data/qa/long --out outputs_v5 --max-len 288`) |
+| 3 | `scripts/train.py` | `outputs_v7/adapter`, `train_log.jsonl`, `loss_curves.png` (about 157 min with `--data data/qa/long --out outputs_v5 --max-len 288`) |
 | 4 | `scripts/eval.py --adapter outputs_v3/adapter --test data/qa/test_seen.jsonl --out outputs_v3 --tag _seen` (and `_unseen`), `OUTD=outputs_v5 scripts/judge_saved.py MODEL`, `OUTD=outputs_v5 DATA=data/qa/long scripts/error_analysis.py` | metrics, answers CSV, report, LLM judge scores, error analysis |
 | 5 | `scripts/app.py` | Gradio app at http://127.0.0.1:7860 |
 
