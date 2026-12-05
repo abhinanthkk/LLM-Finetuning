@@ -1,0 +1,280 @@
+{
+ "Appendix-A-fig-exhibitB-p15": [
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What do the two photos in OGMP Appendix A Exhibit B show?",
+   "answer": "Two photos show workers in orange safety vests holding a hand-held laser detector with a back-mounted unit, one in a yard and one at a fenced piping site.",
+   "evidence": "Two photos show workers in orange safety vests holding a hand-held laser detector with a back-mounted unit, one in a yard and one at a fenced piping site."
+  }
+ ],
+ "TGD2-Fugitives-fig-exhibitC-p16": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which instrument in OGMP Exhibit C comes with a worked example diagram?",
+   "answer": "The Laser Remote Methane Leak Detector, shown as a photo of a worker with a hand-held laser detector and a worked example diagram.",
+   "evidence": "Laser Remote Methane Leak Detector: a photo of a worker with a hand-held laser detector and a worked example diagram."
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "How many photos of IR gas imaging cameras does OGMP Exhibit C contain, and what do they show?",
+   "answer": "Two photos: one of two workers beside a compressor skid and one of a worker holding an infrared camera to his eye.",
+   "evidence": "IR gas imaging cameras: one photo of two workers beside a compressor skid and one of a worker holding an infrared camera to his eye."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which two terms are added to give the RMLD reading in the Exhibit C example?",
+   "answer": "The background part, 15 m x 1 ppm, plus the leak part, 2 m x 20 ppm, which together give 55 ppm-m.",
+   "evidence": "The RMLD reading is background + leak = (15 m x 1 ppm) + (2 m x 20 ppm) = 55 ppm-m."
+  }
+ ],
+ "TGD2-Fugitives-fig-turbinemeter-p18": [
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What is inside the round body of the turbine meter picture in the fugitives guidance?",
+   "answer": "A small turbine sits inside the round body, and a display housing with a red ring sits on top.",
+   "evidence": "A picture labelled Turbine Meter shows the meter, a round body with a small turbine inside and a display housing with a red ring on top."
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-fig-exhibitA-p12": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which two kinds of seal oil are drawn in the Exhibit A cutaway of the wet seal?",
+   "answer": "Uncontaminated seal oil and gas-contaminated seal oil.",
+   "evidence": "(seal housing, seal oil inlet, outboard and inboard labyrinths, spinning shaft, uncontaminated and gas-contaminated seal oil)"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which two labyrinths does the Exhibit A wet seal cutaway show?",
+   "answer": "The outboard labyrinth and the inboard labyrinth.",
+   "evidence": "(seal housing, seal oil inlet, outboard and inboard labyrinths, spinning shaft, uncontaminated and gas-contaminated seal oil)"
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-fig-exhibitB-p12": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What is the sour seal oil trap in OGMP Exhibit B of the centrifugal compressors guidance?",
+   "answer": "It is a new fuel pressure seal oil degassing separator and demister, fed from the seal oil discharge pressure.",
+   "evidence": "a new fuel pressure seal oil degassing separator and demister (sour seal oil trap) fed from the seal oil discharge pressure"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which Exhibit B option for the captured seal oil degassing gas uses it as fuel for a turbine?",
+   "answer": "The compressor turbine fuel option.",
+   "evidence": "compressor suction/recycle (varied), compressor turbine fuel, low pressure fuel gas to a boiler, or flare purge"
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-fig-exhibitC-p13": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which side of the Exhibit C dry seal has very little fugitive process gas leakage?",
+   "answer": "The motor end has very little process gas leakage (fugitive).",
+   "evidence": "Process gas leaks through the labyrinth on the compressor side, and there is very little process gas leakage (fugitive) at the motor end."
+  }
+ ],
+ "TGD3-Centrifugal-Compressors-fig-figure31-p2": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which labyrinth seal is on the compressor side of the Figure 3.1 wet seal setup?",
+   "answer": "The inboard labyrinth seal, because the compressor side is the inboard side.",
+   "evidence": "The motor and shaft bearing side is the outboard side, with an outboard labyrinth seal; the compressor side is the inboard side, with an inboard labyrinth seal."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What is the motor and shaft bearing side of the Figure 3.1 wet seal called?",
+   "answer": "It is the outboard side, with an outboard labyrinth seal.",
+   "evidence": "The motor and shaft bearing side is the outboard side, with an outboard labyrinth seal; the compressor side is the inboard side, with an inboard labyrinth seal."
+  }
+ ],
+ "TGD4-Reciprocating-Compressors-fig-figure41-p2": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What holds the two rings of the rod packing in the Figure 4.1 detail?",
+   "answer": "Springs hold the two rings, which are in three segments, in the packing cup.",
+   "evidence": "The detail shows the packing cup and two rings (in three segments) held by springs"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What sits in oil at the left of the Figure 4.1 rod packing system?",
+   "answer": "The crank end sits in oil at the left.",
+   "evidence": "The crank end sits in oil at the left"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What do the suction and discharge connections belong to in the Figure 4.1 rod packing system?",
+   "answer": "They belong to the cylinder, which also contains a piston.",
+   "evidence": "the cylinder, which has suction and discharge connections and a piston"
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-fig-exhibitA-p8": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What two features describe the glycol dehydrator in OGMP Exhibit A?",
+   "answer": "It has an energy exchange pump and no flash tank separator.",
+   "evidence": "A glycol dehydrator with an energy exchange pump and without a flash tank separator."
+  },
+  {
+   "type": "comparison",
+   "kind": "diagram",
+   "question": "Which gas rate is higher in glycol dehydrator Exhibit A: on the rich TEG line or on the motive gas bypass?",
+   "answer": "The motive gas bypass is higher, at 2 cubic feet gas per 1 gallon TEG, against 1 cubic foot gas per 1 gallon TEG on the rich TEG line.",
+   "evidence": "Two call-outs give gas rates: 1 cubic foot gas per 1 gallon TEG on the rich TEG line from the contactor, and 2 cubic feet gas per 1 gallon TEG on the motive gas bypass."
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-fig-exhibitB-p8": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Where does liquid from the flash tank go in glycol dehydrator Exhibit B?",
+   "answer": "Liquid from the flash tank goes to the regenerator.",
+   "evidence": "Liquid from the flash tank goes to the regenerator"
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What is drawn as a dashed line at the pump driver in glycol dehydrator Exhibit B?",
+   "answer": "A dashed bypass line from the inlet gas.",
+   "evidence": "(with a dashed bypass line from the inlet gas)"
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-fig-exhibitC-p9": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Is the flash tank separator gas vented in glycol dehydrator Exhibit C?",
+   "answer": "No, the FTS gas is not vented in Exhibit C, and the FTS is circled in red.",
+   "evidence": "A glycol dehydrator with a flash tank separator (FTS) where the FTS gas is not vented; the FTS is circled in red."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What goes through the TEG pump driver of the energy exchange pump into the FTS in glycol dehydrator Exhibit C?",
+   "answer": "Rich TEG goes through the TEG pump driver into the FTS.",
+   "evidence": "Rich TEG goes through the TEG pump driver of the energy exchange pump (a dashed line brings gas from the inlet) into the FTS."
+  }
+ ],
+ "TGD5-Glycol-Dehydrators-fig-exhibitD-p9": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What line returns to the reboiler burner in glycol dehydrator Exhibit D?",
+   "answer": "A line from the skimmer gas (methane), which otherwise goes to fuel or flare, returns to the reboiler burner.",
+   "evidence": "skimmer gas (methane) goes to fuel or flare, with a line returning to the reboiler burner"
+  }
+ ],
+ "TGD6-Storage-Tanks-fig-exhibitB-p13": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Around which equipment is the bypass valve placed in the storage tank vapor recovery diagram?",
+   "answer": "The bypass valve is placed around the electric driven rotary compressor.",
+   "evidence": "gas goes from the scrubber to an electric driven rotary compressor and then past a check valve to the gas sales meter run and out as gas, with a bypass valve around the compressor"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What colour is the vapor recovery unit skid in the photo below the storage tanks Exhibit B diagram?",
+   "answer": "The vapor recovery unit skid is blue.",
+   "evidence": "a blue vapor recovery unit skid in the foreground"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What stands on a stand in the photo below the storage tanks Exhibit B diagram?",
+   "answer": "A red fuel tank.",
+   "evidence": "a red fuel tank on a stand"
+  }
+ ],
+ "TGD7-Liquids-unloading-fig-exhibitB-p16": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What does the plunger lift cross-section show at the bottom of the well?",
+   "answer": "The bottom hole bumper spring and the gas and oil formation at the bottom.",
+   "evidence": "the bottom hole bumper spring and the gas and oil formation at the bottom"
+  },
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What colour is the valve assembly under the controller box in the plunger lift photo?",
+   "answer": "The valve assembly is red.",
+   "evidence": "A photo shows a weatherproof controller box marked CEO and Weatherford, with a solar panel, on a red valve assembly."
+  }
+ ],
+ "TGD7-Liquids-unloading-fig-exhibitC-p18": [
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What colour is the beam pumping unit in the photo of liquids unloading Exhibit C?",
+   "answer": "The beam pumping unit is red.",
+   "evidence": "A photo shows a red beam pumping unit on a well site."
+  },
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which anchors does the second drawing of beam pump Exhibit C name?",
+   "answer": "The tubing anchor, the perforated mud anchor and the gas anchor (dip tube).",
+   "evidence": "tubing anchor, perforated mud anchor, gas anchor (dip tube)"
+  }
+ ],
+ "TGD8-Well-completions-fig-exhibitB-p8": [
+  {
+   "type": "lookup",
+   "kind": "photo",
+   "question": "What kind of vessels are the sand vessel and the gas vessel in the completion skid photo?",
+   "answer": "They are two tall tan pressure vessels connected by pipework.",
+   "evidence": "A photo of the skid on site labels a sand vessel and a gas vessel, two tall tan pressure vessels connected by pipework."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-fig-exhibitB-p18": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What pressure range does the on/off signal have in the intermittent bleed control loop of Exhibit B?",
+   "answer": "The on/off pneumatic signal is 20 - 30 psi.",
+   "evidence": "The process measurement sends an on/off pneumatic signal (20 - 30 psi) to the pneumatic controller."
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-fig-exhibitC-p19": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What does the instrumentation network supply in the instrument air control loop of Exhibit C?",
+   "answer": "It supplies a separator vessel.",
+   "evidence": "The instrumentation network supplies a separator vessel"
+  }
+ ],
+ "TGD1-Pneumatic-controls-and-pumps-fig-exhibitE-p20": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "What does gas pass through on its way to the gas sales meter run in Exhibit E?",
+   "answer": "Gas passes through a check valve to the gas sales meter run.",
+   "evidence": "then through a check valve to the gas sales meter run"
+  }
+ ],
+ "TGD2-Fugitives-fig-exhibitA-p15": [
+  {
+   "type": "lookup",
+   "kind": "diagram",
+   "question": "Which controllers are drawn with the dehydrator reboiler in the Exhibit A sketch of leak sources?",
+   "answer": "VC, LC, FC and TC are drawn with the dehydrator.",
+   "evidence": "The dehydrator, drawn in a dotted box, has a contactor, an FTS vessel and a reboiler with controllers (VC, LC, FC, TC)."
+  }
+ ]
+}

@@ -1,0 +1,702 @@
+[
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "Could you explain what OGMP Appendix A Exhibit G contains?",
+  "ref": "OGMP Appendix A Exhibit G show a high volume sampler used for leak measurement. The visual documentation features two photographs detailing the equipment in use at gas sites. The first photo shows a worker in a hard hat wearing a backpack unit and holding a hose probe against a large pipe fitting, while the second photo displays a portable sampler box.",
+  "ans": "OGMP Appendix A Exhibit G show a calibrated vent bag: a worker holding a pink inflatable bag over the end of a vent pipe. This equipment is utilized for quantifying methane emissions from sources such as vents. In the documentation, the worker is depicted wearing appropriate safety gear while capturing the gas flow with the help of an orange cone fitted to the pipe."
+ },
+ {
+  "set": "seen",
+  "score": 5.0,
+  "q": "According to the OGMP guidance, what are the four flow regimes in a gas well?",
+  "ref": "Four main flow regimes normally occur in a gas well during its lifecycle, categorized as mist flow, annular flow, slug flow, and bubble flow in order of decreasing gas velocity. Initial flow is usually mist flow with sufficient gas velocity to carry liquids as droplets, while slower regimes include annular flow, slug flow with liquids separated by gas pockets, and bubble flow where gas flows at a very slow rate without carrying liquids.",
+  "ans": "The four flow regimes in a gas well are the mist flow, annular flow, slug flow, and bubble flow regimes. These regimes describe how gas velocity changes over time as a well's production declines, ranging from sufficient initial velocity in mist flow to slower annular flow, slug flow with liquid slugs separated by gas pockets, and very slow bubble flow where liquid accumulation occurs."
+ },
+ {
+  "set": "new",
+  "score": 1.0,
+  "q": "According to the OGMP guidance, what are the effects of coolant injection in a wet screw VRU compressor?",
+  "ref": "It lowers gas discharge temperature and improves compressor efficiency, but the volume added by the coolant decreases the effective volume for gas. Wet screw compressors are frequently chosen for vapor recovery unit applications to achieve high single-stage compression ratios due to this coolant injection, requiring Partners to model compressor performance using both competing factors.",
+  "ans": "Coolant injection kills bacteria, reducing their number by 90 percent to 95 percent within two to three months. This significant reduction in bacterial population helps prevent equipment failure and minimizes gas loss compared to traditional dry compressors. Coolant injection pumps inject coolant into the compressor vent line at a rate of 6 to 12 gallons per hour, keeping the vent pressure below the operating temperature set point of the compressor."
+ },
+ {
+  "set": "unseen",
+  "score": 1.0,
+  "q": "Could you explain the differences in methane emission rates between an energy exchange pump and an electric pump in a glycol dehydrator flash tank, as per the OGMP guidance?",
+  "ref": "With an energy exchange pump, a flash tank captures approximately 90 percent of the methane entrained by the TEG; with an electric pump it achieves only small reductions, specifically recovering some of the dissolved hydrocarbons. Additional motive gas and some dissolved gas can be separated from the rich glycol ahead of the regenerator using this flash tank separator.",
+  "ans": "An energy exchange pump pushes gas through the flash tank at a rate of 1-6 liters per hour, while an electric pump can inject gas at rates of 6-30 liters per hour. In a flash tank where all gas is recovered, the key difference lies in these velocity and volume rates, but electric pumps are preferred when the system operates with all gas recovered because they allow easier adjustment of the injection rate."
+ },
+ {
+  "set": "unseen",
+  "score": 5.0,
+  "q": "What is the leaker emission factor for All Components \u2013 Heavy Crude Service, Pump in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?",
+  "ref": "According to OGMP Table 2.3 (Onshore Operations Methane Emission Factors), the leaker emission factor for All Components \u2013 Heavy Crude Service, Pump is 3.7 scf/hour/component; 0.105 scm/hour/component. This value is listed under onshore operations methane emission factors for heavy crude service components, matching the agitator seal factor of 3.7 scf/hour/component within the same classification group.",
+  "ans": "According to OGMP Table 2.3 (Onshore Operations Methane Emission Factors), the leaker emission factor for All Components \u2013 Heavy Crude Service, Pump is 3.7 scf/hour/component; 0.10 scm/hour/component. This value is part of the onshore operations methane emission factors provided for pumps in heavy crude service within the reference table."
+ },
+ {
+  "set": "unseen",
+  "score": 4.0,
+  "q": "What is the method for calculating annual whole gas emissions from liquids unloading from measured flow?",
+  "ref": "Annual emissions equal the frequency of venting events per year times the cumulative gas flow per event; multiply by methane composition to get methane. The measured flow rate is used in the equation where annual whole gas emissions at standard conditions equal the frequency of venting events multiplied by the cumulative whole gas flow rate over the duration of the liquids unloading event, which can then be multiplied by the methane composition to calculate annual methane emissions.",
+  "ans": "The whole gas emissions are calculated by multiplying the measured methane flow by the methane content of the gas. After determining the total flow of gas and the methane flow during an event, operators can calculate the whole gas emissions using the methane content of the gas. If the flow rate of gas is unknown, partners can use a correlation equation or calibration curve to find the correct rate."
+ },
+ {
+  "set": "new",
+  "score": 5.0,
+  "q": "What must a company do if it chooses an alternative quantification methodology for tank emissions?",
+  "ref": "Document and explain the alternative methodology in the Annual Report. While partner companies are strongly encouraged to use one of the standard quantification methodologies to ensure consistency within the Methane Partnership and facilitate comparable approaches for evaluating potential reduction volumes, individual companies may choose an alternative quantification methodology if it is judged to be more accurate by the company itself.",
+  "ans": "The company must document and explain in the Annual Report the chosen methodology, including any explanations for deviations from default values such as combustion efficiency or pressure level. When an alternative quantification methodology is selected, the company must document and explain this choice in the Annual Report, which also requires the company to use an accurate and consistent methodology every year to evaluate its mitigation option effectiveness."
+ },
+ {
+  "set": "new",
+  "score": 4.0,
+  "q": "In the OGMP guidance, what factors influence the conversion of gas flow rate to methane emissions in a well completion?",
+  "ref": "The whole gas flow rate is turned into methane emissions for a well completion by being converted using the methane content of the gas being vented, then extrapolated for the duration of the completion. Direct measurement and engineering calculations give a flow rate for whole gas that undergoes this conversion and extrapolation, after which an annual volume of methane emissions is calculated by multiplying the measured methane emissions flow rate by the annual number of completions and workovers for a well.",
+  "ans": "Gas flow rate is converted to methane emissions using the gas's methane content and the flow rate, while venting during the completion also needs estimation because precompletion parameters like pressure or temperature are not known with certainty. Estimated emissions from completions can deviate significantly from measured emissions due to these variations, which is why a relationship must be developed for each well based on the amount of production and other operating parameters."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "How is a representative value obtained for a source with a calibrated vent bag?",
+  "ref": "Several measurements are taken for each source and averaged to arrive at a representative value when using a calibrated vent bag. The measurement process requires two individuals: one to quickly place the bag neck over the emissions source to capture all gas emissions, and a second individual to time the bag inflation and take start and stop commands. Gas composition and temperature are also recorded to adjust the readings to standard conditions.",
+  "ans": "A correlation equation and a calibration chart are used to establish a representative value, which is averaged from measurements taken with both instruments, for a source that vents gas with a known combustion rate when using a calibrated vent bag. This measurement approach is outlined in Chapter 4 of the Technical Guidance Documents for the Oil and Natural Gas Sector, published in 2017."
+ },
+ {
+  "set": "unseen",
+  "score": 1.0,
+  "q": "Could you explain the average bleed rate for Texsteam 5100, Pump in OGMP Table 1.5 (Natural Gas Driven Pneumatic Controllers and Pumps)?",
+  "ref": "According to OGMP Table 1.5 (High-Bleed Pneumatic Devices), the average bleed rate for Texsteam 5100, Pump is 0.97 scm/hr. Featured within the natural gas driven pneumatic controllers and pumps guidance, this specific pump model is evaluated alongside other high-bleed equipment to provide standardized emission measurements expressed in standard cubic meters per hour for industry reporting.",
+  "ans": "According to OGMP Table 1.5 covering high-bleed pneumatic devices, the average bleed rate for a Texsteam 5100 pump is 7.76 scm/hr, with its device type designated as a pump. This entry forms part of the data listing for natural gas driven pneumatic controllers and pumps, which provides standardized emission factors measured in standard cubic meters per hour for various industrial equipment."
+ },
+ {
+  "set": "seen",
+  "score": 4.0,
+  "q": "According to OGMP Appendix A, what does a field emissions survey collect?",
+  "ref": "Needed operational data onsite, using specialized equipment to identify methane emission sources and measure emission levels of unmitigated sources. These unmitigated sources include both fugitive sources such as unintentional emissions from flanges, valves, and fittings, and normal operational vents like tank roof vents or wet seal compressor degassing drum vents. Annual asset surveys reported each year are comprehensive in identifying the number of each of the nine core sources in the first year and quantifying emissions from unmitigated sources.",
+  "ans": "A field emissions survey collects specific information as a basis for estimation, including results from component-specific surveys, and provides data needed to assess trend changes over time as well as information useful for future repair decisions. It involves identification of core sources and quantification of emissions levels for each individual source present in the facility."
+ },
+ {
+  "set": "seen",
+  "score": 3.0,
+  "q": "Could you explain the factors that determine the quantification of a leak visible with a gas imaging camera?",
+  "ref": "The leak factors should be used to quantify a leak that can be seen with a gas imaging camera. These leak emission factors are provided in Table 2.7 as alternative values for optical gas imaging technologies across various component types and specified leak definitions measured in grams per hour based on U.S. EPA guidelines.",
+  "ans": "The quantification of a leak visible with a gas imaging camera requires determining the leak rate or the total amount of emissions. Leaks detected by a gas imaging camera should be quantified to establish a basis for mitigation action and economic cost-effectiveness. These quantification methodologies include direct measurement, emission factor calculation, or engineering equations, and cameras can detect either high or low concentration hydrocarbon gases."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "What leak reduction pays back a reciprocating compressor packing ring replacement in one year?",
+  "ref": "For this example, assuming a packing ring replacement cost of $1,620 equipment plus an equal cost of $1,620 for labor, the calculated leak reduction that will be economic for payback periods of one year is 4.2 scmh, which equals 148 scfh. This economic replacement threshold indicates that when the expected leak reduction calculated based upon measurements is equal to or greater than this threshold, Partners should replace the rings because the value of gas saved exceeds the cost to reduce the leakage.",
+  "ans": "leak reduction of 2.7 scmh (89 scfh), which is equal to 0.077 psia\u00b7scf/hour, costs approximately $1,400 in one year. This economic payback assumes that a Partner replaces its packing rings every year and that the cost of the replacement is $1,200 per ring, while allowing for 8,000 hours of operation under normal conditions."
+ },
+ {
+  "set": "unseen",
+  "score": 4.0,
+  "q": "According to the OGMP guidance, what is the cost of a single-stage seal oil gas demister/filter system?",
+  "ref": "A single-stage seal oil gas demister/filter system costs about $9,000, for both a single compressor and a four-compressor station, with minor differences for extra piping, instrumentation and supports. Table 3.3 assumes, for a single centrifugal compressor, that this seal oil gas demister is vertical and has a 1-foot diameter and 4-foot height with a design pressure of 720 psig.",
+  "ans": "A single-stage seal oil gas demister and filter can cost approximately $9,500 per stage. This total capital investment includes both new and existing equipment costs, where value from existing equipment needs to be calculated based on direct replacement value or preservation value. The typical costs for retrofitting a single-stage seal oil gas demister and filter include installation engineering and supervision, labor, and equipment transportation, which together add approximately $14,700 to the initial capital estimate."
+ },
+ {
+  "set": "seen",
+  "score": 1.0,
+  "q": "Could you explain what OGMP Appendix A Exhibit E contains?",
+  "ref": "OGMP Appendix A Exhibit E show acoustic leak detectors. These tools are used for detecting fugitive equipment and process leaks in industrial settings. The visual documentation includes a photo titled Acoustic Leak, which features a worker in a hard hat holding a probe against a valve while carrying a portable meter, alongside pictures of an ultrasonic leak detection probe and meter.",
+  "ans": "OGMP Appendix A Exhibit E show an organic vapor analyzer (OVA) and a toxic vapor analyzer (TVA). These instruments are used for detecting fugitive equipment and process leaks. The visual documentation includes a photo of a worker in an orange hard hat and safety vest holding the probe of a hand-held analyzer to an outdoor pipe fitting while wearing the instrument box on his chest."
+ },
+ {
+  "set": "new",
+  "score": 3.0,
+  "q": "According to the OGMP guidance, which liquids unloading methods do not require direct measurement?",
+  "ref": "Methods such as surfactants, velocity strings, downhole pumps and compressors, in which gas is not vented. Other liquids unloading or removal methods like these do not warrant direct measurement because gas is not vented during the process. In contrast, direct measurement may not be feasible or practical for well swabbing due to the nature of the activities and venting from the well bore or wellhead.",
+  "ans": "Manual unloading, intermittent unloading and plunger lift unloading. These methodologies involve liquids unloading events in which venting during the event is minimal or negligible, allowing direct measurement to be avoided and presenting opportunities for Partners to reduce reporting complexity. However, Partners should continue measuring emissions associated with plunger lifts to ensure accurate quantification."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, does intermittent bleed pneumatic devices bleed gas when the valve is stationary?",
+  "ref": "No. They do not bleed natural gas to the atmosphere when the valve is in a stationary position and functioning properly. Intermittent bleed pneumatic devices are automated process control devices powered by pressurized natural gas used to automatically maintain conditions like liquid level, pressure, delta-pressure, and temperature as snap-acting or throttling devices that discharge actuation volume only when control action is necessary.",
+  "ans": "Yes. Intermittent bleed devices may appear stable because they vent gas only when the valve changes position during operation. However, a check against the device installation documentation confirms that the valve changes during operation ensures the proper measurement point is identified, preventing potential mismeasurement."
+ },
+ {
+  "set": "seen",
+  "score": 4.0,
+  "q": "In the OGMP guidance, what is the Organic Vapor Analyser (OVA) and what concentration range can it measure when detecting methane leaks?",
+  "ref": "An Organic Vapor Analyser is a portable hydrocarbon detector that utilizes a flame ionization detector. It can measure organic vapor concentrations between 9 to 10,000 parts per million. These detectors work by sucking in air and measuring the concentration of combustible hydrocarbons as the probe is slowly moved along a seal interface or opening. Once a maximum concentration reading is determined, it is recorded as the leak screening value, though these instruments require frequent calibration and have an approximate capital cost under $10,000.",
+  "ans": "The OVA is a portable toxic vapor analyzer that can detect methane leaks in a variety of organic vapor concentrations, ranging from 1 to 10,000 parts per million. Its application is similar to that of a Toxic Vapor Analyzer described earlier in the guidance, but the OVA is designed for even more diverse leak conditions including pressurized gas and difficult access components such as vertical pipes or narrow passages."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "Why do electric glycol pumps need less maintenance than gas-assisted glycol pumps?",
+  "ref": "Electric glycol pumps need less maintenance than gas-assisted glycol pumps because they are usually gear-driven, meaning they have no slides, pistons, or check valves that deteriorate and require replacement. The annual maintenance costs for electric pumps are generally considered to be about $263 per year, which is attributed to labor, inspection, and maintaining lubrication and seals within the pump.",
+  "ans": "Electric glycol pumps generally require less maintenance because gas-assisted glycol pumps often include components such as pistolic pumps or rotary-vane vapor recompression pumps, which can malfunction periodically. Electric pumps are considered more reliable and have fewer maintenance requirements during operation. Additionally, electric pumps typically operate at lower temperatures, being powered by an electric motor rather than being heated up by the gas stream to reduce operational and thermal management challenges."
+ },
+ {
+  "set": "unseen",
+  "score": 4.0,
+  "q": "In the OGMP guidance, why is the maximum replacement frequency for rod packing specified as a guideline?",
+  "ref": "The reciprocating compressors guidance refers to a maximum replacement frequency for rod packing because time-based rod packing replacement periods are required by regulations in some jurisdictions. The maximum replacement frequency accepted as a best practice mitigation in Table 4.1 corresponds to the typical number of engine hours at which an engine overhaul is required, aligning with regulatory mandates while supporting emission management.",
+  "ans": "The maximum replacement frequency for rod packing is a guideline to help operators maintain control of emission levels, replace components that are cost-effective to replace, and account for normal wear. Operators can determine an appropriate maximum frequency for replacing rod packing by analyzing operation data showing how often packing leakage increases across various operating conditions."
+ },
+ {
+  "set": "unseen",
+  "score": 1.0,
+  "q": "According to the OGMP guidance, what distance should be used for leak detection during annual fugitive component and equipment leak surveys with an infrared camera?",
+  "ref": "Leak detection during annual surveys should be performed close enough to pinpoint the exact source of the leak to guide repairs, which is typically within 3 meters or 10 feet. When scanning with an infrared camera, the operator views a live, black and white image in real time where hydrocarbon gas plumes become visible due to their absorption of infrared light.",
+  "ans": "For leak detection during annual fugitive component and equipment leak surveys with an infrared camera, partners can safely scan within a 15-m (50-ft) radius of personnel. This working distance applies to all instruments used for leak detection and screening against components and equipment located within a 30-m (100-ft) radius of a leak detection instrument station during each year."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "According to OGMP Exhibit E, what is the diaphragm pump connected to by the blue arrow?",
+  "ref": "The diaphragm pump is linked by a blue arrow to the crude oil stock tank or tanks in the gas pneumatic pump discharge routed to a control device figure description. The tank has a vent line with a back pressure valve and a control pilot, and a suction line that runs to a suction scrubber. Gas goes from the scrubber to an electric driven rotary compressor and then through a check valve to the gas sales meter run, with a bypass valve around the compressor.",
+  "ans": "A vent pipe is marked on the roof with a red arrow, which runs from the diaphragm pump through a dashed line to the crude oil stock tank or tanks. The process diagram also shows that a sump pump often has a bypass valve who's flow is routed to a low point in the drainage system to prevent undue pressure build-up, and a control device that includes a suction valve and a discharge valve."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "In the OGMP guidance, when is a pressure regulator required for casinghead gas routing to a VRU?",
+  "ref": "Pressure regulators are needed when routing casinghead gas to a VRU if low-pressure casinghead gas is joined with sources having higher pressure, such as a dehydrator flash tank separator, at the VRU suction point. Connecting casinghead gas to an existing VRU is otherwise convenient and cost-effective because only small-diameter piping and pressure regulators are required to join the vent to the VRU suction during well downtime.",
+  "ans": "If the casinghead gas flow rate is significant, a pressure regulator is recommended before routing to a vapor recovery unit. Typically, a pressure regulator is not needed if the desired suction pressure is reached naturally in the main gas line because atmospheric pressure acts as a natural plunger lift for wells with small to medium production. In such cases, the casinghead gas is vented directly to the atmosphere."
+ },
+ {
+  "set": "seen",
+  "score": 5.0,
+  "q": "What safety risk is associated with measuring glycol dehydrator regenerator vents?",
+  "ref": "Even with a vent air condenser the vent can be well above 140\u00b0F (60\u00b0C), the temperature above which personnel protection is required, so Partners must confirm their tools can measure safely at those conditions. Prior to measurement, Partners should determine where the regenerator gas stream is routed and view the system overall with an IR leak imaging camera.",
+  "ans": "Measurement variability and the potential for an explosion or fire when a vent is not closed cause safety risks that should be minimized. To ensure consistent quantification of emissions and proper tracking of mitigation equipment status, measurement variability and safety risks must be addressed during routine maintenance checks. Regular inspection of equipment functionality and modification of non-compliant devices is necessary."
+ },
+ {
+  "set": "unseen",
+  "score": 5.0,
+  "q": "What does the mounting hardware of the ultrasonic meter include in the fugitives guidance picture?",
+  "ref": "The mounting hardware of the ultrasonic meter includes two frames with long threaded rods and clamp blocks, and two pairs of black clamp blocks with threaded rods. As shown in the acoustic detection device picture for through valve leaks, these various components of the ultrasonic meter mounting hardware are neatly laid out on a table for inspection and preparation.",
+  "ans": "Two frames with long threaded rods and clamp blocks, and two pairs of black clamp blocks with threaded rods. This mounting hardware is shown in a fugitives guidance figure illustrating the installation of an ultrasonic meter to a vent pipe on the roof of a tank, along with a close-up of the probe being pushed into the emission source."
+ },
+ {
+  "set": "seen",
+  "score": 1.0,
+  "q": "For the OGMP guidance, which company name appears on the controller box in the plunger lift photograph?",
+  "ref": "Weatherford appears as a company name on the controller box in the plunger lift photograph. The photo shows a weatherproof controller box marked CEO and Weatherford, equipped with a solar panel and positioned on a red valve assembly, as one of the three pictures detailing well liquids unloading with a plunger lift system.",
+  "ans": "Brown & Root is on the controller box in the plunger lift photograph. This photo depicts a solar-electric plunger lift system, drawing from experience in the Bakken country, which shows a well site with a small turbine generator, a solar panel, and a plunger lift system featuring a solar panel on a stand next to a weatherproof controller box, all located in a yard."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, what intermediate pressure range can the seal oil disengagement vessel operate at?",
+  "ref": "About 50 to 250 psig (3.5 to 17.5 kg/cm2). Operating the disengagement vessel at an intermediate pressure above fuel gas pressures, specifically ranging from about 50 to 250 psig (3.5 to 17.5 kg/cm 2 ), allows nearly all of the gas entrained in the seal oil to be captured. Seal oil contaminated with gas is degassed in this small disengagement vessel for each seal at compressor or fuel pressure, reducing emissions and allowing pressurized gas to be captured.",
+  "ans": "The seal oil disengagement vessel can operate at intermediate pressure up to the net prime drive pressure of the compressor. New compressors may need to install seals with a discharge pressure higher than the previous highest discharged pressure where there is no vent line installed, and location affects piping dimensions, while cooling water and instrumentation power sources."
+ },
+ {
+  "set": "seen",
+  "score": 5.0,
+  "q": "What is the body of the turbine meter in the fugitives guidance picture like?",
+  "ref": "The body of the turbine meter in the fugitives guidance picture is a round body with a small turbine inside. This visual representation of the turbine meter with totalizer also includes a display housing featuring a red ring on top, and a separate photo in the guidance documentation shows this exact type of meter fitted to a vent pipe on the roof of a tank, positioned next to a flanged opening.",
+  "ans": "The body of the turbine meter in the fugitives guidance picture is a round body with a small turbine inside and a display housing with a red ring on top. This design is part of the figure description of the photo showing the same type of meter fitted to a vent pipe on the roof of a tank, next to a flanged opening."
+ },
+ {
+  "set": "seen",
+  "score": 5.0,
+  "q": "In the OGMP guidance, what can measurement contribute when a sound basis is in place?",
+  "ref": "Greater certainty on emissions levels and economic costs and benefits (value of gas saved). In principle, direct measurement is considered the most accurate method for quantifying methane emissions, and measurement is highly encouraged whenever a sound basis is in place. This measurement helps inform operators interested in identifying and reducing methane emissions at various international oil and natural gas companies based on compiled experiences and methodologies.",
+  "ans": "When a sound basis is in place, measurement can contribute to greater certainty on emissions levels and economic costs and benefits, including the value of gas saved. In order to establish this basis, Partners should undertake studies that incorporate field data and direct measurements. While direct measurement is highly encouraged where a sound basis can be established, alternative methodologies such as emission factors or engineering equations may be used if direct measurement is not feasible."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "Could you explain which tube is labelled pull tube #1 in the beam pump rod pump drawing?",
+  "ref": "The inner tube is labelled pull tube #1 in the beam pump rod pump drawing. This detailed drawing of a rod pump also names the upper traveling valve, pump barrel #2 (middle), pump barrel #3 (outside), plunger, lower traveling valve, barrel stop (no-go), standing valve and cup type hold down, and is part of Exhibit C which shows well liquids unloading with a beam pump.",
+  "ans": "The tube that runs from the wellhead through a restriction to the motor is labelled pull tube #1 in the beam pump rod pump drawing. This drawing of a rod pump system includes a photo of a red beam pumping unit on a well site, two rods running into the motor, and a close-up of a piston pump located near the motor."
+ },
+ {
+  "set": "unseen",
+  "score": 4.0,
+  "q": "Could you explain what is shown next to the wellhead in the first Exhibit F photograph of solar-electric chemical pumps according to the OGMP guidance?",
+  "ref": "A solar panel on a post with an equipment box, and a white chemical tank in a containment tray are shown next to the wellhead in the first Exhibit F photograph of solar-electric chemical pumps. This display of solar-electric chemical pumps at well sites further includes a second photograph featuring a solar panel on a tall pole next to a large metal tank with a pump on a metal frame at its base.",
+  "ans": "A close-up of a small pump motor mounted on a metal frame next to a chemical tank is shown in the first Exhibit F photograph, complemented by a second photo showing a solar panel on a tall pole next to a large metal tank, with a pump on a metal frame at its base."
+ },
+ {
+  "set": "unseen",
+  "score": 3.0,
+  "q": "Could you explain the typical leak sources mentioned in the OGMP Exhibit A sketch by call-outs?",
+  "ref": "Flanges, a drain valve, threaded fittings, a pressure relief valve, and stem packing on a valve with a pneumatic controller are typical leak sources pointed out by call-outs in the OGMP Exhibit A sketch. This process sketch details sources of equipment and component leaks on a gas compressor with a bypass valve and instrument controllers PC, FC, and DC, and a glycol dehydrator drawn in a dotted box.",
+  "ans": "The typical leak sources shown in the OGMP Exhibit A sketch are a compressor and a pump, a compressor rod packing, a leaking flange gasket, a valve stem packing, and a pneumatic gas supply tubing system. These components correspond to leaks detected by optical gas imaging cameras during well monitoring activities at different international natural gas sites."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "What is the methane emission factor for Liquids Unloading Venting - using plunger lifts in OGMP Table 7.2 (Well Venting for Liquids Unloading)?",
+  "ref": "According to OGMP Table 7.2 (Methane Emission Factors for Liquids Unloading (Source: API and ANGA report 18 )), the methane emission factor for Liquids Unloading Venting - using plunger lifts is 14 thousand scm/year/well; 345 thousand scf/year/well. These emission factors were developed from available public data and are summarized in the tables provided for characterizing pivotal sources of methane emissions from natural gas production, alongside corresponding values for unloading without plunger lifts.",
+  "ans": "According to OGMP Table 7.2 (Methane Emission Factors (Source: Adapted from 2012 and 2013 reports to the US Greenhouse Gas Reporting Program 19 )), the methane emission factor for Liquids Unloading Venting - using plunger lifts is 4.7 scm/year/event; 166 scf/year/event. These emission factors were developed from available public data and are summarized in the referenced tables."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "What is the leaker emission factor for Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service, Open-Ended Line in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?",
+  "ref": "According to OGMP Table 2.3 (Onshore Operations Methane Emission Factors), the leaker emission factor for Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service, Open-Ended Line is 11.27 scf/hour/component; 0.32 scm/hour/component. This factor is listed for non-compressor components in gas service at onshore natural gas processing plants, alongside other non-compressor entries like connectors at 5.71 scf/hour/component and pressure relief valves at 2.01 scf/hour/component.",
+  "ans": "According to OGMP Table 2.3 (Onshore Operations Methane Emission Factors), the leaker emission factor for Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service, Open-Ended Line is 17.27 scf/hour/component; 0.489 scm/hour/component. This emission factor is outlined for non-compressor components in gas service at onshore natural gas processing plants, alongside related non-compressor items such as meters at 19.37 scf/hour/component and connectors at 5.59 scf/hour/component."
+ },
+ {
+  "set": "new",
+  "score": 1.0,
+  "q": "In the OGMP guidance, when would Partners connect casinghead gas to the flare, and why?",
+  "ref": "Partners would connect casinghead gas to the flare during downtime to minimize incremental production loss. A wellhead can have a flare stack for emergency releases, blowdowns, and other events. If a flare is already installed, all that would then be required is additional piping to route the casinghead gas vent to the flare, while partners should also consider the proximity of the flare to the wells when deciding to implement this project.",
+  "ans": "Partners can connect casinghead gas to the flare when they have no use for the additional revenue, because the emission reduction in methane per year is roughly equal to the annual cost of a flare per thousand hours of operation. Therefore, if the flare has no utility, i.e., if the operation has no use for the increased gas price, then Partners have no incentive to reduce casinghead vapors by installing a flare."
+ },
+ {
+  "set": "seen",
+  "score": 1.0,
+  "q": "In the OGMP guidance, which pump barrels does the beam pump rod pump drawing name, and where are they located?",
+  "ref": "The beam pump rod pump drawing names pump barrel #2 (middle) and pump barrel #3 (outside). These components are part of a rod pump drawing that also identifies the upper traveling valve, inner pull tube #1, plunger, lower traveling valve, barrel stop (no-go), standing valve and cup type hold down, within an exhibit illustrating well liquids unloading with a beam pump on a well site.",
+  "ans": "The pump barrels, which are two smaller barrel-shaped tanks sitting on a pad near the wellhead, are part of the beam pump rod pumping unit name. For a rod pump named after its design, such as a rod pump of type 18-4, the name is given to the type designation rather than a specific pump barrel location. The illustration typically shows the pump housing, a ball within a pump string, and a seating nipple, withdrawing the pump handle to show the pump barrel lying on the ground during maintenance operations."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "What is the optimal mitigation approach for reciprocating compressor rod packing where stops are hard to schedule?",
+  "ref": "The optimal mitigation approach for reciprocating compressor rod packing where stops are hard to schedule is a fixed maintenance plan combined with gas recovery or routing to flare, where feasible from a cost and benefit standpoint, since operational circumstances and lack of redundancy may require weighing identified leakages against stopped production and associated flaring emissions.",
+  "ans": "For compressors with stops that are difficult to schedule, the mitigated configuration will be a set of rods without packing and vents to atmosphere, shown in a diagram as Rods-NoPacking-PackedVents. This setup represents a baseline configuration where reciprocating compressors feature frequent and disruptive rod packing leakage interruptions requiring maintenance downtime."
+ },
+ {
+  "set": "seen",
+  "score": 3.0,
+  "q": "For the OGMP, what is the default emission rate associated with a low-bleed pneumatic controller?",
+  "ref": "If using default values, the emission rate from a low-bleed controller is 1.39 scfh or 0.04 scmh. Mitigated emission rates for low-bleed controllers are otherwise determined through direct measurement averaged on a standard cubic feet per hour or standard cubic meter per device, or by using a manufacturer's estimate. Once converted to low-bleed, a pneumatic device should emit no more than 0.17 scmh or 6 scfh, allowing partners to achieve significant methane emission reductions from high-bleed pneumatic devices.",
+  "ans": "If using default values, the default emission rate from a low-bleed pneumatic controller is 0.17 scmh or 6 scfh. Low-bleed controllers regulate process control valves at steady speeds below 2,000 rpm, with typical bleed rates ranging from 0.15 to 1.0 scmh. Partners can calculate cumulative whole-gas emissions by multiplying these bleed rates by the operating hours of a single valve per year."
+ },
+ {
+  "set": "new",
+  "score": 3.0,
+  "q": "According to the OGMP Annual Report, what findings are documented when a Partner reports fugitive emission reductions?",
+  "ref": "The leak survey findings recorded for the OGMP Annual Report when a Partner reports fugitive emission reductions are the dates, the component types and the quantity of methane emission reductions, measured or estimated. This annual modified direct inspection identifies individually leaking components within the facility boundary using detection equipment from Appendix A or equivalent, focusing on previously leak-prone items with repairs made on the spot when feasible and within 12 months when economic.",
+  "ans": "The Partner will document the reduction achieved for each component measured during the annual report. Reduded emission levels are calculated by subtracting the measurement value from the baseline value for each individual component found during the survey. Baseline values for fugitive emissions are typically determined through periodic surveys conducted prior to the implementation of this mitigation technology."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, what is the content of the display housing of the turbine meter in the fugitives guidance picture on top?",
+  "ref": "The display housing of the turbine meter in the fugitives guidance picture has a red ring on top. This specific visual detail is part of a figure description that also identifies the device as a turbine meter with totalizer featuring a round body with a small turbine inside, while a related photo shows the same kind of meter fitted to a vent pipe on the roof of a tank next to a flanged opening.",
+  "ans": "The display housing of the turbine meter is black in the fugitives guidance picture on top, with a small round body and a thin tube that runs vertically. This photograph also includes a worker in a hard hat holding a pink soft drink can at the mouth of a hole in the ground, while another picture in the same guide shows a hand-held red hot wire meter with a metal box on its probe."
+ },
+ {
+  "set": "unseen",
+  "score": 4.0,
+  "q": "According to the OGMP, are storage tanks fed by stabilization towers considered mitigated?",
+  "ref": "Yes. Stabilization towers are considered mitigated for methane for liquid petroleum product storage tanks. In production facilities, their primary purpose is to obtain low oil vapor pressure suitable for loading onto ships and barges or to extract high-value natural gas liquids for gas processing, separating the lightest liquid component and heaviest gas component through distillation. Stabilization removes virtually all methane from the crude oil or condensate before it passes into storage.",
+  "ans": "Yes. Stabilization towers used for removing volatile organic compounds and other substances with different vapor pressures from crude oil can have vented emissions that exceed estimated volatilities at standard conditions and therefore be considered mitigated if they are redesigned or rebuilt to suppress evaporation losses."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "What are the possible actions Partners can take in E&P TANKS when separator oil composition and Reid vapor pressure data are not available?",
+  "ref": "Select default values that most closely match separator pressure first and API gravity second. If separator oil composition and Reid vapor pressure data are not available when using computer programs like E&P TANKS to calculate emissions from liquid transferred to storage tanks, this option allows Partners to proceed with characterizing their emissions.",
+  "ans": "If separator oil composition and Reid vapor pressure data is not available, Partners should use default values in E&P TANKS. For storage tanks, the calculation of annual natural gas emissions includes estimating the total number of years each tank will hold a liquid before needing replacement, utilizing a factor of 75% for normal operations and 150% for emergency situations during a leak detection and measurement survey."
+ },
+ {
+  "set": "unseen",
+  "score": 1.0,
+  "q": "According to the OGMP guidance, what factors influence the accuracy of acoustic leak detection in gas piping systems?",
+  "ref": "Acoustic leak detection utilizes portable screening devices to detect the sound signal generated when pressurized gas escapes past an improperly sealed valve plug or gate. Operators place a handheld sensor directly on the equipment to record sound intensity readings, which provide a relative estimate of leak magnitude. For example, a leak with a higher emissions rate will produce a higher or louder reading on the detector, helping personnel assess internal through-valve leakage in piping systems.",
+  "ans": "Acoustic leak detectors are useful for detecting methane leaks in pressurized gas piping, though they may not detect hydrocarbon leaks in other media. Acoustic leak detectors can identify either high or low frequency signals, and while they can detect methane present in the piping, they also occasionally detect minor traces of other hydrocarbons such as ethane, propane, butane, pentanes, or heptanes."
+ },
+ {
+  "set": "unseen",
+  "score": 1.0,
+  "q": "For the OGMP guidance, what determines the sizing of a storage tank VRU?",
+  "ref": "A storage tank VRU should be sized to handle the maximum vapor volume expected from the tanks; a rule of thumb is double the average daily volume. Partners should size a VRU to handle the maximum volume of vapors expected from the storage tanks, following a rule of thumb to double the average daily volume, while considering production forward planning and accounting for maximum throughputs associated with other recovered gas streams.",
+  "ans": "A rule of thumb for sizing a vapor recovery unit is 1 gallon per every 100 cubic feet of gas processed, up to 25 gallons per day, and 1 gallon per every 48 hours of processing, over $3,400 worth of equipment and installation costs, according to World Oil. The cost for additional capacities depends on whether the existing drainage system can accommodate the new compressor and pump."
+ },
+ {
+  "set": "new",
+  "score": 5.0,
+  "q": "When may a Partner shut equipment down earlier than scheduled maintenance for a mitigation action?",
+  "ref": "When the Partner deems the corrective action worthy of an early or additional shut-down. The OGMP normally assumes that methane emission mitigation actions requiring shutdowns of non-redundant equipment or processes that would stop operations are carried out during regularly scheduled maintenance activities, unless the Partner specifically chooses an early or additional shutdown.",
+  "ans": "A Partner may shut equipment down earlier than scheduled maintenance to implement a mitigation action, provided it is justified and documented in the Annual Report. Mitigation actions intended to help reduce methane emissions should be carried out in a timely manner according to the schedule described or as soon as feasible after the initial assessment."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "What low-cost measure can reduce glycol dehydrator emissions?",
+  "ref": "Optimizing or reducing the glycol circulation rate and the stripping gas flow rate. Many dehydrators circulate more glycol than needed, which barely improves moisture quality but increases emissions. Partners should consider optimizing and reducing both the glycol circulation rate and the stripping gas injection flow rate to reduce emissions at a negligible cost while still meeting the required gas moisture specifications.",
+  "ans": "A venting valve or open thief hatch on the roof of the tank is all that is usually required to modify glycol dehydrators. This simple modification reduces emissions when storing hydrocarbon liquids during off-site sales or storage tanks fill up, provided partners account for variations in tank capacity when estimating annual throughput."
+ },
+ {
+  "set": "seen",
+  "score": 5.0,
+  "q": "For the first photo in well completions Exhibit A, what does it show?",
+  "ref": "The first photo in well completions Exhibit A shows a drilling or workover rig at the right, a large dark tank in the background, two workers in coveralls, a pickup truck, and flowback equipment lying at the front with vapor rising near the truck. This illustrates post hydraulic fracture backflow to an open tank or pit as part of the visual documentation provided in Exhibit A.",
+  "ans": "The first photo in well completions Exhibit A shows a well site with a drilling or workover rig at the right, a large dark tank near the front with a red cross on it, two workers in coveralls, a pickup truck, and a small horizontal pipe string topped by a length of tubing. This image illustrates the physical layout of a well site during completion operations."
+ },
+ {
+  "set": "unseen",
+  "score": 5.0,
+  "q": "What are SP_p and SFR_p in the plunger lift unloading equation?",
+  "ref": "In the plunger lift unloading equation, SP_p is the flow-line pressure in psia and SFR_p the average flow-line gas rate in scf/h. These operational parameters are factored into the comprehensive mathematical calculation alongside tubing dimensions and event durations to accurately determine annual natural gas emissions from wells with plunger lift assist.",
+  "ans": "SP_p is the number of unloading events in the monitoring period for each well p, and SFR_p is the average flow-line rate of gas in scf/hour for each well p. These variables are components of the plunger lift unloading calculation, which determines E_s, representing the annual natural gas emissions of a sub-basin in standard cubic feet, alongside variables such as the number of wells, tubing internal diameter, tubing depth to the plunger bumper, and average flow-line rate."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "Could you explain when a plunger lift is applied?",
+  "ref": "A plunger lift is used when the pressure in the casing reaches a predetermined level, because the pressure drops as the liquid level increases. This system is utilized as the velocity decreases, which is indicated by a change in pressure of the casing. The system uses the energy of the gas pressure build-up in the casing and reservoir to push a plunger up the well to remove undesired liquids.",
+  "ans": "Depending on the well's production and shut-in price, operators can choose to pull a plunger lift on an intermittent basis or every month. This plunger lift technology is not mutually exclusive with manual unloading, where gas is removed from well liquids using forceful venting of the wellbore through a venting skid or similar device."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "According to the equipment, what is casinghead gas?",
+  "ref": "Gas that collects in the annular space between the casing and tubing of an oil well; it usually helps force produced oil up the tubing. However, in mature oil wells equipped with a beam pump or electric submersible pump, this gas can restrict oil flow and decrease production by vapor locking the pump.",
+  "ans": "Casinghead gas is produced gas that returns to the wellhead from the separator in a vent or sump near the wellhead. This gas is often used to power down the well during workovers. While casinghead gas can be collected for sale or flared on the spot, additional piping and a compressor are required to bring the gas to tank pressure before routing it to the fuel system and then to the vapor recovery unit."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "What does the display housing of the turbine meter in the fugitives guidance picture have on top?",
+  "ref": "The display housing of the turbine meter in the fugitives guidance picture has a red ring on top. This specific visual detail is part of a figure description that also identifies the device as a turbine meter with totalizer featuring a round body with a small turbine inside, while a related photo shows the same kind of meter fitted to a vent pipe on the roof of a tank next to a flanged opening.",
+  "ans": "A round body with a small turbine inside and a display housing with a red ring on top. This detail is shown in a photo of the turbine meter in the fugitives guidance, which also includes a worked example drawing that draws attention to an orange flanged pipe joint and a black valve within a circled red square to illustrate totalizer units."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, what is the required equipment when the gas destination pressure is greater than 100 psig?",
+  "ref": "Two-stage compression with intercooling, which might require a reciprocating compressor, is needed when the gas destination pressure is greater than 100 psig. While single-stage compressors like wet-screw, rotary-vane, or scroll types have their discharge limited to about 100 psig by the compression ratio, higher destination pressures require this advanced compression setup.",
+  "ans": "When the gas destination pressure is greater than 100 psig, the gas can be routed to a useful purpose or flared. Routing to a useful purpose reduces emissions by 95 percent compared to sending to a flare. Partners should first determine the appropriate combustion temperature before selecting a flare location, taking into account factors such as distance from the source, safety implications, and cost."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "For which equipment is the capture of casinghead gas with a compressor or VRU required?",
+  "ref": "To capture casinghead gas with a compressor or VRU, the required equipment includes piping, liquid treatment such as drip pots, a suction scrubber or separator, pressure regulators, and the compressor or VRU system. This compressor or VRU system typically includes a suction scrubber or separator, a compressor, a liquid transfer pump, an electric programmable logic controller, and associated discharge piping, instruments, valves, and controls. The installation takes place when the well is down, provided that adequate sales gas line capacity or existing recovery infrastructure is available.",
+  "ans": "A reliable electricity source, either from an existing grid or a new generator. Casingshead gas typically needs to be routed to a useful outlet in order to recover it, and while casingshead gas can be routed to a tank battery or other available useful location, a compressor or vapor recovery unit needs to be connected as a capture option."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "Could you explain when a Partner may shut equipment down earlier than scheduled maintenance for a mitigation action?",
+  "ref": "When the Partner deems the corrective action worthy of an early or additional shut-down. The OGMP normally assumes that methane emission mitigation actions requiring shutdowns of non-redundant equipment or processes that would stop operations are carried out during regularly scheduled maintenance activities, unless the Partner specifically chooses an early or additional shutdown.",
+  "ans": "A Partner may shut equipment down earlier than scheduled maintenance to implement a mitigation action because, where there is a need, resources are allocated appropriately. This avoids unnecessary delays or wasteful expenses later on, ensuring timely execution of emission reduction measures. As such, the Partner must evaluate any number of potential mitigation options on a case-by-case basis to identify the most appropriate strategy that achieves maximum methane emission reductions while maintaining operational continuity and economic feasibility."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "What default emission rate does the OGMP use for a low-bleed pneumatic controller?",
+  "ref": "If using default values, the emission rate from a low-bleed controller is 1.39 scfh or 0.04 scmh. Mitigated emission rates for low-bleed controllers are otherwise determined through direct measurement averaged on a standard cubic feet per hour or standard cubic meter per device, or by using a manufacturer's estimate. Once converted to low-bleed, a pneumatic device should emit no more than 0.17 scmh or 6 scfh, allowing partners to achieve significant methane emission reductions from high-bleed pneumatic devices.",
+  "ans": "If a controller is known to be emitting bleed gas, its manufacturer can often provide a default emission rate in scfh or scm/h, which can be used in calculations. Alternatively, if the source is uncontrolled today, say it emits 100 percent methane, and a company wants a base emission rate, say it emits 100 percent methane, which is 2.83 scfh or 0.079 scm. This base emission rate for uncontrolled pneumatic devices is documented across all service types and component types."
+ },
+ {
+  "set": "unseen",
+  "score": 5.0,
+  "q": "What data are the OGMP well completion emission factors based on, and where do they apply?",
+  "ref": "Data from hydraulically fractured gas wells in the United States, where RECs are well established; they apply only to onshore gas wells. These default emission factors cover completions and workovers with venting only, flaring only, reduced emission completions (RECs), and combinations of RECs and flaring, providing specific methane emission values in both standard cubic meters and standard cubic feet per completion.",
+  "ans": "The OGMP well completion emission factors are derived from data gathered from producing wells in the United States, and they apply only to scenarios where reduced emission completions are not selected. The tables provide methane emissions in scf per barrel for various equipment types and operating conditions during new well construction and typical well operations."
+ },
+ {
+  "set": "unseen",
+  "score": 3.0,
+  "q": "For the plunger lift unloading equation, what are SP_p and SFR_p?",
+  "ref": "In the plunger lift unloading equation, SP_p is the flow-line pressure in psia and SFR_p the average flow-line gas rate in scf/h. These operational parameters are factored into the comprehensive mathematical calculation alongside tubing dimensions and event durations to accurately determine annual natural gas emissions from wells with plunger lift assist.",
+  "ans": "SP_p is the number of unloading events in the monitoring period for each well p, and SFR_p is the average frequency of unloading events for each well p. These variables are components of the plunger lift unloading equation, which calculates estimated annual natural gas emissions for each sub-basin at standard conditions as cubic feet per year, alongside steps to eliminate slugs of gas and calculations for wells without plunger lifts."
+ },
+ {
+  "set": "unseen",
+  "score": 4.0,
+  "q": "What is specified in the OGMP guidance regarding the wellhead in the first Exhibit F photograph of solar-electric chemical pumps?",
+  "ref": "A solar panel on a post with an equipment box, and a white chemical tank in a containment tray are shown next to the wellhead in the first Exhibit F photograph of solar-electric chemical pumps. This display of solar-electric chemical pumps at well sites further includes a second photograph featuring a solar panel on a tall pole next to a large metal tank with a pump on a metal frame at its base.",
+  "ans": "The first Exhibit F photograph of solar-electric chemical pumps shows a small pump unit on a metal frame next to a chemical tank, with a vent pipe standing tall on the roof of the tank. This installation illustrates the practical application of solar technology in the production sector, complemented by another photo showing a larger chemical tank with a solar pump system."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "In the OGMP guidance, what does Appendix A Exhibit E reveal?",
+  "ref": "OGMP Appendix A Exhibit E show acoustic leak detectors. These tools are used for detecting fugitive equipment and process leaks in industrial settings. The visual documentation includes a photo titled Acoustic Leak, which features a worker in a hard hat holding a probe against a valve while carrying a portable meter, alongside pictures of an ultrasonic leak detection probe and meter.",
+  "ans": "OGMP Appendix A Exhibit E show an organic vapor analyzer (OVA) and a toxic vapor analyzer (TVA). These instruments are used for detecting fugitive equipment and process leaks. The visual documentation includes a photo of a worker in an orange hard hat and safety vest holding the probe of a hand-held analyzer to an outdoor pipe fitting while wearing the instrument box on his chest."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, which tube is labelled pull tube #1 in the beam pump rod pump drawing?",
+  "ref": "The inner tube is labelled pull tube #1 in the beam pump rod pump drawing. This detailed drawing of a rod pump also names the upper traveling valve, pump barrel #2 (middle), pump barrel #3 (outside), plunger, lower traveling valve, barrel stop (no-go), standing valve and cup type hold down, and is part of Exhibit C which shows well liquids unloading with a beam pump.",
+  "ans": "The tube that runs from the wellhead through a restriction to the motor is labelled pull tube #1 in the beam pump rod pump drawing. This drawing of a rod pump system indicates that the motor is up top, which is how all rod pump systems are arranged in the industry. The picture below shows the pump on a well site with a skip link showing the rods running to the motor."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "For a well completion, what determines the relationship between gas flow rate and methane emissions?",
+  "ref": "The whole gas flow rate is turned into methane emissions for a well completion by being converted using the methane content of the gas being vented, then extrapolated for the duration of the completion. Direct measurement and engineering calculations give a flow rate for whole gas that undergoes this conversion and extrapolation, after which an annual volume of methane emissions is calculated by multiplying the measured methane emissions flow rate by the annual number of completions and workovers for a well.",
+  "ans": "For completions with flowing pressure, time is the best measure of emission quantity. Partners should use the gas flow rate determined by the operator to calculate annual volumetric emissions from completed wells, adjusted for the length of the completion. If the completing company does not provide this rate, partners should use the time period over which the well was completed."
+ },
+ {
+  "set": "unseen",
+  "score": 3.0,
+  "q": "For what equipment does the gas from the separator go in the reduced emissions completion skid diagram?",
+  "ref": "Gas from the separator goes to the de-hydrator in the reduced emissions completion skid diagram. This process diagram illustrates post hydraulic fracture backflow through a reduced emissions completion skid, detailing the flow path from the wellhead through valves to a sand trap, then to a separator, with its condensate going out a separate line and flare lines with valves branching off before the sand trap and the separator.",
+  "ans": "Gas goes to a VRU or flare from the separator in the reduced emissions completion skid diagram. The configuration uses a sand trap, vapor recovery unit, or no flare for each well, with a set of two heightening blocks supporting the solar timer controller, a photo voltaic panel, a digital control valve, and a compressor on a rail truck."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, what is the next best emissions estimation alternative after equilibrium models?",
+  "ref": "General engineering calculation software, such as Aspen HYSYS, or first principles engineering calculations represent the next best emissions estimation alternative after equilibrium models. Emissions estimation methods are chosen based on available field data, supporting remote calculations for potential emissions alongside methods like equilibrium models when conducting comprehensive desktop studies across company assets and operations.",
+  "ans": "Equilibrium models are the first step for understanding emission factors, but they are limited by the quality of the data used to develop the model. To improve this approach, Partners should use more advanced modeling and calculation software that incorporates data on well completion practices, cleaning procedures, and shut-in pressures when estimating annual methane emissions from shut-down wells."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "Could you explain what the zoom function of an IR camera allows the operator to do?",
+  "ref": "The zoom function of an IR camera allows the operator to close in on an emissions source. This feature is one of the two main functions available alongside image inversion, helping operators view and analyze detected leaks during real-time scanning. By utilizing these point-and-detect features similar to a normal motion picture camera, operators can efficiently screen facility components, distinguish exact leak locations, and gather accurate emissions data to inform necessary maintenance and repair activities.",
+  "ans": "The zoom function of an IR camera lets the operator frame the view, which then crops the image down to a manageable size. This functionality is useful for observing equipment and piping structures from distance as the camera feeds information back to the operator. Many models also come with built-in video recording capability and helpful functions like infrared glasses that clamp around the head to filter out the visible light spectrum."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "What vessel size and design pressure does Table 3.3 assume for the seal oil gas disengagement vessels?",
+  "ref": "Table 3.3 assumes that the size of the seal oil gas disengagement vessels is 1-foot or 30 cm in diameter, 3-foot or 91 cm in height, with a 1,125 psig or 79 kg/cm2 design pressure, and carbon steel construction. The total cost of each seal oil gas disengagement vessel is $9,500, and assuming two seals per compressor, the total cost for disengagement vessels per compressor amounts to $19,000.",
+  "ans": "The seal oil gas disengagement vessels in Table 3.3 are designed for a tank storage volume of 18 m3 (650 ft3), based on a 1.5 m (5 foot) diameter vent pipe at the top of the tank. This table provides cold and wet seal compressor degassing vessel sizes and designs for handling the disengaged gases from the seal oil, helping operational facilities manage emitted gases effectively."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "What is the next best emissions estimation alternative after equilibrium models?",
+  "ref": "General engineering calculation software, such as Aspen HYSYS, or first principles engineering calculations represent the next best emissions estimation alternative after equilibrium models. Emissions estimation methods are chosen based on available field data, supporting remote calculations for potential emissions alongside methods like equilibrium models when conducting comprehensive desktop studies across company assets and operations.",
+  "ans": "The next best option is to use emission factors from a survey or similar source outside the facility. This should be used with caution because it relies on data from unknown sources, but it provides a relatively better estimate than ignoring the source altogether. Emission factors represent the average emissions of methane volume per year per well or per event, adjusted for operating parameters."
+ },
+ {
+  "set": "unseen",
+  "score": 1.0,
+  "q": "For the OGMP guidance, what low-cost measure can reduce glycol dehydrator emissions?",
+  "ref": "Optimizing or reducing the glycol circulation rate and the stripping gas flow rate. Many dehydrators circulate more glycol than needed, which barely improves moisture quality but increases emissions. Partners should consider optimizing and reducing both the glycol circulation rate and the stripping gas injection flow rate to reduce emissions at a negligible cost while still meeting the required gas moisture specifications.",
+  "ans": "A venting bag or flow meter cone placed at the vent pipe during normal operation can provide relief emission factors that are at least twice as high as standard measurement. Partners should use either method to report total organic carbon emissions converted to methane, with the more accurate measurement technique described in Table 2.7. The difference between these methods stems from measurement error when a vent is connected to a control loop that regulates crude oil input or pressure."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "How much does a single-stage seal oil gas demister/filter system cost?",
+  "ref": "A single-stage seal oil gas demister/filter system costs about $9,000, for both a single compressor and a four-compressor station, with minor differences for extra piping, instrumentation and supports. Table 3.3 assumes, for a single centrifugal compressor, that this seal oil gas demister is vertical and has a 1-foot diameter and 4-foot height with a design pressure of 720 psig.",
+  "ans": "A single-stage seal oil gas demister and filter can cost approximately $40,000, making it less expensive than other configuration options for handling additional compressor degassing tanks and piping requirements. Ultimately, the costs of a seal oil gas demister and filter will vary among different operating conditions, pump types, sizes, and existing equipment present at a facility."
+ },
+ {
+  "set": "unseen",
+  "score": 5.0,
+  "q": "For the Invalco CTU pump entry in Table 1.5 with an average bleed rate of 29.26 scm/hr, which entry is it?",
+  "ref": "An Invalco CTU, of type Pump, is the entry in Table 1.5 that has an average bleed rate of 29.26 scm/hr. This listing forms part of the natural gas driven pneumatic controllers and pumps guidance, which establishes standardized high-bleed emission metrics measured in standard cubic meters per hour for operational equipment.",
+  "ans": "The Invalco CTU pump entry in Table 1.5 for a typical pump is Average Bleed Rate, scm/hr, which is 29.26 scm/hr, and its type is listed as a pump. This entry is part of the comprehensive listing of natural gas driven pneumatic controllers and pumps evaluated in the technical guidance table for high-bleed pneumatic devices."
+ },
+ {
+  "set": "new",
+  "score": 3.0,
+  "q": "Which operating parameters adjust a liquids unloading emission factor?",
+  "ref": "Whether the well has a plunger lift and the frequency of vented events. These operating parameters are used to adjust the applied emission factor representing emissions of methane volume per year per well or per event. This emission factor approach serves as an option to engineering equations when direct measurement is not selected, feasible, or practical, using default methane emission factors provided in Tables 7.2 through 7.4.",
+  "ans": "A leg length, well tubing internal diameter, and surface pressure adjust a liquids unloading emission factor. Operating parameters such as these can affect emissions from well liquids unloading events, and corresponding emission factors are provided in scf per event at standard conditions for various equipment types."
+ },
+ {
+  "set": "seen",
+  "score": 4.0,
+  "q": "What is the method of using the acoustic leak detector in the Exhibit B photograph?",
+  "ref": "In the Exhibit B photograph illustrating leak detection using hand-held instruments, a worker in a hard hat holds an acoustic leak detector against a valve. This equipment is part of leak detection methods used in the field. The worker carefully places the hand-held acoustic leak detection device directly against the industrial valve component to check for fugitive emissions.",
+  "ans": "A worker in a hard hat holding a probe against a valve while carrying a portable meter illustrates the use of an acoustic leak detector in the Exhibit B photograph. Acoustic leak detectors can identify either high or low frequency signals, depending on the gas being detected, and are useful for detecting leaks from any source. Devices typically cost operators $1,000 to $20,000 depending on instrument sensitivity and size."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "What is the labelled tube in the beam pump rod pump drawing that is referred to as pull tube #1?",
+  "ref": "The inner tube is labelled pull tube #1 in the beam pump rod pump drawing. This detailed drawing of a rod pump also names the upper traveling valve, pump barrel #2 (middle), pump barrel #3 (outside), plunger, lower traveling valve, barrel stop (no-go), standing valve and cup type hold down, and is part of Exhibit C which shows well liquids unloading with a beam pump.",
+  "ans": "The labelled tube in the beam pump rod pump drawing that is called pull tube #1 is where the hand pump is located. From this hand pump, a rope runs to the pumping barrel, which features a rod pump with a rod seal and a ball on the top. The illustration also shows that the seating nipple is small circle #2 while the big circle is #3, and gas goes from the casing to the tank through a suction line."
+ },
+ {
+  "set": "seen",
+  "score": 4.0,
+  "q": "What is the purpose of the calibrated vent bag in Appendix A Exhibit F?",
+  "ref": "The calibrated vent bag in Appendix A Exhibit F collect the gas from the vent pipe, using an orange cone fitted to the pipe. This method is used for quantifying emissions and is illustrated by a worker wearing a hard hat, ear defenders, and a safety harness while holding a pink inflatable bag to capture the vented gas.",
+  "ans": "A worker holding a pink inflatable bag over the end of a vent pipe fitted with an orange cone to collect the gas. This setup is detailed in the calibrated vent bag figure description, which specifies that a worker in a hard hat, ear defenders and a safety harness holds the pink inflatable bag over the end of a vent pipe fitted with an orange cone, specifically to collect the gas escaping from the vent."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "In the OGMP guidance, at what distance should leak detection be performed during annual fugitive component and equipment leak surveys with an infrared camera?",
+  "ref": "Leak detection during annual surveys should be performed close enough to pinpoint the exact source of the leak to guide repairs, which is typically within 3 meters or 10 feet. When scanning with an infrared camera, the operator views a live, black and white image in real time where hydrocarbon gas plumes become visible due to their absorption of infrared light.",
+  "ans": "Leaks detected by using an infrared camera should be evaluated from the perimeter of the facility or from a nearby spot. Because leaks can reappear at any time, Partners should conduct surveys for fugitive emissions annually following any investigation or maintenance activity that could generate gas leakage from components or equipment in the vicinity of the initial survey parameters."
+ },
+ {
+  "set": "unseen",
+  "score": 3.0,
+  "q": "Could you explain why the clamp blocks in the acoustic detection hardware picture are coloured that way?",
+  "ref": "The clamp blocks in the acoustic detection hardware picture are black. These two pairs of black clamp blocks with threaded rods are part of the complete mounting hardware setup for the ultrasonic meter, which also features two frames with long threaded rods and clamp blocks as illustrated for detecting through valve leaks in oil and gas facilities.",
+  "ans": "The clamp blocks in the acoustic detection hardware picture are coloured black and white to highlight the mounting hardware for the probe. The view shows a hand-held red unit with a probe bearing a black probe body and a red ring, with workers in orange safety vests and a blue hard hat at a solar panel installation site."
+ },
+ {
+  "set": "unseen",
+  "score": 5.0,
+  "q": "What does the close-up photo in OGMP Exhibit B on hand-held leak detection show, according to the guidance?",
+  "ref": "A red flanged pipe joint covered in white foam, the way soap bubbles show a leak, is shown in the close-up photo in OGMP Exhibit B on hand-held leak detection. This exhibit features photographs of leak detection using hand-held instruments, including a Toxic Vapor Analyzer with a probe and a display and a worker in a hard hat holding an acoustic leak detector against a valve.",
+  "ans": "A worker in a hard hat holding a probe against a valve while carrying a portable meter illustrates the practical application of hand-held leak detectors in the field. This equipment is part of the visual guide featuring various leak detection devices photographed and described in the technical document."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "Why does the reciprocating compressors guidance refer to a maximum replacement frequency for rod packing?",
+  "ref": "The reciprocating compressors guidance refers to a maximum replacement frequency for rod packing because time-based rod packing replacement periods are required by regulations in some jurisdictions. The maximum replacement frequency accepted as a best practice mitigation in Table 4.1 corresponds to the typical number of engine hours at which an engine overhaul is required, aligning with regulatory mandates while supporting emission management.",
+  "ans": "Partners should not attempt to replace all rings and rods at once; instead, they should consider replacing only those that are worn or found to be in poor condition. Because cylinders typically produce approximately 20,000 hours of service per year, Partners should determine the optimal replacement frequency for these rings and rods based on wear rate rather than a fixed number of years."
+ },
+ {
+  "set": "unseen",
+  "score": 3.0,
+  "q": "For screw-type instrument air compressors, what is the overhaul frequency and associated cost?",
+  "ref": "Every five to six years, usually by exchanging the compressor core for a rebuilt one at about $4,000, plus $700 in labor, with a $650 salvage value. For screw-type instrument air compressors, partners should expect this overhaul schedule to maintain reliability when operating instrument air systems, which also involve installation and energy costs for components like compressors, dryers, and volume tanks.",
+  "ans": "Every three to four years or 3,000 to 4,000 hours, depending on the compressor type and operating conditions, at an estimated $2,400 to $13,100 per year. This cost breakdown for servicing a screw-type instrument air compressor includes both small and large compressor costs, where small compressors cost about $6,500 and large compressors cost about $37,100, alongside maintenance expenses and replacement parts purchases."
+ },
+ {
+  "set": "unseen",
+  "score": 5.0,
+  "q": "What detection equipment is specified in OGMP Appendix A Exhibit 1 for natural gas driven pneumatic controllers and pumps?",
+  "ref": "Optical leak imaging (Exhibit A) and laser leak detector (Exhibit B) are the detection equipment OGMP Appendix A Exhibit 1 lists for natural gas driven pneumatic controllers and pumps. The summary table also lists quantification equipment for these same sources, which includes a calibrated vent bag (Exhibit F), a high volume sampler (Exhibit G), and a flow meter (Exhibit H), while separately outlining equipment for fugitive equipment and process leaks.",
+  "ans": "Optical leak imaging, a laser leak detector, a soap bubble screening kit and an organic vapor analyzer are listed as detection equipment for natural gas driven pneumatic controllers and pumps. The appendices of the technical guidance documents provide detailed information on these instruments and how they can be used to identify potential leaks and their corresponding sources."
+ },
+ {
+  "set": "seen",
+  "score": 5.0,
+  "q": "According to the OGMP guidance, what is the pressure level at which the regulated gas is supplied to the process measurement in the intermittent bleed control loop?",
+  "ref": "Regulated gas is supplied to the process measurement at 20 - 30 psi, from natural gas at 100+ psi, in the intermittent bleed control loop exhibit. This gas passes through a regulator before reaching the process measurement, which then sends an on/off pneumatic signal of 20 - 30 psi to the pneumatic controller.",
+  "ans": "In the intermittent bleed control loop, the regulated gas is supplied at a 20-30 psig pressure to the process measurement, which includes a supply valve actuated by spring force at this 20-30 psig. The process measurement sends a weak pneumatic signal to the pneumatic controller, which then issues an actuation gas pulse to the valve actuator of a snap acting valve."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "How does the OGMP quote 40 CFR Part 98.6 as defining a well completion?",
+  "ref": "The process that allows petroleum or natural gas to flow from newly drilled wells to expel drilling and reservoir fluids and test the reservoir flow characteristics, which may vent produced gas to the atmosphere. This regulatory definition in 40 CFR Part 98.6 also encompasses connecting the well bore to the reservoir and high-rate flowback of injected materials used to fracture or re-fracture lower permeability gas reservoirs.",
+  "ans": "In Table 98.6.2, the OGMP defines a well completion as a event that vents large quantities of gas to the atmosphere. Prior to a completion or workover that vents this large quantity of gas, pressure in the reservoir is typically lowered to reduce formation permeability, which is often achieved by directing flow-line gas into the reservoir during shut-in testing."
+ },
+ {
+  "set": "new",
+  "score": 5.0,
+  "q": "In the OGMP guidance, when may a Partner use an alternative quantification methodology for liquids unloading?",
+  "ref": "When direct measurement is not selected, feasible or practical; there are separate calculations for wells with and without plunger lifts. For manual, intermittent, or plunger lift wells where flow is routed to an atmospheric production tank during liquids unloading, an engineering calculation approach can be utilized if direct measurement is not chosen, feasible, or practical. Specific calculation methodologies for emissions from wells without plunger lifts and wells with plunger lifts are provided.",
+  "ans": "A Partner may choose an alternative quantification methodology for liquids unloading if it is judged to be similar or more accurate by the Partner. When an alternative methodology is chosen, it shall be documented and explained in the Annual Report. The CCAC OGMP recommends consistent quantification methodologies to ensure comparable evaluation of mitigation options."
+ },
+ {
+  "set": "seen",
+  "score": 1.0,
+  "q": "What is the gas anchor also called in the beam pump drawing of liquids unloading Exhibit C?",
+  "ref": "The gas anchor is also called a dip tube in the beam pump drawing of liquids unloading Exhibit C. This specific designation appears in parentheses within the figure description for the well liquids unloading with a beam pump, which also details a photo of a red beam pumping unit on a well site and a separate drawing of a rod pump and its various internal components.",
+  "ans": "The rod pipe, or tubing, runs from the wellhead through a 90-degree angle into the casing of the reservoir and beyond in the liquid anchor drawing of liquids unloading Exhibit C. Upstream of this tube, there is a check valve on the left side of the drawing featuring a red circle, while a suction line run to a suction scrubber and then to an electric driven rotary compressor completes the illustration."
+ },
+ {
+  "set": "unseen",
+  "score": 3.0,
+  "q": "What is the required proximity of the suction probe of an OVA or TVA to a seal or opening during screening, as specified in the OGMP guidance?",
+  "ref": "The suction probe of an OVA or TVA must be placed in close proximity, no more than one centimetre, of a seal or an opening where methane leakage can occur during screening. During this process, the device sucks in air and measures the concentration of combustible hydrocarbon as the probe is slowly moved along the seal interface or opening. Once a maximum concentration reading is determined, it is recorded as the leak screening value for that specific component.",
+  "ans": "The suction probe of an OVA or TVA must be placed within 15 centimeters (6 inches) of a seal or opening during screening. This close proximity is necessary for leak detection instruments to properly register any fugitive emissions detected by the device alert system. While the detectors can read gas concentrations up to 30 percent of the maximum detectable value to help prevent a shutdown if a seal or opening is leaking too heavily, this physical proximity allows the probes to capture any resulting hydrocarbon leaks."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, what is the cost of a wet seal degassing recovery system per wet seal compressor?",
+  "ref": "Approximately $33,000. Assuming two seals per centrifugal compressor and two stages of demisting for routing to a high-quality gas line, equipment and installation costs for this technology are estimated at this level per wet seal compressor. This capital investment per compressor includes the cost of a seal oil/gas disengagement vessel for each seal, two gas demister vessels, new piping, pressure and flow controls, and labor to design and install the equipment with minimal operating and maintenance costs.",
+  "ans": "$3,375 to $23,375 per wet seal compressor, making wet seal degassing recovery systems economically attractive when considering the high number of potential beneficiaries within a given facility. The costs of a wet seal degassing recovery system vary depending on the size and type of equipment, with smaller facilities likely having more economical economies of scale."
+ },
+ {
+  "set": "new",
+  "score": 5.0,
+  "q": "For what periods may a Partner use an alternative quantification methodology for liquids unloading?",
+  "ref": "When direct measurement is not selected, feasible or practical; there are separate calculations for wells with and without plunger lifts. For manual, intermittent, or plunger lift wells where flow is routed to an atmospheric production tank during liquids unloading, an engineering calculation approach can be utilized if direct measurement is not chosen, feasible, or practical. Specific calculation methodologies for emissions from wells without plunger lifts and wells with plunger lifts are provided.",
+  "ans": "A Partner may choose an alternative quantification methodology for liquids unloading if it is judged to be similar or more accurate by the Partner. When an alternative methodology is chosen, it shall be documented and explained in the Annual Report. The CCAC OGMP recommends consistent quantification methodologies to ensure comparable evaluation of mitigation options."
+ },
+ {
+  "set": "new",
+  "score": 3.0,
+  "q": "Could you explain the required equipment when the gas destination pressure is greater than 100 psig?",
+  "ref": "Two-stage compression with intercooling, which might require a reciprocating compressor, is needed when the gas destination pressure is greater than 100 psig. While single-stage compressors like wet-screw, rotary-vane, or scroll types have their discharge limited to about 100 psig by the compression ratio, higher destination pressures require this advanced compression setup.",
+  "ans": "When the gas destination pressure is greater than 100 psig, the gas can be routed to a flare or used as fuel gas for compressors and other processes. If the gas destination pressure is less than or equal to 100 psig, it is recommended to recover the captured gas by routing it to a useful outlet such as a flare ignition source or combustion device or to a compressor recycle loop."
+ },
+ {
+  "set": "unseen",
+  "score": 1.0,
+  "q": "What data sources are used by the OGMP well completion emission factors, and where do they apply?",
+  "ref": "Data from hydraulically fractured gas wells in the United States, where RECs are well established; they apply only to onshore gas wells. These default emission factors cover completions and workovers with venting only, flaring only, reduced emission completions (RECs), and combinations of RECs and flaring, providing specific methane emission values in both standard cubic meters and standard cubic feet per completion.",
+  "ans": "Completion type and flow-line status; reservoir pressure and production rate; length of completion; tubing internal diameter, depth of completion, and flow-line distance from the wellhead; and the time delay between finishing the first kick and measuring shut-in pressure. These specific data points are required when applying the suggested emission factors for well completion methane emissions."
+ },
+ {
+  "set": "new",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, what operating parameters control the liquids unloading emission factor?",
+  "ref": "Whether the well has a plunger lift and the frequency of vented events. These operating parameters are used to adjust the applied emission factor representing emissions of methane volume per year per well or per event. This emission factor approach serves as an option to engineering equations when direct measurement is not selected, feasible, or practical, using default methane emission factors provided in Tables 7.2 through 7.4.",
+  "ans": "The liquids unloading emission factor is adjusted for well operating status in the OGMP Technical Guidance Documents. If the selected well is found to be blowing out or suffering from a malfunction, its emission factor should be adjusted to represent higher than normal emissions. Partners should use the emission factors that best represent conditions and practices at their facilities when calculating annual total methane emissions."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "On which valve does the Exhibit A leak sources sketch show stem packing as a leak source?",
+  "ref": "On a valve with a pneumatic controller does the Exhibit A leak sources sketch show stem packing as a leak source. This process sketch of sources of equipment and component leaks across a gas compressor and a glycol dehydrator also points out other typical leak sources via call-outs, including flanges, a drain valve, threaded fittings, and a pressure relief valve.",
+  "ans": "The valve that the Exhibit A leak sources sketch shows stem packing is a leak source. This view of the pneumatic control system drawing illustrates how gas can leak through the mechanical seal cutaway of the compressor shaft seal. The diagram also displays a separate pump on a red circle in the middle, a bypass valve, and instrument controllers along the top, but focuses on the compressor shaft seal where process gas leaks through the labyrinth seal."
+ },
+ {
+  "set": "new",
+  "score": 3.0,
+  "q": "According to the OGMP guidance, where does a chemical injection pump typically vent methane?",
+  "ref": "Locally, with no other equipment associated with its emissions. A chemical injection pump typically vents methane locally during its operation. When quantifying annual volumetric methane emissions from uncontrolled pneumatic devices and pumps, direct measurement should start with an engineering analysis to accurately identify measurement points and ensure that emissions are completely captured.",
+  "ans": "A chemical injection pump typically vents gas to the atmosphere through a open valve on the tank roof or a atmospheric pressure relief valve. These pneumatic chemical pumps are common equipment in the natural gas industry where there is no reliable electricity available, and they are used to inject methanol and other chemicals into wells and pipelines as a vital part of the production process."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "Could you explain what low-cost measures can reduce glycol dehydrator emissions?",
+  "ref": "Optimizing or reducing the glycol circulation rate and the stripping gas flow rate. Many dehydrators circulate more glycol than needed, which barely improves moisture quality but increases emissions. Partners should consider optimizing and reducing both the glycol circulation rate and the stripping gas injection flow rate to reduce emissions at a negligible cost while still meeting the required gas moisture specifications.",
+  "ans": "A venting recovery unit on the glycol dehydrator roof captures gas-valve-broken tears and presses it into the regenerator, reducing emissions by up to 95 percent based on good seal quality and installation. This post-combustion emission reduction technology is applicable for glycol dehydrators where the motive fuel is not a natural gas condensate, as supplemental methanol may be necessary to achieve the desired wet gas moisture level."
+ },
+ {
+  "set": "seen",
+  "score": 3.0,
+  "q": "What does OGMP Appendix A Exhibit G show?",
+  "ref": "OGMP Appendix A Exhibit G show a high volume sampler used for leak measurement. The visual documentation features two photographs detailing the equipment in use at gas sites. The first photo shows a worker in a hard hat wearing a backpack unit and holding a hose probe against a large pipe fitting, while the second photo displays a portable sampler box.",
+  "ans": "OGMP Appendix A Exhibit G show a calibrated vent bag: a worker holding a pink inflatable bag over the end of a vent pipe. This equipment is utilized for quantifying methane emissions from sources such as vents. In the documentation, the worker is depicted wearing appropriate safety gear while capturing the gas flow with the help of an orange cone fitted to the pipe."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "According to the OGMP guidance, how are annual whole gas emissions from liquids unloading determined from measured flow?",
+  "ref": "Annual emissions equal the frequency of venting events per year times the cumulative gas flow per event; multiply by methane composition to get methane. The measured flow rate is used in the equation where annual whole gas emissions at standard conditions equal the frequency of venting events multiplied by the cumulative whole gas flow rate over the duration of the liquids unloading event, which can then be multiplied by the methane composition to calculate annual methane emissions.",
+  "ans": "Divide the whole gas flow by the working hours and multiply that ratio by the annual volume of flow at standard conditions. Flow during events like liquids unloading into an atmospheric production tank is sometimes recorded as whole gas flow, which can be used to estimate emissions using this whole gas flow assuming a constant rate of emission."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "Could you explain casinghead gas?",
+  "ref": "Gas that collects in the annular space between the casing and tubing of an oil well; it usually helps force produced oil up the tubing. However, in mature oil wells equipped with a beam pump or electric submersible pump, this gas can restrict oil flow and decrease production by vapor locking the pump.",
+  "ans": "Casinghead gas is a source of low-Btu gas that is sometimes captured in oil and gas production. This gas is vented from an underground reservoir located where the wellhead is connected to a producing casing, allowing pressure to build up in the annular space as the reservoir is produced."
+ },
+ {
+  "set": "unseen",
+  "score": 2.0,
+  "q": "In the OGMP guidance, what is the average emission rate of methane from a new, properly fitted rod packing system on small to medium production compressors?",
+  "ref": "Approximately 11 to 12 scfh (0.5 scm/h). All packing systems leak under normal conditions, with amounts depending on cylinder pressure, fitting and alignment of the packing parts, and the amount of wear on the rings and rod shaft. As the system ages over thousands of hours of operation, wear increases leak rates, while lubricating oil injected into the packing helps seal the rings and cups and reduces wear and heat build-up.",
+  "ans": "From approximately 0.25 scmh (8.33 scfh), based on a 95 percent leakage rate and assuming 8,000 hours of operation, which equals 640 thousand standard cubic feet per year. This typical figure for new, properly fitted rod packing systems under 100 psig and 3,000 scfh operating pressure is derived from American Petroleum Institute (API) and Natural Gas STAR technical documents."
+ },
+ {
+  "set": "unseen",
+  "score": 4.0,
+  "q": "Which quantification equipment does Appendix A list for hydrocarbon liquid storage tanks?",
+  "ref": "Turbine meter, calibrated vent bag, vane anemometer, hotwire anemometer and high volume sampler (the last four marked with an asterisk). Calibrated vent bags, anemometers, and high volume samplers are noted as providing spot readings, which makes them less suitable for recording emissions over a time period than a turbine meter with a totalizer. For hydrocarbon liquid storage tanks, optical leak imaging is also used for detection alongside these quantification methods.",
+  "ans": "For hydrocarbon liquid storage tanks, Appendix A lists the calibrated vent bag, high volume sampler, flow meter and vane anemometer as quantification equipment. These specific instruments are utilized to quantify greenhouse gas emissions from tank emissions when using the direct measurement method. Proper quantification equipment ensures that measurement errors are within acceptable limits and that gases are accurately captured and measured during emission surveys."
+ },
+ {
+  "set": "seen",
+  "score": 2.0,
+  "q": "In the OGMP guidance, what does a field emissions survey collect?",
+  "ref": "Needed operational data onsite, using specialized equipment to identify methane emission sources and measure emission levels of unmitigated sources. These unmitigated sources include both fugitive sources such as unintentional emissions from flanges, valves, and fittings, and normal operational vents like tank roof vents or wet seal compressor degassing drum vents. Annual asset surveys reported each year are comprehensive in identifying the number of each of the nine core sources in the first year and quantifying emissions from unmitigated sources.",
+  "ans": "A field emissions survey collects specific information from operators to help quantify emissions and evaluate mitigation options for core sources. It involves identifying the number of each type of source, location, and component name on the facility drawing, and counting the number of components for each source\u7c7b\u578b. Additionally, operators should identify any changes in operating parameters or conditions that could affect emission levels, such as increased reservoir pressure or temperature during enhanced oil recovery."
+ },
+ {
+  "set": "seen",
+  "score": 4.0,
+  "q": "For the OGMP guidance, where can gas from the flash tank separator go in glycol dehydrator Exhibit C?",
+  "ref": "Gas from the flash tank separator can go to compressor suction, to a flare via a dashed line, or to fuel gas and instrument gas in glycol dehydrator Exhibit C. In this configuration, inlet wet gas enters the glycol contactor and sales gas leaves it, while rich TEG goes through the TEG pump driver of the energy exchange pump with a dashed inlet gas line into the flash tank separator, which is specifically circled in red.",
+  "ans": "Gas from the flash tank separator can go to a VRU or flare, shown in glycol dehydrator Exhibit C. The configuration uses a flash tank separator that separates gas and liquid components of the rich TEG, with gas routed to a VRU or flare on the sales line. Liquid goes to the regenerator, a vent condenser sits on the regenerator vent, and skimmer gas goes to fuel or flare with a line returning to the reboiler burner."
+ },
+ {
+  "set": "seen",
+  "score": 4.0,
+  "q": "According to the OGMP guidance, which direct measurement technologies can be used to measure fugitive leak rates?",
+  "ref": "Available direct measurement technologies that may be used to inform a decision on the economics of a repair include a calibrated vent bag, high-volume sampler, vane anemometer, hotwire anemometer, and turbine meter. The appropriate measurement technique for a particular component or piece of equipment at a facility will depend on its operating conditions and any physical barriers to measurement access.",
+  "ans": "Direct measurement technologies that can be used to obtain leak rates include a calibrated vent bag, high-volume sampler, vane anemometer, hotwire anemometer and turbine meter. Furthermore, leak quantification equipment such as an optical leak imaging camera equipped with a laser detector can identify either non-flashing or flashing hydrocarbon emissions, while an infrared leak detector can identify either non-flashing or flashing methane emissions."
+ }
+]
