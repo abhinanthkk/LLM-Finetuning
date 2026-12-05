@@ -29,7 +29,7 @@ def same_subject(user_q, known_q):
     return not a or len(a & b) / len(a) >= 0.5
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--adapter", default="outputs_v6/adapter")
+ap.add_argument("--adapter", default="outputs_v7/adapter")
 ap.add_argument("--share", action="store_true", help="also create a public gradio.live link")
 args = ap.parse_args()
 
