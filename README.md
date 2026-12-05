@@ -82,7 +82,7 @@ reliable source of numbers. Always check against the PDF.
 the memory allocator option itself. The app matches a question to a reference when similarity is 0.88 or more and the
 subject words agree.
 
-### v7 (final): number tokens weighted in the loss
+### v7 (final): number tokens weighted in the loss (v8 tried: see below)
 
 `train.py --num-weight 3` counts every token that contains a digit three times in the training loss (validation loss
 stays unweighted). Same data and settings as v6; 2,455 steps, 2.9 h, validation loss 0.025.
@@ -98,6 +98,12 @@ The unseen-fact gain is not judge drift (the base model scored 2.41 and 2.40 in 
 facts did not change (0.32 to 0.34) and is still low (about 0.3 seen, 0.1 on new questions): the model remains an
 assistant whose numbers must be checked against the PDF. `outputs_v7/comparison.md` has the numbers; the app now
 loads `outputs_v7/adapter`; the adapter is attached to the release `v7-adapter`.
+
+**v8 (not adopted).** Weakest section on v7 was diagrams (23% judged correct, tables 47%). I wrote 31 more diagram and
+photo pairs (second angles on the figure descriptions; the descriptions were already queried sentence by sentence, so
+there was little new to ask) and retrained with the v7 settings. Diagrams rose to 34% judged correct but photos fell
+from 34% to 20%, and the overall scores are level with v7 (judge 2.81 / 2.91 / 2.72 against 2.87 / 2.87 / 2.81), within
+judge noise. v7 remains the final model; see `outputs_v8/comparison.md`.
 
 ## Setup
 
