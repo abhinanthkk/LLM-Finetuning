@@ -105,6 +105,29 @@ there was little new to ask) and retrained with the v7 settings. Diagrams rose t
 from 34% to 20%, and the overall scores are level with v7 (judge 2.81 / 2.91 / 2.72 against 2.87 / 2.87 / 2.81), within
 judge noise. v7 remains the final model; see `outputs_v8/comparison.md`.
 
+## Update: retrieval (RAG) + refusal training, v9
+
+The project is now fine-tuning **plus retrieval**. `scripts/rag.py` finds the top-2 guidance chunks (hybrid: bge-small
+dense + 0.5 x TF-IDF; the right chunk is in the top 2 for 83% of test questions). v9 was trained on prompts that hold
+those excerpts (85% with the right chunk, 15% with only wrong chunks and a fixed refusal answer "The retrieved guidance
+excerpts do not contain the answer to this question."). 1,500 steps, 15,571 s, best val loss 0.132. Full table:
+`outputs_v9/comparison.md`.
+
+| Questions judged correct (score >= 4 of 5), same test questions | v7, no excerpts | Base + excerpts | v9 + excerpts |
+|---|---|---|---|
+| All (628) | ~30% | 82% | 82% |
+| Text (379) | ~27% | 83% | 80% |
+| Diagram / photo / table | 23 / 34 / 47% | 82 / 76 / 82% | 86 / 91 / 74% |
+
+- Text accuracy went from about 27% to about 80%, but **the gain comes from retrieval**: the base model given the same
+  excerpts scores the same. Fine-tuning on top does not raise overall accuracy (92% vs 91% when the right chunk is
+  retrieved, within noise; worse on tables, better on photos).
+- Fine-tuning adds the refusal: when the right chunk is removed, v9 refuses 103 of 150 (69%), the base model 12 (8%).
+  It refuses wrongly on 3% of questions whose right chunk was retrieved. When retrieval misses (17% of questions), v9
+  is correct on 31% and refuses on 65%.
+- Limits: the judge is one small model (noise about 0.2); no second seed; the retriever is the ceiling (a miss means no answer).
+- Run it: `python scripts/app.py --rag` (v9 adapter, shows answers from both models given the same excerpts; not smoke-tested in the browser).
+
 ## Setup
 
 ```bash
