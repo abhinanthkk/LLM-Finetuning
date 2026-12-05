@@ -55,6 +55,33 @@ about the question. The model often gives plausible, invented answers to facts i
 The previous version, with its data and results, is kept at git tag `v2-final` (`git checkout v2-final`); its trained
 adapter is attached to the release `v2-adapter`.
 
+## Update: leak fix, new questions, v6 (final model)
+
+- **Leak fix.** 16 of 67 unseen-fact test pairs had at least half of their source sentence copied into training answers
+  (the long answers were written from whole chunks). Held-out sentences are now removed from the chunk before answers
+  are expanded; overlap is down to 1 of 98 (`scripts/leak_check.py`). The split is frozen in `data/qa/split_frozen.json`.
+- **151 new hand-written questions** (1,273 in total, 5,683 rows); 32 are held out as a third test set `test_new`
+  (31 distinct questions, 136 rows) that no earlier model saw. Train 3,926, validation 1,132, test 489 + 136.
+- **v6** (`outputs_v6/`, same settings as v5, trained on the larger set: 2,455 steps, about 11 h on the 4 GB GPU,
+  validation loss 0.024). Adapter weights are not in git; they are attached to the GitHub release `v6-adapter`.
+
+| Fine-tuned answers, judge 1-5 (gemini-3.5-flash-lite) | v5 | v6 |
+|---|---|---|
+| seen facts (52 questions) | 2.69 | 2.80 |
+| unseen facts (67) | 2.50 | 2.46 |
+| new questions (31) | 2.38 | 2.77 |
+
+On the old test sets v6 equals v5 within noise (the judge scored the unchanged base model 1.98 in one run and 2.21 in
+another, so differences under 0.2 mean nothing). On the new questions v6 is better (judge +0.39, term recall 0.26 to
+0.34), but there are only 31 of them and number recall did not improve. Details: `outputs_v6/comparison.md`,
+`rescore.md` (confidence intervals by question). A manual check of 30 answers found 20% correct, 27% partly correct and
+53% wrong (wrong numbers, invented content, wrong figure descriptions): the model is a fluent domain assistant, not a
+reliable source of numbers. Always check against the PDF.
+
+`train.py` now computes the answer loss in chunks with checkpointing (peak GPU 1.86 GiB instead of about 2.9) and sets
+the memory allocator option itself. The app matches a question to a reference when similarity is 0.88 or more and the
+subject words agree.
+
 ## Setup
 
 ```bash
@@ -79,7 +106,7 @@ already in `data/qa/`, so this step is optional.
 | 2 | `scripts/paraphrase.py` | `data/qa/paraphrases.jsonl`: question rewordings (Qwen3-1.7B) |
 | 2 | `scripts/expand_answers.py MODEL` | `data/qa/long_answers.json`: 50 to 100 word answers from the chunk |
 | 2 | `scripts/split_final.py` (`--long` for the long answers) | `data/qa/`: train, validation, seen-fact test, unseen-fact test |
-| 3 | `scripts/train.py` | `outputs_v5/adapter`, `train_log.jsonl`, `loss_curves.png` (about 157 min with `--data data/qa/long --out outputs_v5 --max-len 288`) |
+| 3 | `scripts/train.py` | `outputs_v6/adapter`, `train_log.jsonl`, `loss_curves.png` (about 157 min with `--data data/qa/long --out outputs_v5 --max-len 288`) |
 | 4 | `scripts/eval.py --adapter outputs_v3/adapter --test data/qa/test_seen.jsonl --out outputs_v3 --tag _seen` (and `_unseen`), `OUTD=outputs_v5 scripts/judge_saved.py MODEL`, `OUTD=outputs_v5 DATA=data/qa/long scripts/error_analysis.py` | metrics, answers CSV, report, LLM judge scores, error analysis |
 | 5 | `scripts/app.py` | Gradio app at http://127.0.0.1:7860 |
 
