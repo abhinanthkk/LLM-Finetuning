@@ -36,7 +36,7 @@ def main():
     from sentence_transformers import SentenceTransformer
     emb = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cuda")
     lines = [f"# Re-scored on the same footing: {out.name}\n"]
-    for tag in ("seen", "unseen"):
+    for tag in ("seen", "unseen", "new"):
         rows = list(csv.DictReader(open(out / f"eval_answers_{tag}.csv", encoding="utf-8")))
         base_of = {r["id"]: r["base_id"] for r in map(json.loads, open(data / f"test_{tag}.jsonl", encoding="utf-8"))}
         g = [base_of[r["id"]] for r in rows]

@@ -3,12 +3,16 @@ and the loss curves in outputs_v2/."""
 import argparse
 import json
 import math
+import os
 import random
 import time
+
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")   # without it long answers fragment the 4 GB GPU and run out of memory
 from pathlib import Path
 
 import torch
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
@@ -63,8 +67,10 @@ def answer_loss(model, ids, labels, mask):
     h = inner.model(input_ids=ids, attention_mask=mask, use_cache=False).last_hidden_state
     target = labels[:, 1:]
     keep = target != -100
-    logits = inner.lm_head(h[:, :-1][keep]).float()
-    return F.cross_entropy(logits, target[keep])
+    x, y = h[:, :-1][keep], target[keep]
+    piece = lambda a, b: F.cross_entropy(inner.lm_head(a).float(), b, reduction="sum")
+    total = sum(checkpoint(piece, x[k:k + 256], y[k:k + 256], use_reentrant=False) for k in range(0, len(y), 256))
+    return total / len(y)                                 # logits of 256 answer tokens at a time (151k-token vocabulary), recomputed in backward
 
 
 @torch.no_grad()
