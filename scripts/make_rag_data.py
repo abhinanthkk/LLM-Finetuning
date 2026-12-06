@@ -7,7 +7,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import rag
 
 ROOT = rag.ROOT
-OUT = ROOT / "data/qa/rag"
+REFUSE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.15   # share of training rows with only wrong chunks
+OUT = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "data/qa/rag")
 OUT.mkdir(exist_ok=True)
 K = 2
 
@@ -22,13 +23,20 @@ def build(rows, mode, seed=0):
     gold = [r["chunk_id"] for r in rows]
     top = rag.retrieve(qs, K)                                       # what the retriever really returns
     wrong = rag.retrieve(qs, K, exclude=gold)                       # best chunks that are not the right one
+    far = wrong
+    if REFUSE < 0.15 and mode == "train":                           # refusal rows: wrong chunks from another document only
+        S = rag.scores(qs)
+        far = [[rag.IDS[j] for j in S[i].argsort()[::-1] if rag.CHUNKS[rag.IDS[j]]["doc"] != rag.CHUNKS[g]["doc"]][:K]
+               for i, g in enumerate(gold)]
     out = []
-    for r, q, g, t, w in zip(rows, qs, gold, top, wrong):
+    for r, q, g, t, w, fr in zip(rows, qs, gold, top, wrong, far):
         answer = r["completion"][0]["content"]
         if mode == "test":
             ctx, flag = t, g in t
-        elif mode == "nogold" or (mode == "train" and rng.random() < 0.15):
+        elif mode == "nogold":
             ctx, answer, flag = w, rag.REFUSAL, False
+        elif mode == "train" and rng.random() < REFUSE:
+            ctx, answer, flag = fr, rag.REFUSAL, False
         else:
             ctx, flag = [g] + w[:K - 1], True
             rng.shuffle(ctx)

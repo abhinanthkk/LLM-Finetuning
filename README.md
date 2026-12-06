@@ -105,6 +105,31 @@ there was little new to ask) and retrained with the v7 settings. Diagrams rose t
 from 34% to 20%, and the overall scores are level with v7 (judge 2.81 / 2.91 / 2.72 against 2.87 / 2.87 / 2.81), within
 judge noise. v7 remains the final model; see `outputs_v8/comparison.md`.
 
+## Update: fewer refusals, reranked retriever, v10 (final model)
+
+v9 refused too often: on the unseen test set it refused 13 questions whose right chunk was in the prompt. v10 keeps the
+retrieval design but trains with 5% refusal rows instead of 15% (197 of 4,011), and each refusal row now shows chunks from a
+different document than the right one. Retrieval also got a cross-encoder reranker (BAAI/bge-reranker-base over the top 10
+hybrid candidates; 0.7 x reranker + 0.3 x hybrid): the right chunk is in the top 2 for 86.6% of test questions (was 82.6%),
+misses 109 -> 84. 1,500 steps, 15,753 s, best val loss 0.094. Results on the same 628 test questions (judge >= 4 of 5):
+
+| | v9, hybrid retriever | v10, hybrid retriever | v10, reranked retriever |
+|---|---|---|---|
+| All | 82% | 86% | **88%** |
+| Text (379) | 80% | 83% | 87% |
+| Diagram / photo / table | 86 / 91 / 74% | 89 / 91 / 88% | 89 / 91 / 89% |
+| Unseen test set (268) | 81% | 89% | 91% |
+| Right chunk retrieved | 92% | 95% | 94% |
+| Right chunk missed | 31% | 43% | 51% |
+| Wrong refusals (right chunk present) | 18 | 2 | 0 |
+| Refusals on the 150 no-answer questions | 69% | 50% | not run |
+
+- The trade-off: fewer refusals when the answer is not in the excerpts (69% -> 50% of no-answer questions); the base model refuses 8%.
+- The base model given the same excerpts scores about 83%, so retrieval is still most of the gain over the no-excerpt v7 (about 30%);
+  v10 is 3 to 5 points above it. One seed, one small judge (noise about 0.2 points of the mean); the differences between v9 and
+  v10 are larger than that but have no confidence intervals.
+- `python scripts/app.py --rag` now uses v10 and the reranker.
+
 ## Update: retrieval (RAG) + refusal training, v9
 
 The project is now fine-tuning **plus retrieval**. `scripts/rag.py` finds the top-2 guidance chunks (hybrid: bge-small
