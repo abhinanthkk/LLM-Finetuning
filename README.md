@@ -63,7 +63,7 @@ adapter is attached to the release `v2-adapter`.
 - **151 new hand-written questions** (1,273 in total, 5,683 rows); 32 are held out as a third test set `test_new`
   (31 distinct questions, 136 rows) that no earlier model saw. Train 3,926, validation 1,132, test 489 + 136.
 - **v6** (`outputs_v6/`, same settings as v5, trained on the larger set: 2,455 steps, about 2.5 h of training on the 4 GB GPU (the log shows 11 h wall clock because the machine was suspended for a while),
-  validation loss 0.024). Adapter weights are not in git; they are attached to the GitHub release `v6-adapter`.
+  validation loss 0.024). Adapter weights are not in git; the older releases (v2, v6, v7, v9) were removed from GitHub and only the final adapter (`v10-adapter`) is attached.
 
 | Fine-tuned answers, judge 1-5 (gemini-3.5-flash-lite) | v5 | v6 |
 |---|---|---|
@@ -97,7 +97,7 @@ stays unweighted). Same data and settings as v6; 2,455 steps, 2.9 h, validation 
 The unseen-fact gain is not judge drift (the base model scored 2.41 and 2.40 in the two runs). Number recall on seen
 facts did not change (0.32 to 0.34) and is still low (about 0.3 seen, 0.1 on new questions): the model remains an
 assistant whose numbers must be checked against the PDF. `outputs_v7/comparison.md` has the numbers; the app now
-loads `outputs_v7/adapter`; the adapter is attached to the release `v7-adapter`.
+loads `outputs_v7/adapter`; the v7 adapter is no longer published (only `v10-adapter` is on GitHub); retrain with the commands below to rebuild it.
 
 **v8 (not adopted).** Weakest section on v7 was diagrams (23% judged correct, tables 47%). I wrote 31 more diagram and
 photo pairs (second angles on the figure descriptions; the descriptions were already queried sentence by sentence, so
