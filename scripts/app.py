@@ -30,6 +30,7 @@ def same_subject(user_q, known_q):
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--rag", action="store_true", help="give both models the top-2 retrieved guidance excerpts (uses the v10 adapter and the reranked retriever)")
+ap.add_argument("--closed-book-base", action="store_true", help="with --rag: the base pane answers WITHOUT the excerpts (plain base model vs the full retrieval system)")
 ap.add_argument("--adapter", default=None, help="default: outputs_v10/adapter with --rag, else outputs_v7/adapter")
 ap.add_argument("--share", action="store_true", help="also create a public gradio.live link")
 args = ap.parse_args()
@@ -65,7 +66,7 @@ def generate(question, adapter_on):
     """Greedy answer to one question, from the fine-tuned model (adapter on) or the base model (adapter off).
     An answer that hits the 1024-token limit without finishing gets a trailing "…"."""
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
-    if args.rag:
+    if args.rag and (adapter_on or not args.closed_book_base):
         import rag
         msgs = rag.prompt(question, rag.retrieve([question], rerank=True)[0])
     enc = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt", return_dict=True).to("cuda")
@@ -121,8 +122,8 @@ def pane(title, who, answer, cls=""):
 def page(basel=None, tuned=None, score=""):
     """Both answer panels side by side, then the scorecard HTML."""
     return ("<div class='panes'>"
-            + pane("Base model", "Qwen2.5-1.5B-Instruct, adapter off", basel)
-            + pane("Fine-tuned model", "Same weights with the OGMP LoRA adapter", tuned, "pane--tuned")
+            + pane("Base model", "Qwen2.5-1.5B-Instruct, adapter off" + (", no excerpts" if args.rag and args.closed_book_base else ""), basel)
+            + pane("Fine-tuned model", "Same weights with the OGMP LoRA adapter" + (" + retrieved excerpts" if args.rag else ""), tuned, "pane--tuned")
             + "</div>" + score)
 
 
