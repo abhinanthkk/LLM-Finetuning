@@ -1,158 +1,132 @@
-# OGMP methane QA: fine-tuning a small LLM on oil and gas guidance
+# OGMP Methane QA
 
-A domain question-answering assistant for oil and gas engineers, made by fine-tuning **Qwen2.5-1.5B-Instruct** with
-**QLoRA** on the OGMP (Oil & Gas Methane Partnership) technical guidance documents. Fine-tuning only, no retrieval:
-the model answers from what it learned.
+A local question-answering assistant for oil-and-gas methane guidance. The project fine-tunes **Qwen2.5-1.5B-Instruct** with **QLoRA** on checked OGMP question-and-answer examples. The shipped adapter is **v7**.
 
-## Final model
+## Quick start
 
-**v7 is the shipped model** (`outputs_v7/adapter`): closed-book QLoRA on the long answers. On the 628 test questions it
-is judged correct (score >= 4 of 5) on **29%** (seen 31%, unseen 29%, new 25%). No retriever or excerpt is used at
-inference.
+### Requirements
 
-Run it with `python scripts/app.py` and open http://127.0.0.1:7860. The adapter weights are attached to the release
-[`v7-adapter`](https://github.com/abhinanthkk/LLM-Finetuning/releases/tag/v7-adapter); unzip them into `outputs_v7/adapter/`.
-Retraining takes about 2.9 h on the 4 GB GPU (`scripts/train.py`, see the pipeline below).
+- Python 3.14
+- NVIDIA GPU with CUDA and at least 4 GB of VRAM (tested on an RTX 2050)
+- The Qwen base model and sentence-embedding model are downloaded from Hugging Face when first needed
 
-## Status
+### Install and run
 
-The current prepared corpus contains **269 chunks**, **1,304 canonical QA pairs**, and **4,490 alternate question wordings**. The active v7 training split is in `data/qa/long/`:
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
 
-| File | Rows | Purpose |
+Download [`v7-adapter.zip`](https://github.com/abhinanthkk/LLM-Finetuning/releases/tag/v7-adapter) and extract it into the repository:
+
+```bash
+unzip v7-adapter.zip -d outputs_v7
+.venv/bin/python scripts/app.py
+```
+
+Open **http://127.0.0.1:7860**. The app shows an answer from the base model and an answer with the OGMP adapter, side by side. When a question matches a checked question in the dataset, it also displays reference-based metrics. The scorecard is a diagnostic aid; it does not certify that an answer is correct.
+
+## System flow
+
+```text
+OGMP guidance PDFs
+        ↓
+Extract and prepare text, tables, figures, and descriptions
+        ↓
+Build evidence-checked QA pairs → paraphrases → long answers → fact-safe splits
+        ↓
+QLoRA fine-tuning → v7 adapter
+        ↓
+Local Gradio app and held-out evaluation
+```
+
+## Evaluation results
+
+The v7 adapter was evaluated on **628 question rows** with an LLM judge. “Judged correct” means a score of **4 or 5 out of 5**.
+
+| Test split | Rows | Base questions | Judged correct | Mean judge score |
+|---|---:|---:|---:|---:|
+| Seen facts | 221 | 52 | 68/221 (**31%**) | 2.87/5 |
+| Unseen facts | 268 | 67 | 79/268 (**29%**) | 2.87/5 |
+| New questions | 139 | 31 | 35/139 (**25%**) | 2.82/5 |
+| **Total** | **628** | **150** | **182/628 (29%)** | — |
+
+Reference-based scores for the adapted model:
+
+| Test split | BLEU (0–100) | ROUGE-L F1 (0–1) | Semantic relevance (0–1) |
+|---|---:|---:|---:|
+| Seen | 21.682 | 0.350 | 0.865 |
+| Unseen | 14.824 | 0.279 | 0.854 |
+| New | 7.524 | 0.207 | 0.821 |
+
+BLEU and ROUGE-L measure text overlap; semantic relevance measures similarity to the reference. These are not direct correctness scores. The judge and test set are limited, and alternate phrasings can share the same underlying fact. Treat the results as an estimate. Verify technical claims and especially numbers against the official guidance.
+
+## Data
+
+The prepared corpus contains **269 text chunks**, **1,304 canonical QA pairs**, and **4,490 alternate question wordings**. The active v7 training data is in `data/qa/long/`:
+
+| File | Rows | Use |
 |---|---:|---|
-| `train.jsonl` | 4,011 | Training questions and answers |
-| `val.jsonl` | 1,155 | Held-out phrasings of training facts; used for early stopping |
-| `test_seen.jsonl` | 221 (52 base questions) | Different phrasings of facts that training did see |
-| `test_unseen.jsonl` | 268 (67 base questions) | Facts withheld from training |
-| `test_new.jsonl` | 139 (31 base questions) | Later-added questions held out from training |
-| `test.jsonl` | 489 | Combined seen and unseen split; does not include `test_new` |
+| `train.jsonl` | 4,011 | Adapter training examples |
+| `val.jsonl` | 1,155 | Checkpoint selection and early stopping |
+| `test_seen.jsonl` | 221 | Different phrasings of facts present in training |
+| `test_unseen.jsonl` | 268 | Facts held out from training |
+| `test_new.jsonl` | 139 | Later-added questions held out from training |
+| `test.jsonl` | 489 | Combined seen and unseen test rows |
 
-The active long answers are 50–99 words (about 65 words on average). The root-level `data/qa/*.jsonl` files are short-answer versions of an earlier split and are retained for comparison; v7 trains from `data/qa/long/`.
+`data/qa/qa_raw.jsonl` stores canonical questions, answers, and source evidence. `paraphrases.jsonl` stores alternate wordings; `long_answers.json` stores expanded reference answers. The root-level `data/qa/*.jsonl` files contain the short-answer split.
 
-The v7 adapter is judged correct (score ≥4/5) on **182 of 628 test rows (29%)**: seen 68/221 (31%), unseen 79/268 (29%), and new 35/139 (25%). These are row-level results from one small LLM judge; multiple phrasings can refer to the same underlying fact, so the rows are not all independent. Treat the results as an estimate, not a safety certification.
+## How the training example is built
 
-Limits: there are only 1,304 canonical QA pairs; paraphrases add wording variety but not new facts. The model can produce fluent invented answers, especially for facts or numbers it did not learn. Always verify operational values against the OGMP source guidance.
+1. `scripts/extract.py` reads the guidance PDFs and creates readable Markdown plus `data/chunks.jsonl`.
+2. `scripts/figures.py`, `scripts/save_descriptions.py`, and `scripts/add_figures.py` create text descriptions for figures and add them to the source chunks.
+3. `scripts/make_qa.py` creates table and prose QA pairs with evidence checks. `scripts/claude_batch.py` supports adding human-written pairs.
+4. `scripts/paraphrase.py` creates alternate question wording. `scripts/expand_answers.py` expands answers using their source chunks.
+5. `scripts/split_final.py` writes fact-aware training, validation, and test files.
+6. `scripts/train.py` trains the adapter. `scripts/eval.py` and the evaluation utilities measure the results.
 
-## Update: leak fix, new questions, v6
+**Gold table correction:** `data/gold/tables.json` contains the hand-verified version of TGD2 Table 2.3. `extract.py` uses it because merged table cells can otherwise be misread.
 
-- **Leak fix.** 16 of 67 unseen-fact test pairs had at least half of their source sentence copied into training answers
-  (the long answers were written from whole chunks). Held-out sentences are now removed from the chunk before answers
-  are expanded; overlap is down to 1 of 98. The split is frozen in `data/qa/split_frozen.json`.
-- **151 new hand-written questions** (1,273 in total, 5,683 rows); 32 are held out as a third test set `test_new`
-  (31 distinct questions, 136 rows) that no earlier model saw. Train 3,926, validation 1,132, test 489 + 136.
-- **v6** (same settings as v5, trained on the larger set: 2,455 steps, about 2.5 h of training on the 4 GB GPU (the log shows 11 h wall clock because the machine was suspended for a while),
-  validation loss 0.024). Adapter weights are not in git; the shipped adapter is attached to the release `v7-adapter`.
+## Training method
 
-| Fine-tuned answers, judge 1-5 (gemini-3.5-flash-lite) | v5 | v6 |
-|---|---|---|
-| seen facts (52 questions) | 2.69 | 2.80 |
-| unseen facts (67) | 2.50 | 2.46 |
-| new questions (31) | 2.38 | 2.77 |
+QLoRA keeps the Qwen base weights frozen and learns a small LoRA adapter on selected attention and MLP layers. The base weights are loaded in 4-bit NF4 format to reduce GPU memory use; computation uses bfloat16. Training applies loss to answer tokens, not the prompt, and the v7 run gives digit-containing tokens three times the usual loss weight.
 
-On the old test sets v6 equals v5 within noise (the judge scored the unchanged base model 1.98 in one run and 2.21 in
-another, so differences under 0.2 mean nothing). On the new questions v6 is better (judge +0.39, term recall 0.26 to
-0.34), but there are only 31 of them and number recall did not improve. Details are in the v6 report.
-`rescore.md` (confidence intervals by question). A manual check of 30 answers found 20% correct, 27% partly correct and
-53% wrong (wrong numbers, invented content, wrong figure descriptions): the model is a fluent domain assistant, not a
-reliable source of numbers. Always check against the PDF.
+The final run completed 2,455 training steps, reached a best validation loss of 0.025, and took about 2.9 hours on an RTX 2050 with a peak of about 2.98 GiB of GPU memory.
 
-`train.py` now computes the answer loss in chunks with checkpointing (peak GPU 1.86 GiB instead of about 2.9) and sets
-the memory allocator option itself. The app matches a question to a reference when similarity is 0.88 or more and the
-subject words agree.
-
-### v7 (final): number tokens weighted in the loss (v8 tried: see below)
-
-`train.py --num-weight 3` counts every token that contains a digit three times in the training loss (validation loss
-stays unweighted). Same data and settings as v6; 2,455 steps, 2.9 h, validation loss 0.025.
-
-| Fine-tuned answers, judge 1-5 | v5 | v6 | v7 |
-|---|---|---|---|
-| seen facts (52 questions) | 2.69 | 2.80 | 2.87 |
-| unseen facts (67) | 2.50 | 2.46 | 2.87 |
-| new questions (31) | 2.38 | 2.77 | 2.82 |
-| judged correct (4-5), seen / unseen / new | 60 / 50 / 16 | 50 / 41 / 24 | 68 / 79 / 35 |
-
-The unseen-fact gain is not judge drift (the base model scored 2.41 and 2.40 in the two runs). Number recall on seen
-facts did not change (0.32 to 0.34) and is still low (about 0.3 seen, 0.1 on new questions): the model remains an
-assistant whose numbers must be checked against the PDF. `outputs_v7/comparison.md` has the numbers; the app loads
-`outputs_v7/adapter` by default; the weights are attached to the release `v7-adapter`.
-
-**v8 (not adopted).** Weakest section on v7 was diagrams (23% judged correct, tables 47%). I wrote 31 more diagram and
-photo pairs (second angles on the figure descriptions; the descriptions were already queried sentence by sentence, so
-there was little new to ask) and retrained with the v7 settings. Diagrams rose to 34% judged correct but photos fell
-from 34% to 20%, and the overall scores are level with v7 (judge 2.81 / 2.91 / 2.72 against 2.87 / 2.87 / 2.81), within
-judge noise. v7 remains the final model.
-
-## Setup
+To train again with the v7 settings:
 
 ```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/train.py --data data/qa/long --out outputs_v7 --num-weight 3
 ```
 
-Install the Tesseract OCR program (`sudo apt install tesseract-ocr`). Download the 10 OGMP technical guidance PDFs (TGD1 to TGD9 and Appendix A) from the CCAC OGMP page into `OGMP docs/`.
-QA generation with Gemini needs `GEMINI_API_KEY=...` in a `.env` file (git-ignored); the generated pairs are
-already in `data/qa/`, so this step is optional.
+The adapter, training log, and loss plot are written under `outputs_v7/`. Back up the current adapter before retraining if you need to keep it. The script’s default numeric-token weight is 1; include `--num-weight 3` to reproduce the v7 weighting.
 
-## Pipeline
+## Important files
 
-| Stage | Script | Output |
-|---|---|---|
-| 1 | `scripts/extract.py` | `data/chunks.jsonl`, `data/extracted/*.md`: text, footnotes and tables as clean sections (Docling) |
-| 1 | `scripts/figures.py` | `data/figures/*.png`, `figures.json`: every captioned figure cropped, with its real text |
-| 1 | `scripts/save_descriptions.py FILE` | `data/figures/descriptions.json`: hand-written descriptions, each number checked against the figure |
-| 1 | `scripts/add_figures.py` | appends one chunk per described figure to `data/chunks.jsonl` |
-| 2 | `scripts/make_qa.py` | `data/qa/qa_raw.jsonl`: evidence-checked QA pairs (table templates, an LLM, or written in chat via `claude_batch.py`); to be regenerated |
-| 2 | `scripts/paraphrase.py` | `data/qa/paraphrases.jsonl`: question rewordings (Qwen3-1.7B) |
-| 2 | `scripts/expand_answers.py MODEL` | `data/qa/long_answers.json`: 50 to 100 word answers from the chunk |
-| 2 | `scripts/split_final.py` (`--long` for the long answers) | `data/qa/`: train, validation, seen-fact test, unseen-fact test |
-| 3 | `scripts/train.py` | `outputs_v7/adapter`, `train_log.jsonl`, `loss_curves.png` (about 2.9 h with `--data data/qa/long --out outputs_v7 --num-weight 3`) |
-| 4 | `scripts/eval.py --adapter outputs_v7/adapter --test data/qa/test_seen.jsonl --out outputs_v7 --tag _seen` (and `_unseen`), `OUTD=outputs_v7 scripts/judge_saved.py MODEL`, `OUTD=outputs_v7 DATA=data/qa/long scripts/error_analysis.py` | metrics, answers CSV, report, LLM judge scores, error analysis |
-| 5 | `scripts/app.py` | Gradio app at http://127.0.0.1:7860 |
+| Path | Responsibility |
+|---|---|
+| `scripts/app.py` | Loads the base model and adapter; runs the local web app and scorecard |
+| `scripts/train.py` | QLoRA fine-tuning and checkpoint selection |
+| `scripts/eval.py` | Generates test answers and calculates evaluation metrics |
+| `scripts/judge_saved.py` | Applies the 1–5 answer rubric to saved evaluation answers |
+| `scripts/error_analysis.py`, `scripts/rescore.py` | Analyze and re-score evaluation outputs |
+| `scripts/split_qa.py` | Shared system prompt and QA row helpers |
+| `scripts/ui/` | App styles: layout, colors, and components |
+| `data/chunks.jsonl` | Source text and figure-description chunks |
+| `data/qa/long/` | Active v7 training, validation, and test examples |
+| `outputs_v7/` | Evaluation and comparison summaries |
+| `requirements.txt` | Pinned Python dependencies |
 
-`split_qa.py` holds the shared system prompt and fact grouping used by stages 2 and later. `train.py` takes `--data data/qa/long --out outputs_v7`; `eval.py` takes the adapter, test file and output folder as shown above.
+## Rebuilding the source data
 
-The main pipeline scripts include checks on generated content, including evidence and numeric-value validation during QA creation and answer expansion.
+Source PDFs are not included. To rerun extraction, place the 10 OGMP PDFs (TGD1–TGD9 and Appendix A) in `OGMP docs/`. Install Tesseract OCR for figure-text processing. The app can run from the prepared data and adapter without the source PDFs.
 
-## How the PDFs are processed
+Generating QA pairs or expanded answers uses a Gemini-compatible API and requires `GEMINI_API_KEY` in a local `.env` file. Do not commit API keys. The prepared QA data is already included, so API access is not needed to run the app.
 
-- **Text, footnotes, tables (`extract.py`)**: Docling reads each PDF in reading order. Tables come from its cell grid:
-  two-row headers are merged, and every row becomes one sentence (`Table 2.3: ...: Component: Valve; ...: 4.9.`);
-  a row of identical cells is a section heading, empty label cells inherit from above, empty number cells never do.
-  Footnotes are kept. Every table number is checked to exist in its PDF. Table 2.3 (merged service cells that Docling
-  cuts apart) is replaced by a hand-verified copy in `data/gold/tables.json`. During dataset validation, a separate
-  cross-extraction check compared Docling output with PyMuPDF and verified 111 of 111 rows for numbers and labels.
-- **Page header**: found as the words most pages begin with, removed everywhere (also where Docling glued it to a
-  heading) and kept once per document. The "Page N of M" footer is dropped. The Docling conversion is cached in
-  `data/docling_cache/` (git-ignored).
-- **Diagrams and photos (`figures.py`, `save_descriptions.py`, `add_figures.py`)**: 41 captioned figures and exhibits
-  plus 5 extras listed in `data/figures/extra_figures.json` (3 plain-captioned figures, 2 equations stored as pictures)
-  are cropped to images and described in text. The descriptions were written from the images and each number in one
-  must appear in the figure's caption, real text or OCR text (Tesseract). A local vision model (Qwen2.5-VL-3B) was
-  tested first and rejected: it made confident technical errors that no automatic check caught.
-- **Chunks**: text is grouped by heading, small sections merged (< 120 tokens), big ones split (> 500 tokens), counted
-  with the Qwen tokenizer; the introduction repeated in every document is kept once. Result: 269 chunks (223 text,
-  46 figures and equations).
+## Evaluation summaries
 
-## The app
-
-```bash
-cd scripts && ../.venv/bin/python app.py
-```
-
-The adapter is not in git: download `v7-adapter.zip` from the release and unzip it so that
-`outputs_v7/adapter/adapter_model.safetensors` exists.
-
-Then open http://127.0.0.1:7860. Ask a question: the fine-tuned answer appears first, then the base answer, side by
-side. If the question matches one in the checked dataset (embedding similarity of 0.85 or more), that pair's answer
-from the PDF is the reference, and a scorecard shows BLEU, ROUGE-L, relevance, grounding and answer length for each
-model, the better score of each row highlighted. Otherwise the app says there is no reference and shows only
-grounding (closeness to the OGMP text, not correctness). Answers that hit the 1,024-token limit are labelled as cut off,
-and a failed generation shows an error message. The page style is in `scripts/ui/` (`tokens.css`, `base.css`, `app.css`).
-
-## Training setup
-
-4-bit NF4 base with double quantisation, bf16 compute, LoRA r=16 / alpha=32 on all attention and MLP projections
-(18.5M trainable parameters, 1.2%), loss on answer tokens only, AdamW 2e-4 with cosine schedule, early stopping on
-validation loss. Sequence length 256.
-The final run (v7) completed all 2,455 steps (best validation loss 0.025, base model 2.786). Peak GPU memory 2.98 GiB,
-about 2.9 h on an RTX 2050, with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (without it the long answers ran out of memory). Sequence length 256.
+- `outputs_v7/comparison.md` — judged correctness and number-recall summary
+- `outputs_v7/eval_report_seen.md` — seen-split metrics
+- `outputs_v7/eval_report_unseen.md` — unseen-split metrics
+- `outputs_v7/eval_report_new.md` — new-question metrics
+- `outputs_v7/rescore.md` — re-scoring and uncertainty notes
