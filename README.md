@@ -126,7 +126,7 @@ This writes the per-split answer CSVs and reports plus `outputs_v7/error_analysi
 
 ## Rebuilding the source data
 
-Source PDFs are not included. To rerun extraction, place the 10 OGMP PDFs (TGD1–TGD9 and Appendix A) in `OGMP docs/`. Install Tesseract OCR for figure-text processing. The app can run from the prepared data and adapter without the source PDFs.
+The 10 original OGMP PDFs (TGD1–TGD9 and Appendix A) are included in `OGMP docs/` with source attribution. To rebuild the extracted data, run the extraction and figure-preparation steps above; Tesseract OCR is needed for figure-text processing. The source page is the [CCAC OGMP technical-guidance library](https://www.ccacoalition.org/content/oil-and-gas-methane-partnership-technical-guidance-documents).
 
 Generating QA pairs or expanded answers uses a Gemini-compatible API and requires `GEMINI_API_KEY` in a local `.env` file. Do not commit API keys. The prepared QA data is already included, so API access is not needed to run the app.
 

@@ -5,8 +5,7 @@
 __pycache__/
 *.pyc
 .hallmark/
-# source PDFs are third-party documents: download them into "OGMP docs/" (see README)
-OGMP docs/
+# Original CCAC source PDFs are included under OGMP docs/ with source attribution
 # LoRA weights (71 MB) are attached to the GitHub release instead: see README
 outputs_v2/adapter/adapter_model.safetensors
 outputs_v3/adapter/adapter_model.safetensors
@@ -28,8 +27,9 @@ outputs_v7/adapter/adapter_model.safetensors
 outputs_v8/adapter/adapter_model.safetensors
 outputs_v9/adapter/adapter_model.safetensors
 outputs_v10/adapter/adapter_model.safetensors
-# stray PDFs and the partial reranked v9 run are not part of the repo
+# Ignore personal/unrelated PDFs; retain the attributed source PDFs in OGMP docs/
 *.pdf
+!OGMP docs/*.pdf
 outputs_v9rr/
 # experiment artifacts: written summaries (*.md) stay, raw logs/answers/weights do not
 outputs_*/eval_answers*.csv
