@@ -31,3 +31,22 @@ outputs_v10/adapter/adapter_model.safetensors
 # stray PDFs and the partial reranked v9 run are not part of the repo
 *.pdf
 outputs_v9rr/
+# experiment artifacts: written summaries (*.md) stay, raw logs/answers/weights do not
+outputs_*/eval_answers*.csv
+outputs_*/eval_results_*.json
+outputs_*/judge_*.json
+outputs_*/train_log.jsonl
+outputs_*/loss_curves.png
+outputs_*/sample100.json
+outputs_*/closedbook_*.json
+outputs_*/adapter/
+# generated caches and intermediate data (regenerate with the scripts)
+data/qa/cache/
+data/qa/claude_batches/
+data/qa/rag/
+data/qa/rag5/
+data/figures/batches/
+data/qa/leaked_unseen.json
+data/qa/long_answers_v1.json
+data/qa/long_answers_v2.json
+*.log

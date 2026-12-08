@@ -4,6 +4,16 @@ A domain question-answering assistant for oil and gas engineers, made by fine-tu
 **QLoRA** on the OGMP (Oil & Gas Methane Partnership) technical guidance documents. Fine-tuning only, no retrieval:
 the model answers from what it learned.
 
+## Final model
+
+**v7 is the shipped model** (`outputs_v7/adapter`): closed-book QLoRA on the long answers, no retriever. On the 628
+test questions it is judged correct (score >= 4 of 5) on **29%** (seen 31%, unseen 29%, new 25%). The retrieval
+experiments (v9, v10) reach 88% but depend on the retriever; they are kept for comparison only.
+
+Run it with `python scripts/app.py` and open http://127.0.0.1:7860. The adapter weights are attached to the release
+[`v7-adapter`](https://github.com/abhinanthkk/LLM-Finetuning/releases/tag/v7-adapter); unzip them into `outputs_v7/adapter/`.
+Retraining takes about 2.9 h on the 4 GB GPU (`scripts/train.py`, see the pipeline below).
+
 ## Status
 
 Done: Docling extraction (269 chunks), a QA dataset of **5,026 rows** (text, tables, diagrams, photos, equations):
@@ -18,7 +28,7 @@ split 70/20/10 by `scripts/split_final.py` into `data/qa/` (short answers) and `
 | `test_unseen.jsonl` | 268 (67 distinct) | facts removed from training entirely |
 | `test.jsonl` | 489 (9.7%) | the two test sets together |
 
-**Final model: long answers (`outputs_v5/`).** Reference answers were only about 18 words, so the first model answered in
+**Answer format: long answers (`data/qa/long/`).** Reference answers were only about 18 words, so the first model answered in
 14 to 19 words. `scripts/expand_answers.py` rewrote all 1,122 answers as 50 to 93 words (mean 64) using only the source
 chunk (Gemini; every number must be in the chunk or the question; one answer was written by hand). The same split is
 written to `data/qa/long/` by `split_final.py --long`, and the model is trained on it: 2,210 steps, 157 min, validation
@@ -55,7 +65,7 @@ about the question. The model often gives plausible, invented answers to facts i
 The previous version, with its data and results, is kept at git tag `v2-final` (`git checkout v2-final`); its trained
 adapter is attached to the release `v2-adapter`.
 
-## Update: leak fix, new questions, v6 (final model)
+## Update: leak fix, new questions, v6
 
 - **Leak fix.** 16 of 67 unseen-fact test pairs had at least half of their source sentence copied into training answers
   (the long answers were written from whole chunks). Held-out sentences are now removed from the chunk before answers
@@ -63,7 +73,8 @@ adapter is attached to the release `v2-adapter`.
 - **151 new hand-written questions** (1,273 in total, 5,683 rows); 32 are held out as a third test set `test_new`
   (31 distinct questions, 136 rows) that no earlier model saw. Train 3,926, validation 1,132, test 489 + 136.
 - **v6** (`outputs_v6/`, same settings as v5, trained on the larger set: 2,455 steps, about 2.5 h of training on the 4 GB GPU (the log shows 11 h wall clock because the machine was suspended for a while),
-  validation loss 0.024). Adapter weights are not in git; the older releases (v2, v6, v7, v9) were removed from GitHub and only the final adapter (`v10-adapter`) is attached.
+  validation loss 0.024). Adapter weights are not in git; the shipped adapter is attached to the release `v7-adapter`,
+  and `v10-adapter` is the retrieval experiment.
 
 | Fine-tuned answers, judge 1-5 (gemini-3.5-flash-lite) | v5 | v6 |
 |---|---|---|
@@ -96,8 +107,8 @@ stays unweighted). Same data and settings as v6; 2,455 steps, 2.9 h, validation 
 
 The unseen-fact gain is not judge drift (the base model scored 2.41 and 2.40 in the two runs). Number recall on seen
 facts did not change (0.32 to 0.34) and is still low (about 0.3 seen, 0.1 on new questions): the model remains an
-assistant whose numbers must be checked against the PDF. `outputs_v7/comparison.md` has the numbers; the app now
-loads `outputs_v7/adapter`; the v7 adapter is no longer published (only `v10-adapter` is on GitHub); retrain with the commands below to rebuild it.
+assistant whose numbers must be checked against the PDF. `outputs_v7/comparison.md` has the numbers; the app loads
+`outputs_v7/adapter` by default; the weights are attached to the release `v7-adapter`.
 
 **v8 (not adopted).** Weakest section on v7 was diagrams (23% judged correct, tables 47%). I wrote 31 more diagram and
 photo pairs (second angles on the figure descriptions; the descriptions were already queried sentence by sentence, so
@@ -105,7 +116,7 @@ there was little new to ask) and retrained with the v7 settings. Diagrams rose t
 from 34% to 20%, and the overall scores are level with v7 (judge 2.81 / 2.91 / 2.72 against 2.87 / 2.87 / 2.81), within
 judge noise. v7 remains the final model; see `outputs_v8/comparison.md`.
 
-## Update: fewer refusals, reranked retriever, v10 (final model)
+## Update: fewer refusals, reranked retriever, v10 (retrieval experiment)
 
 v9 refused too often: on the unseen test set it refused 13 questions whose right chunk was in the prompt. v10 keeps the
 retrieval design but trains with 5% refusal rows instead of 15% (197 of 4,011), and each refusal row now shows chunks from a
@@ -211,8 +222,12 @@ alarms remain: yes/no questions answered "Only briefly ...").
 ## The app
 
 ```bash
-cd scripts && ../.venv/bin/python app.py
+cd scripts && ../.venv/bin/python app.py          # v7, closed-book (the shipped model)
+cd scripts && ../.venv/bin/python app.py --rag    # v10 + reranker (retrieval experiment)
 ```
+
+The adapter is not in git: download `v7-adapter.zip` from the release and unzip it so that
+`outputs_v7/adapter/adapter_model.safetensors` exists.
 
 Then open http://127.0.0.1:7860. Ask a question: the fine-tuned answer appears first, then the base answer, side by
 side. If the question matches one in the checked dataset (embedding similarity of 0.85 or more), that pair's answer
