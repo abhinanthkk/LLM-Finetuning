@@ -37,6 +37,7 @@ outputs_*/eval_results_*.json
 outputs_*/judge_*.json
 outputs_*/train_log.jsonl
 outputs_*/loss_curves.png
+!outputs_v7/loss_curves.png
 outputs_*/sample100.json
 outputs_*/closedbook_*.json
 outputs_*/adapter/

@@ -44,13 +44,13 @@ Local Gradio app and held-out evaluation
 
 The v7 adapter was evaluated on **628 held-out question rows**. These automatic metrics compare model answers with the project’s reference answers.
 
-| Test split | Rows | Base questions | BLEU (0–100) | ROUGE-L F1 (0–1) | Semantic relevance (0–1) | Number recall (0–1) |
-|---|---:|---:|---:|---:|---:|---:|
-| Seen facts | 221 | 52 | 21.682 | 0.350 | 0.865 | 0.318 |
-| Unseen facts | 268 | 67 | 14.824 | 0.279 | 0.854 | 0.287 |
-| New questions | 139 | 31 | 7.524 | 0.207 | 0.821 | 0.115 |
+| Test split | Rows | Base questions | BLEU (0–100) | ROUGE-L F1 (0–1) | Semantic relevance (0–1) |
+|---|---:|---:|---:|---:|---:|
+| Seen facts | 221 | 52 | 21.682 | 0.350 | 0.865 |
+| Unseen facts | 268 | 67 | 14.824 | 0.279 | 0.854 |
+| New questions | 139 | 31 | 7.524 | 0.207 | 0.821 |
 
-BLEU and ROUGE-L measure text overlap; semantic relevance measures similarity to the reference; number recall measures how often reference numbers are recalled. None is a direct guarantee of factual correctness. Alternate phrasings can share an underlying fact, and the test set is limited. Verify technical claims and especially numbers against the official guidance.
+BLEU and ROUGE-L measure text overlap; semantic relevance measures similarity to the reference. None is a direct guarantee of factual correctness. Alternate phrasings can share an underlying fact, and the test set is limited. Verify technical claims and especially numbers against the official guidance.
 
 ## Data
 
@@ -90,7 +90,22 @@ To train again with the v7 settings:
 .venv/bin/python scripts/train.py --data data/qa/long --out outputs_v7 --num-weight 3
 ```
 
-The adapter, training log, and loss plot are written under `outputs_v7/`. Back up the current adapter before retraining if you need to keep it. The script’s default numeric-token weight is 1; include `--num-weight 3` to reproduce the v7 weighting.
+The adapter, training log, and loss plot are written under `outputs_v7/`. The v7 training/validation curve is included as `outputs_v7/loss_curves.png`; the raw training log remains a local generated artifact. Back up the current adapter before retraining if you need to keep it. The script’s default numeric-token weight is 1; include `--num-weight 3` to reproduce the v7 weighting.
+
+## Reproduce evaluation and error analysis
+
+Generate base-versus-adapter metrics for all three test splits, then build the automatic error-analysis report:
+
+```bash
+for split in seen unseen new; do
+  .venv/bin/python scripts/eval.py \
+    --test "data/qa/long/test_${split}.jsonl" \
+    --out outputs_v7 --tag "_${split}"
+done
+.venv/bin/python scripts/error_analysis.py
+```
+
+This writes the per-split answer CSVs and reports plus `outputs_v7/error_analysis.md`. The error analysis groups results by question kind, checks reference-number recall, and lists low-overlap examples for manual review; it does not label answers as correct or incorrect.
 
 ## Important files
 
@@ -99,11 +114,14 @@ The adapter, training log, and loss plot are written under `outputs_v7/`. Back u
 | `scripts/app.py` | Loads the base model and adapter; runs the local web app and scorecard |
 | `scripts/train.py` | QLoRA fine-tuning and checkpoint selection |
 | `scripts/eval.py` | Generates test answers and calculates evaluation metrics |
+| `scripts/error_analysis.py` | Groups automatic metrics by question kind and finds low-overlap examples for review |
 | `scripts/split_qa.py` | Shared system prompt and QA row helpers |
 | `scripts/ui/` | App styles: layout, colors, and components |
 | `data/chunks.jsonl` | Source text and figure-description chunks |
 | `data/qa/long/` | Active v7 training, validation, and test examples |
 | `outputs_v7/eval_report_*.md` | Automatic evaluation summaries by test split |
+| `outputs_v7/error_analysis.md` | Reference-based error analysis with examples for review |
+| `outputs_v7/loss_curves.png` | Training and validation loss across the v7 run |
 | `requirements.txt` | Pinned Python dependencies |
 
 ## Rebuilding the source data
@@ -117,3 +135,5 @@ Generating QA pairs or expanded answers uses a Gemini-compatible API and require
 - `outputs_v7/eval_report_seen.md` — seen-split metrics
 - `outputs_v7/eval_report_unseen.md` — unseen-split metrics
 - `outputs_v7/eval_report_new.md` — new-question metrics
+- `outputs_v7/error_analysis.md` — automatic analysis by question kind, number recall, and low-overlap examples
+- `outputs_v7/loss_curves.png` — final training and validation loss curves
