@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 load_dotenv(ROOT / ".env")
 import eval as ev
 model = sys.argv[1]
-OUTD = os.environ.get("OUTD", "outputs_v3")
+OUTD = os.environ.get("OUTD", "outputs_v7")
 JT = os.environ.get("JTAG", "")
 for tag in sys.argv[2:] or ("seen", "unseen"):
     rows = list(csv.DictReader(open(ROOT / f"{OUTD}/eval_answers_{tag}.csv", encoding="utf-8")))

@@ -1,7 +1,7 @@
 """Re-scores saved answers of any run on the same footing: fact match against the SHORT reference answer (numbers and
 key terms, no judge, independent of answer length), the LLM judge if available, and the consistency of answers across
 rewordings of one question; confidence intervals resample distinct questions, not rows.
-Usage: rescore.py OUTDIR DATADIR   e.g. rescore.py outputs_v5 data/qa/long"""
+Usage: rescore.py OUTDIR DATADIR   e.g. rescore.py outputs_v7 data/qa/long"""
 import csv, json, re, sys
 from pathlib import Path
 import numpy as np

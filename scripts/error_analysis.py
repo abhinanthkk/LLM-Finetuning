@@ -4,7 +4,7 @@ import numpy as np
 from pathlib import Path
 import os
 R = Path(__file__).resolve().parent.parent
-OUTD, DATA = os.environ.get("OUTD", "outputs_v3"), os.environ.get("DATA", "data/qa")
+OUTD, DATA = os.environ.get("OUTD", "outputs_v7"), os.environ.get("DATA", "data/qa/long")
 kind = {}
 for s in ("test_seen", "test_unseen"):
     for l in open(R / f"{DATA}/{s}.jsonl", encoding="utf-8"):

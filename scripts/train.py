@@ -1,5 +1,5 @@
-"""Fine-tunes Qwen2.5-1.5B-Instruct with QLoRA on data/qa_v2 and saves the best LoRA adapter, the training log
-and the loss curves in outputs_v2/."""
+"""Fine-tunes Qwen2.5-1.5B-Instruct with QLoRA on the long-answer QA split and saves the best LoRA adapter,
+training log and loss curves (default output: outputs_v7/)."""
 import argparse
 import json
 import math
@@ -18,10 +18,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
-OUT = ROOT / "outputs_v2"
+OUT = ROOT / "outputs_v7"
 
 
-def load(split, tok, max_len, data_dir=ROOT / "data/qa_v2"):
+def load(split, tok, max_len, data_dir=ROOT / "data/qa/long"):
     """Token ids plus labels: -100 on the prompt (system + question), the answer tokens as targets."""
     rows = []
     for line in open(Path(data_dir) / f"{split}.jsonl", encoding="utf-8"):
@@ -126,8 +126,8 @@ def main():
     ap.add_argument("--max-steps", type=int, help="stop after N steps (quick check)")
     ap.add_argument("--num-weight", type=float, default=1.0, help="loss weight of tokens that contain a digit (1 = off)")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--data", default="data/qa_v2", help="folder with train.jsonl and val.jsonl")
-    ap.add_argument("--out", default="outputs_v2", help="folder for adapter, log and curves")
+    ap.add_argument("--data", default="data/qa/long", help="folder with train.jsonl and val.jsonl")
+    ap.add_argument("--out", default="outputs_v7", help="folder for adapter, log and curves")
     args = ap.parse_args()
 
     random.seed(args.seed)
