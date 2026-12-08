@@ -16,51 +16,22 @@ Retraining takes about 2.9 h on the 4 GB GPU (`scripts/train.py`, see the pipeli
 
 ## Status
 
-Done: Docling extraction (269 chunks), a QA dataset of **5,026 rows** (text, tables, diagrams, photos, equations):
-1,122 distinct question/answer pairs (written in chat, each checked against its source chunk) plus 3,904 rewordings,
-split 70/20/10 by `scripts/split_final.py` into `data/qa/` (short answers) and `data/qa/long/` (50 to 93 word answers, same rows):
+The current prepared corpus contains **269 chunks**, **1,304 canonical QA pairs**, and **4,490 alternate question wordings**. The active v7 training split is in `data/qa/long/`:
 
-| File | Rows | Content |
-|---|---|---|
-| `train.jsonl` | 3,536 (70.4%) | questions with their rewordings |
-| `val.jsonl` | 1,001 (19.9%) | held-out rewordings of training questions (used for early stopping; measures recall) |
-| `test_seen.jsonl` | 221 (52 distinct) | new questions about facts that also appear in training |
-| `test_unseen.jsonl` | 268 (67 distinct) | facts removed from training entirely |
-| `test.jsonl` | 489 (9.7%) | the two test sets together |
+| File | Rows | Purpose |
+|---|---:|---|
+| `train.jsonl` | 4,011 | Training questions and answers |
+| `val.jsonl` | 1,155 | Held-out phrasings of training facts; used for early stopping |
+| `test_seen.jsonl` | 221 (52 base questions) | Different phrasings of facts that training did see |
+| `test_unseen.jsonl` | 268 (67 base questions) | Facts withheld from training |
+| `test_new.jsonl` | 139 (31 base questions) | Later-added questions held out from training |
+| `test.jsonl` | 489 | Combined seen and unseen split; does not include `test_new` |
 
-**Answer format: long answers (`data/qa/long/`).** Reference answers were only about 18 words, so the first model answered in
-14 to 19 words. `scripts/expand_answers.py` rewrote all 1,122 answers as 50 to 93 words (mean 64) using only the source
-chunk (Gemini; every number must be in the chunk or the question; one answer was written by hand). The same split is
-written to `data/qa/long/` by `split_final.py --long`, and the model is trained on it: 2,210 steps, 157 min, validation
-loss 2.79 to 0.021, 2.98 GiB peak GPU. Its answers average 63 words, 93% have 50 words or more, and none of the 489 test
-answers hit the 1,024-token limit.
+The active long answers are 50–99 words (about 65 words on average). The root-level `data/qa/*.jsonl` files are short-answer versions of an earlier split and are retained for comparison; v7 trains from `data/qa/long/`.
 
-| Fine-tuned vs base | Seen facts (221) | Unseen facts (268) |
-|---|---|---|
-| BLEU | 2.9 to 24.5 | 2.4 to 15.8 |
-| ROUGE-L | 0.153 to 0.361 | 0.150 to 0.278 |
-| Relevance | 0.806 to 0.855 | 0.822 to 0.852 |
-| LLM judge (1-5, gemini-3.5-flash-lite) | 1.98 to 2.69 | 2.15 to 2.50 |
-| Judged correct (4-5) | 12 to 60 of 221 | 25 to 50 of 268 |
-| Answer length (words) | 183 to 63 | 198 to 63 |
+The v7 adapter is judged correct (score ≥4/5) on **182 of 628 test rows (29%)**: seen 68/221 (31%), unseen 79/268 (29%), and new 35/139 (25%). These are row-level results from one small LLM judge; multiple phrasings can refer to the same underlying fact, so the rows are not all independent. Treat the results as an estimate, not a safety certification.
 
-BLEU and ROUGE-L are scored against the long references, so they cannot be compared with the short-answer runs. The judge
-score can: the short-answer model scored 2.57 / 2.55 (63 and 62 judged correct), so the longer answers
-cost no quality on seen facts and a little on unseen facts. Per-kind scores and error analysis are in the v5 report:
-text and diagram answers are best on seen facts, tables are the best kind on unseen
-facts (judge 3.23), and the model often copies a table-row answer in the right form with a wrong number (seen tables:
-ROUGE-L 0.57, 1 of 18 judged correct). Equation rows are too few (5) to score.
-
-Other runs, kept for comparison: v3 (short answers, 5 epochs; validation loss 2.94 to 0.023; judge 2.57 /
-2.55) and v4 (short answers plus the chunk text as plain-text training examples, 3 epochs at 1e-4, dropout
-0.1): it scored slightly lower on seen facts (ROUGE-L 0.290 vs 0.328) and the same on unseen facts, so reading the text
-did not help. An earlier run that validated on unseen facts overfitted, which is why validation now uses rewordings
-and generalization is measured on the two test sets.
-
-Limits: only 1,122 distinct questions (rewordings come from a 1.7B model and are shallow), the test sets hold 52 and
-67 distinct questions so error bars are wide, and the longer answers add detail that is true to the chunk but not always
-about the question. The model often gives plausible, invented answers to facts it has not seen. A second judge
-(gemini-3.5-flash) on the short-answer seen set was stricter (1.43 to 2.11) but ranked the models the same way.
+Limits: there are only 1,304 canonical QA pairs; paraphrases add wording variety but not new facts. The model can produce fluent invented answers, especially for facts or numbers it did not learn. Always verify operational values against the OGMP source guidance.
 
 ## Update: leak fix, new questions, v6
 
