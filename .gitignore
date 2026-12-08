@@ -43,8 +43,6 @@ outputs_*/adapter/
 # generated caches and intermediate data (regenerate with the scripts)
 data/qa/cache/
 data/qa/claude_batches/
-data/qa/rag/
-data/qa/rag5/
 data/figures/batches/
 data/qa/leaked_unseen.json
 data/qa/long_answers_v1.json

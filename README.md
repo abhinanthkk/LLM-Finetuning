@@ -6,9 +6,9 @@ the model answers from what it learned.
 
 ## Final model
 
-**v7 is the shipped model** (`outputs_v7/adapter`): closed-book QLoRA on the long answers, no retriever. On the 628
-test questions it is judged correct (score >= 4 of 5) on **29%** (seen 31%, unseen 29%, new 25%). The retrieval
-experiments (v9, v10) reach 88% but depend on the retriever; they are kept for comparison only.
+**v7 is the shipped model** (`outputs_v7/adapter`): closed-book QLoRA on the long answers. On the 628 test questions it
+is judged correct (score >= 4 of 5) on **29%** (seen 31%, unseen 29%, new 25%). No retriever or excerpt is used at
+inference.
 
 Run it with `python scripts/app.py` and open http://127.0.0.1:7860. The adapter weights are attached to the release
 [`v7-adapter`](https://github.com/abhinanthkk/LLM-Finetuning/releases/tag/v7-adapter); unzip them into `outputs_v7/adapter/`.
@@ -45,14 +45,14 @@ answers hit the 1,024-token limit.
 | Answer length (words) | 183 to 63 | 198 to 63 |
 
 BLEU and ROUGE-L are scored against the long references, so they cannot be compared with the short-answer runs. The judge
-score can: the short-answer model (`outputs_v3/`) scored 2.57 / 2.55 (63 and 62 judged correct), so the longer answers
-cost no quality on seen facts and a little on unseen facts. Per-kind scores and error analysis are in
-`outputs_v5/error_analysis.md`: text and diagram answers are best on seen facts, tables are the best kind on unseen
+score can: the short-answer model scored 2.57 / 2.55 (63 and 62 judged correct), so the longer answers
+cost no quality on seen facts and a little on unseen facts. Per-kind scores and error analysis are in the v5 report:
+text and diagram answers are best on seen facts, tables are the best kind on unseen
 facts (judge 3.23), and the model often copies a table-row answer in the right form with a wrong number (seen tables:
 ROUGE-L 0.57, 1 of 18 judged correct). Equation rows are too few (5) to score.
 
-Other runs, kept for comparison: `outputs_v3/` (short answers, 5 epochs; validation loss 2.94 to 0.023; judge 2.57 /
-2.55) and `outputs_v4/` (short answers plus the chunk text as plain-text training examples, 3 epochs at 1e-4, dropout
+Other runs, kept for comparison: v3 (short answers, 5 epochs; validation loss 2.94 to 0.023; judge 2.57 /
+2.55) and v4 (short answers plus the chunk text as plain-text training examples, 3 epochs at 1e-4, dropout
 0.1): it scored slightly lower on seen facts (ROUGE-L 0.290 vs 0.328) and the same on unseen facts, so reading the text
 did not help. An earlier run that validated on unseen facts overfitted, which is why validation now uses rewordings
 and generalization is measured on the two test sets.
@@ -72,9 +72,8 @@ adapter is attached to the release `v2-adapter`.
   are expanded; overlap is down to 1 of 98 (`scripts/leak_check.py`). The split is frozen in `data/qa/split_frozen.json`.
 - **151 new hand-written questions** (1,273 in total, 5,683 rows); 32 are held out as a third test set `test_new`
   (31 distinct questions, 136 rows) that no earlier model saw. Train 3,926, validation 1,132, test 489 + 136.
-- **v6** (`outputs_v6/`, same settings as v5, trained on the larger set: 2,455 steps, about 2.5 h of training on the 4 GB GPU (the log shows 11 h wall clock because the machine was suspended for a while),
-  validation loss 0.024). Adapter weights are not in git; the shipped adapter is attached to the release `v7-adapter`,
-  and `v10-adapter` is the retrieval experiment.
+- **v6** (same settings as v5, trained on the larger set: 2,455 steps, about 2.5 h of training on the 4 GB GPU (the log shows 11 h wall clock because the machine was suspended for a while),
+  validation loss 0.024). Adapter weights are not in git; the shipped adapter is attached to the release `v7-adapter`.
 
 | Fine-tuned answers, judge 1-5 (gemini-3.5-flash-lite) | v5 | v6 |
 |---|---|---|
@@ -84,7 +83,7 @@ adapter is attached to the release `v2-adapter`.
 
 On the old test sets v6 equals v5 within noise (the judge scored the unchanged base model 1.98 in one run and 2.21 in
 another, so differences under 0.2 mean nothing). On the new questions v6 is better (judge +0.39, term recall 0.26 to
-0.34), but there are only 31 of them and number recall did not improve. Details: `outputs_v6/comparison.md`,
+0.34), but there are only 31 of them and number recall did not improve. Details are in the v6 report.
 `rescore.md` (confidence intervals by question). A manual check of 30 answers found 20% correct, 27% partly correct and
 53% wrong (wrong numbers, invented content, wrong figure descriptions): the model is a fluent domain assistant, not a
 reliable source of numbers. Always check against the PDF.
@@ -114,55 +113,7 @@ assistant whose numbers must be checked against the PDF. `outputs_v7/comparison.
 photo pairs (second angles on the figure descriptions; the descriptions were already queried sentence by sentence, so
 there was little new to ask) and retrained with the v7 settings. Diagrams rose to 34% judged correct but photos fell
 from 34% to 20%, and the overall scores are level with v7 (judge 2.81 / 2.91 / 2.72 against 2.87 / 2.87 / 2.81), within
-judge noise. v7 remains the final model; see `outputs_v8/comparison.md`.
-
-## Update: fewer refusals, reranked retriever, v10 (retrieval experiment)
-
-v9 refused too often: on the unseen test set it refused 13 questions whose right chunk was in the prompt. v10 keeps the
-retrieval design but trains with 5% refusal rows instead of 15% (197 of 4,011), and each refusal row now shows chunks from a
-different document than the right one. Retrieval also got a cross-encoder reranker (BAAI/bge-reranker-base over the top 10
-hybrid candidates; 0.7 x reranker + 0.3 x hybrid): the right chunk is in the top 2 for 86.6% of test questions (was 82.6%),
-misses 109 -> 84. 1,500 steps, 15,753 s, best val loss 0.094. Results on the same 628 test questions (judge >= 4 of 5):
-
-| | v9, hybrid retriever | v10, hybrid retriever | v10, reranked retriever |
-|---|---|---|---|
-| All | 82% | 86% | **88%** |
-| Text (379) | 80% | 83% | 87% |
-| Diagram / photo / table | 86 / 91 / 74% | 89 / 91 / 88% | 89 / 91 / 89% |
-| Unseen test set (268) | 81% | 89% | 91% |
-| Right chunk retrieved | 92% | 95% | 94% |
-| Right chunk missed | 31% | 43% | 51% |
-| Wrong refusals (right chunk present) | 18 | 2 | 0 |
-| Refusals on the 150 no-answer questions | 69% | 50% | not run |
-
-- The trade-off: fewer refusals when the answer is not in the excerpts (69% -> 50% of no-answer questions); the base model refuses 8%.
-- The base model given the same excerpts scores about 83%, so retrieval is still most of the gain over the no-excerpt v7 (about 30%);
-  v10 is 3 to 5 points above it. One seed, one small judge (noise about 0.2 points of the mean); the differences between v9 and
-  v10 are larger than that but have no confidence intervals.
-- `python scripts/app.py --rag` now uses v10 and the reranker.
-
-## Update: retrieval (RAG) + refusal training, v9
-
-The project is now fine-tuning **plus retrieval**. `scripts/rag.py` finds the top-2 guidance chunks (hybrid: bge-small
-dense + 0.5 x TF-IDF; the right chunk is in the top 2 for 83% of test questions). v9 was trained on prompts that hold
-those excerpts (85% with the right chunk, 15% with only wrong chunks and a fixed refusal answer "The retrieved guidance
-excerpts do not contain the answer to this question."). 1,500 steps, 15,571 s, best val loss 0.132. Full table:
-`outputs_v9/comparison.md`.
-
-| Questions judged correct (score >= 4 of 5), same test questions | v7, no excerpts | Base + excerpts | v9 + excerpts |
-|---|---|---|---|
-| All (628) | ~30% | 82% | 82% |
-| Text (379) | ~27% | 83% | 80% |
-| Diagram / photo / table | 23 / 34 / 47% | 82 / 76 / 82% | 86 / 91 / 74% |
-
-- Text accuracy went from about 27% to about 80%, but **the gain comes from retrieval**: the base model given the same
-  excerpts scores the same. Fine-tuning on top does not raise overall accuracy (92% vs 91% when the right chunk is
-  retrieved, within noise; worse on tables, better on photos).
-- Fine-tuning adds the refusal: when the right chunk is removed, v9 refuses 103 of 150 (69%), the base model 12 (8%).
-  It refuses wrongly on 3% of questions whose right chunk was retrieved. When retrieval misses (17% of questions), v9
-  is correct on 31% and refuses on 65%.
-- Limits: the judge is one small model (noise about 0.2); no second seed; the retriever is the ceiling (a miss means no answer).
-- Run it: `python scripts/app.py --rag` (v9 adapter, shows answers from both models given the same excerpts; not smoke-tested in the browser).
+judge noise. v7 remains the final model.
 
 ## Setup
 
@@ -188,11 +139,11 @@ already in `data/qa/`, so this step is optional.
 | 2 | `scripts/paraphrase.py` | `data/qa/paraphrases.jsonl`: question rewordings (Qwen3-1.7B) |
 | 2 | `scripts/expand_answers.py MODEL` | `data/qa/long_answers.json`: 50 to 100 word answers from the chunk |
 | 2 | `scripts/split_final.py` (`--long` for the long answers) | `data/qa/`: train, validation, seen-fact test, unseen-fact test |
-| 3 | `scripts/train.py` | `outputs_v7/adapter`, `train_log.jsonl`, `loss_curves.png` (about 157 min with `--data data/qa/long --out outputs_v5 --max-len 288`) |
-| 4 | `scripts/eval.py --adapter outputs_v3/adapter --test data/qa/test_seen.jsonl --out outputs_v3 --tag _seen` (and `_unseen`), `OUTD=outputs_v5 scripts/judge_saved.py MODEL`, `OUTD=outputs_v5 DATA=data/qa/long scripts/error_analysis.py` | metrics, answers CSV, report, LLM judge scores, error analysis |
+| 3 | `scripts/train.py` | `outputs_v7/adapter`, `train_log.jsonl`, `loss_curves.png` (about 2.9 h with `--data data/qa/long --out outputs_v7 --num-weight 3`) |
+| 4 | `scripts/eval.py --adapter outputs_v7/adapter --test data/qa/test_seen.jsonl --out outputs_v7 --tag _seen` (and `_unseen`), `OUTD=outputs_v7 scripts/judge_saved.py MODEL`, `OUTD=outputs_v7 DATA=data/qa/long scripts/error_analysis.py` | metrics, answers CSV, report, LLM judge scores, error analysis |
 | 5 | `scripts/app.py` | Gradio app at http://127.0.0.1:7860 |
 
-`split_qa.py` holds the shared system prompt and fact grouping used by stages 2 and later. `train.py` takes `--data data/qa/long --out outputs_v5`; `eval.py` takes the adapter, test file and output folder as shown above.
+`split_qa.py` holds the shared system prompt and fact grouping used by stages 2 and later. `train.py` takes `--data data/qa/long --out outputs_v7`; `eval.py` takes the adapter, test file and output folder as shown above.
 
 Every function has a docstring and the key lines are commented. `extract.py`, `make_qa.py` and `paraphrase.py`
 test their own helpers on known cases each time they run, and `check_qa.py` audits every pair (a few known false
@@ -222,8 +173,7 @@ alarms remain: yes/no questions answered "Only briefly ...").
 ## The app
 
 ```bash
-cd scripts && ../.venv/bin/python app.py          # v7, closed-book (the shipped model)
-cd scripts && ../.venv/bin/python app.py --rag    # v10 + reranker (retrieval experiment)
+cd scripts && ../.venv/bin/python app.py
 ```
 
 The adapter is not in git: download `v7-adapter.zip` from the release and unzip it so that
@@ -241,5 +191,5 @@ and a failed generation shows an error message. The page style is in `scripts/ui
 4-bit NF4 base with double quantisation, bf16 compute, LoRA r=16 / alpha=32 on all attention and MLP projections
 (18.5M trainable parameters, 1.2%), loss on answer tokens only, AdamW 2e-4 with cosine schedule, early stopping on
 validation loss. Sequence length 256.
-The final run completed all 2,210 steps (best validation loss 0.021, base model 2.786). Peak GPU memory 2.98 GiB,
-157 minutes on an RTX 2050, with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (without it the long answers ran out of memory). Sequence length 288.
+The final run (v7) completed all 2,455 steps (best validation loss 0.025, base model 2.786). Peak GPU memory 2.98 GiB,
+about 2.9 h on an RTX 2050, with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (without it the long answers ran out of memory). Sequence length 256.
