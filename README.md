@@ -42,24 +42,15 @@ Local Gradio app and held-out evaluation
 
 ## Evaluation results
 
-The v7 adapter was evaluated on **628 question rows** with an LLM judge. “Judged correct” means a score of **4 or 5 out of 5**.
+The v7 adapter was evaluated on **628 held-out question rows**. These automatic metrics compare model answers with the project’s reference answers.
 
-| Test split | Rows | Base questions | Judged correct | Mean judge score |
-|---|---:|---:|---:|---:|
-| Seen facts | 221 | 52 | 68/221 (**31%**) | 2.87/5 |
-| Unseen facts | 268 | 67 | 79/268 (**29%**) | 2.87/5 |
-| New questions | 139 | 31 | 35/139 (**25%**) | 2.82/5 |
-| **Total** | **628** | **150** | **182/628 (29%)** | — |
+| Test split | Rows | Base questions | BLEU (0–100) | ROUGE-L F1 (0–1) | Semantic relevance (0–1) | Number recall (0–1) |
+|---|---:|---:|---:|---:|---:|---:|
+| Seen facts | 221 | 52 | 21.682 | 0.350 | 0.865 | 0.318 |
+| Unseen facts | 268 | 67 | 14.824 | 0.279 | 0.854 | 0.287 |
+| New questions | 139 | 31 | 7.524 | 0.207 | 0.821 | 0.115 |
 
-Reference-based scores for the adapted model:
-
-| Test split | BLEU (0–100) | ROUGE-L F1 (0–1) | Semantic relevance (0–1) |
-|---|---:|---:|---:|
-| Seen | 21.682 | 0.350 | 0.865 |
-| Unseen | 14.824 | 0.279 | 0.854 |
-| New | 7.524 | 0.207 | 0.821 |
-
-BLEU and ROUGE-L measure text overlap; semantic relevance measures similarity to the reference. These are not direct correctness scores. The judge and test set are limited, and alternate phrasings can share the same underlying fact. Treat the results as an estimate. Verify technical claims and especially numbers against the official guidance.
+BLEU and ROUGE-L measure text overlap; semantic relevance measures similarity to the reference; number recall measures how often reference numbers are recalled. None is a direct guarantee of factual correctness. Alternate phrasings can share an underlying fact, and the test set is limited. Verify technical claims and especially numbers against the official guidance.
 
 ## Data
 
@@ -108,13 +99,11 @@ The adapter, training log, and loss plot are written under `outputs_v7/`. Back u
 | `scripts/app.py` | Loads the base model and adapter; runs the local web app and scorecard |
 | `scripts/train.py` | QLoRA fine-tuning and checkpoint selection |
 | `scripts/eval.py` | Generates test answers and calculates evaluation metrics |
-| `scripts/judge_saved.py` | Applies the 1–5 answer rubric to saved evaluation answers |
-| `scripts/error_analysis.py`, `scripts/rescore.py` | Analyze and re-score evaluation outputs |
 | `scripts/split_qa.py` | Shared system prompt and QA row helpers |
 | `scripts/ui/` | App styles: layout, colors, and components |
 | `data/chunks.jsonl` | Source text and figure-description chunks |
 | `data/qa/long/` | Active v7 training, validation, and test examples |
-| `outputs_v7/` | Evaluation and comparison summaries |
+| `outputs_v7/eval_report_*.md` | Automatic evaluation summaries by test split |
 | `requirements.txt` | Pinned Python dependencies |
 
 ## Rebuilding the source data
@@ -125,8 +114,6 @@ Generating QA pairs or expanded answers uses a Gemini-compatible API and require
 
 ## Evaluation summaries
 
-- `outputs_v7/comparison.md` — judged correctness and number-recall summary
 - `outputs_v7/eval_report_seen.md` — seen-split metrics
 - `outputs_v7/eval_report_unseen.md` — unseen-split metrics
 - `outputs_v7/eval_report_new.md` — new-question metrics
-- `outputs_v7/rescore.md` — re-scoring and uncertainty notes
