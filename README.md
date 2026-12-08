@@ -62,14 +62,11 @@ Limits: only 1,122 distinct questions (rewordings come from a 1.7B model and are
 about the question. The model often gives plausible, invented answers to facts it has not seen. A second judge
 (gemini-3.5-flash) on the short-answer seen set was stricter (1.43 to 2.11) but ranked the models the same way.
 
-The previous version, with its data and results, is kept at git tag `v2-final` (`git checkout v2-final`); its trained
-adapter is attached to the release `v2-adapter`.
-
 ## Update: leak fix, new questions, v6
 
 - **Leak fix.** 16 of 67 unseen-fact test pairs had at least half of their source sentence copied into training answers
   (the long answers were written from whole chunks). Held-out sentences are now removed from the chunk before answers
-  are expanded; overlap is down to 1 of 98 (`scripts/leak_check.py`). The split is frozen in `data/qa/split_frozen.json`.
+  are expanded; overlap is down to 1 of 98. The split is frozen in `data/qa/split_frozen.json`.
 - **151 new hand-written questions** (1,273 in total, 5,683 rows); 32 are held out as a third test set `test_new`
   (31 distinct questions, 136 rows) that no earlier model saw. Train 3,926, validation 1,132, test 489 + 136.
 - **v6** (same settings as v5, trained on the larger set: 2,455 steps, about 2.5 h of training on the 4 GB GPU (the log shows 11 h wall clock because the machine was suspended for a while),
@@ -129,13 +126,11 @@ already in `data/qa/`, so this step is optional.
 
 | Stage | Script | Output |
 |---|---|---|
-| 0 | `scripts/smoke_test.py` | memory and speed check on a 4 GB GPU |
 | 1 | `scripts/extract.py` | `data/chunks.jsonl`, `data/extracted/*.md`: text, footnotes and tables as clean sections (Docling) |
 | 1 | `scripts/figures.py` | `data/figures/*.png`, `figures.json`: every captioned figure cropped, with its real text |
 | 1 | `scripts/save_descriptions.py FILE` | `data/figures/descriptions.json`: hand-written descriptions, each number checked against the figure |
 | 1 | `scripts/add_figures.py` | appends one chunk per described figure to `data/chunks.jsonl` |
 | 2 | `scripts/make_qa.py` | `data/qa/qa_raw.jsonl`: evidence-checked QA pairs (table templates, an LLM, or written in chat via `claude_batch.py`); to be regenerated |
-| 2 | `scripts/check_qa.py` | audit of every pair |
 | 2 | `scripts/paraphrase.py` | `data/qa/paraphrases.jsonl`: question rewordings (Qwen3-1.7B) |
 | 2 | `scripts/expand_answers.py MODEL` | `data/qa/long_answers.json`: 50 to 100 word answers from the chunk |
 | 2 | `scripts/split_final.py` (`--long` for the long answers) | `data/qa/`: train, validation, seen-fact test, unseen-fact test |
@@ -145,9 +140,7 @@ already in `data/qa/`, so this step is optional.
 
 `split_qa.py` holds the shared system prompt and fact grouping used by stages 2 and later. `train.py` takes `--data data/qa/long --out outputs_v7`; `eval.py` takes the adapter, test file and output folder as shown above.
 
-Every function has a docstring and the key lines are commented. `extract.py`, `make_qa.py` and `paraphrase.py`
-test their own helpers on known cases each time they run, and `check_qa.py` audits every pair (a few known false
-alarms remain: yes/no questions answered "Only briefly ...").
+The main pipeline scripts include checks on generated content, including evidence and numeric-value validation during QA creation and answer expansion.
 
 ## How the PDFs are processed
 
@@ -155,9 +148,8 @@ alarms remain: yes/no questions answered "Only briefly ...").
   two-row headers are merged, and every row becomes one sentence (`Table 2.3: ...: Component: Valve; ...: 4.9.`);
   a row of identical cells is a section heading, empty label cells inherit from above, empty number cells never do.
   Footnotes are kept. Every table number is checked to exist in its PDF. Table 2.3 (merged service cells that Docling
-  cuts apart) is replaced by a hand-verified copy in `data/gold/tables.json`. `scripts/check_tables.py` compares
-  Docling's tables with PyMuPDF's, and `--verify` checks every PDF table row against the chunks (numbers in order,
-  and the row's labels): 111 of 111 rows.
+  cuts apart) is replaced by a hand-verified copy in `data/gold/tables.json`. During dataset validation, a separate
+  cross-extraction check compared Docling output with PyMuPDF and verified 111 of 111 rows for numbers and labels.
 - **Page header**: found as the words most pages begin with, removed everywhere (also where Docling glued it to a
   heading) and kept once per document. The "Page N of M" footer is dropped. The Docling conversion is cached in
   `data/docling_cache/` (git-ignored).
