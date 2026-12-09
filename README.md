@@ -54,16 +54,16 @@ BLEU and ROUGE-L measure text overlap; semantic relevance measures similarity to
 
 ## Data
 
-The prepared corpus contains **269 text chunks**, **1,304 canonical QA pairs**, and **4,490 alternate question wordings**. The active v7 training data is in `data/qa/long/`:
+The prepared corpus contains **269 text chunks**, **1,316 canonical QA pairs**, and **4,506 alternate question wordings**, built from the hand-checked tables. The training data is in `data/qa/long/`. The shipped v7 adapter was trained on the earlier version of this data (1,304 pairs, 4,011 training rows) before the table corrections, so its benchmark above is not yet re-measured on these files:
 
 | File | Rows | Use |
 |---|---:|---|
-| `train.jsonl` | 4,011 | Adapter training examples |
-| `val.jsonl` | 1,155 | Checkpoint selection and early stopping |
-| `test_seen.jsonl` | 221 | Different phrasings of facts present in training |
-| `test_unseen.jsonl` | 268 | Facts held out from training |
+| `train.jsonl` | 4,031 | Adapter training examples |
+| `val.jsonl` | 1,160 | Checkpoint selection and early stopping |
+| `test_seen.jsonl` | 220 | Different phrasings of facts present in training |
+| `test_unseen.jsonl` | 272 | Facts held out from training |
 | `test_new.jsonl` | 139 | Later-added questions held out from training |
-| `test.jsonl` | 489 | Combined seen and unseen test rows |
+| `test.jsonl` | 492 | Combined seen and unseen test rows |
 
 `data/qa/qa_raw.jsonl` stores canonical questions, answers, and source evidence. `paraphrases.jsonl` stores alternate wordings; `long_answers.json` stores expanded reference answers. The root-level `data/qa/*.jsonl` files contain the short-answer split.
 
@@ -76,7 +76,7 @@ The prepared corpus contains **269 text chunks**, **1,304 canonical QA pairs**, 
 5. `scripts/split_final.py` writes fact-aware training, validation, and test files.
 6. `scripts/train.py` trains the adapter. `scripts/eval.py` and the evaluation utilities measure the results.
 
-**Gold table correction:** `data/gold/tables.json` contains the hand-verified version of TGD2 Table 2.3. `extract.py` uses it because merged table cells can otherwise be misread.
+**Gold tables:** `data/gold/tables.json` holds all 31 tables, hand-checked cell by cell against the PDF pages. `extract.py` uses them in place of Docling's output, because merged cells and page breaks otherwise corrupt rows. `scripts/gold_tables.py check` verifies every gold number against the PDF text.
 
 ## Training method
 

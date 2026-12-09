@@ -42,6 +42,8 @@ outputs_*/sample100.json
 outputs_*/closedbook_*.json
 outputs_*/adapter/
 # generated caches and intermediate data (regenerate with the scripts)
+data/gold/drafts/
+data/gold/pages/
 data/qa/cache/
 data/qa/claude_batches/
 data/figures/batches/

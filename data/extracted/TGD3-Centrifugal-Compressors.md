@@ -33,11 +33,11 @@ For the purposes of the OGMP, Partners will quantify and evaluate for mitigation
 
 3 Global Methane Initiative All-Partnership Meeting, Oil and Gas Subcommittee - Technical and Policy Sessions, Krakow, Poland, October 14, 2011: "Routing Centrifugal Compressor Seal Oil De-gassing Emissions to Fuel Gas as an Alternative to Installing Dry Seals," presented by BP
 
-Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Seal oil is degassed at atmospheric pressure and the gas is routed to an open vent stack. Exhibit; Mitigated or Unmitigated: Unmitigated.
-Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Seal oil is degassed at intermediate pressure and intermediate pressure gas is routed to an open vent stack; seal oil is degassed again at atmospheric pressure, venting the small portion of gas remaining in the oil to the atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated.
-Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Seal oil is degassed at intermediate pressure and intermediate pressure gas is routed to productive use (e.g., compressor suction, fuel gas) or routed to flare 4 ; seal oil is degassed again at atmospheric pressure, venting the small portion of gas remaining in the oil to the atmosphere. Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION A).
-Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Seal oil is degassed at atmospheric pressure and the gas is recovered and used (e.g., routed to a vapor recovery unit (VRU) or other destination and not vented) or flared. Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION B).
-Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Wet oil seal is replaced by a mechanical dry seal. Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION C).
+Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Seal oil is degassed at atmospheric pressure and the gas is routed to an open vent stack. Exhibit A; Mitigated or Unmitigated: Unmitigated.
+Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Seal oil is degassed at intermediate pressure and intermediate pressure gas is routed to an open vent stack; seal oil is degassed again at atmospheric pressure, venting the small portion of gas remaining in the oil to the atmosphere. Exhibit A; Mitigated or Unmitigated: Unmitigated.
+Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Seal oil is degassed at intermediate pressure and intermediate pressure gas is routed to productive use (e.g., compressor suction, fuel gas) or routed to flare; seal oil is degassed again at atmospheric pressure, venting the small portion of gas remaining in the oil to the atmosphere. Exhibit B; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no emissions) (OPTION A).
+Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Seal oil is degassed at atmospheric pressure and the gas is recovered and used (e.g., routed to a vapor recovery unit (VRU) or other destination and not vented) or flared. Exhibit B; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no emissions) (OPTION B).
+Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems: Configuration: Wet oil seal is replaced by a mechanical dry seal. Exhibit C; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no emissions) (OPTION C).
 
 [Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems]
 
@@ -76,7 +76,7 @@ For more details regarding each measurement tool, including applicability and me
 
 If direct measurement is not possible, Partners should instead use an emission factor method. Using this method, Partners apply an emission factor that represents emissions of methane volume per year per compressor, adjusted for the actual operating factor of the compressors (i.e., the percentage of time in a year that a compressor is in operating mode). Partners are encouraged to use emission factors that best represent conditions and practices at their facilities. Table 3.2 presents default methane emission factors for in gas processing plants.
 
-Table 3.2: Default Emission Factors for Centrifugal Compressors with Wet Seals: Source: Centrifugal compressor with wet seal ("Unmitigated"); Methane Emission Factor (scm/minute/ compressor): 1.01; Methane Emission Factor (scm/hour/ compressor): 60.6; Methane Emission Factor (scf/minute/ compressor): 35.7; Methane Emission Factor (scf/hour/ compressor): 2,140.
+Table 3.2: Default Emission Factors for Centrifugal Compressors with Wet Seals: Source: Centrifugal compressor with wet seal ("Unmitigated"); Methane Emission Factor (scm/minute/compressor): 1.01; Methane Emission Factor (scm/hour/compressor): 60.6; Methane Emission Factor (scf/minute/compressor): 35.7; Methane Emission Factor (scf/hour/compressor): 2,140.
 
 [Table 3.2: Default Emission Factors for Seals]
 
@@ -137,8 +137,8 @@ https://www.epa.gov/sites/production/files/2016-
 11 Many of the example cited in this section are based on Partner experience in the United States. Individual circumstances, in the United States or not, can vary.
 
 Table 3.3: Wet Seal Degassing Recovery System Installation and Equipment Costs, Two Scenarios: Equipment: Seal Oil Gas Disengagement Vessels; One Centrifugal Compressor, Capital Cost ($2011): $19,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $76,000.
-Table 3.3: Wet Seal Degassing Recovery System Installation and Equipment Costs, Two Scenarios: Equipment: Seal Oil Gas Demister - Low-Quality Gas; One Centrifugal Compressor, Capital Cost ($2011): $9,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $9,000.
-Table 3.3: Wet Seal Degassing Recovery System Installation and Equipment Costs, Two Scenarios: Equipment: Seal Oil Gas Demister - High-Quality Gas; One Centrifugal Compressor, Capital Cost ($2011): $5,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $5,000.
+Table 3.3: Wet Seal Degassing Recovery System Installation and Equipment Costs, Two Scenarios: Equipment: Seal Oil Gas Demister – Low-Quality Gas; One Centrifugal Compressor, Capital Cost ($2011): $9,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $9,000.
+Table 3.3: Wet Seal Degassing Recovery System Installation and Equipment Costs, Two Scenarios: Equipment: Seal Oil Gas Demister – High-Quality Gas; One Centrifugal Compressor, Capital Cost ($2011): $5,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $5,000.
 Table 3.3: Wet Seal Degassing Recovery System Installation and Equipment Costs, Two Scenarios: Equipment: Total; One Centrifugal Compressor, Capital Cost ($2011): $33,000; Centrifugal Compressor (x4) Station, Capital Cost ($2011): $90,000.
 
 [Table 3.3: Wet Seal Degassing Recovery System Installation and Equipment Costs, Two Scenarios]
@@ -222,7 +222,7 @@ Partners will determine the amount of methane emissions reduction achieved throu
 
 Partners should measure the emissions before installing the dry seals and again a month after installation. Alternatively, Partners can use the default emission factors for dry seal centrifugal compressors, which are presented in Table 3.4, as a proxy. If dry seals use natural gas as the seal barrier fluid, then the amount of barrier fluid needs to be added to the seal leakage figures.
 
-Table 3.4: Default Emission Factor for Centrifugal Compressors with Dry Seals: Source: Centrifugal compressor with dry seal ("Mitigated"); Methane Emission Factor (scm/minute/ compressor): 0.17; Methane Emission Factor (scm/hour/ compressor): 10.2; Methane Emission Factor (scf/minute/ compressor): 6.0; Methane Emission Factor (scf/hour/ compressor): 360.
+Table 3.4: Default Emission Factor for Centrifugal Compressors with Dry Seals: Source: Centrifugal compressor with dry seal ("Mitigated"); Methane Emission Factor (scm/minute/compressor): 0.17; Methane Emission Factor (scm/hour/compressor): 10.2; Methane Emission Factor (scf/minute/compressor): 6.0; Methane Emission Factor (scf/hour/compressor): 360.
 
 [Table 3.4: Default Emission Factor for Dry Seals]
 

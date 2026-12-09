@@ -2,39 +2,1465 @@
  "TGD2-Fugitives|Table 2.3": {
   "note": "Hand-transcribed from pages 10-11 of the PDF. Docling cuts the merged service cells apart, so this table replaces its output. The first group is printed 'Onshoure' in the PDF; spelled 'Onshore' here.",
   "caption": "Table 2.3: Onshore Operations Methane Emission Factors",
-  "header": ["Service", "Component", "Leaker Emission Factor (scf/hour/component)", "Leaker Emission Factor (scm/hour/component)"],
+  "header": [
+   "Service",
+   "Component",
+   "Leaker Emission Factor (scf/hour/component)",
+   "Leaker Emission Factor (scm/hour/component)"
+  ],
   "rows": [
-   ["All Components – Gas Service", "Valve", "4.9", "0.14"],
-   ["All Components – Gas Service", "Flange", "4.1", "0.12"],
-   ["All Components – Gas Service", "Connector(other)", "1.3", "0.037"],
-   ["All Components – Gas Service", "Open-Ended Line", "2.8", "0.079"],
-   ["All Components – Gas Service", "Pressure Relief Valve", "4.5", "0.13"],
-   ["All Components – Gas Service", "Pump Seal", "3.7", "0.10"],
-   ["All Components – Gas Service", "Other", "4.5", "0.13"],
-   ["All Components – Light Crude Service", "Valve", "3.2", "0.091"],
-   ["All Components – Light Crude Service", "Flange", "2.7", "0.076"],
-   ["All Components – Light Crude Service", "Connector(other)", "1.0", "0.028"],
-   ["All Components – Light Crude Service", "Open-Ended Line", "1.6", "0.045"],
-   ["All Components – Light Crude Service", "Pump", "3.7", "0.10"],
-   ["All Components – Light Crude Service", "Agitator Seal", "3.7", "0.10"],
-   ["All Components – Light Crude Service", "Other", "3.1", "0.088"],
-   ["All Components – Heavy Crude Service", "Valve", "3.2", "0.091"],
-   ["All Components – Heavy Crude Service", "Flange", "2.7", "0.076"],
-   ["All Components – Heavy Crude Service", "Connector(other)", "1.0", "0.028"],
-   ["All Components – Heavy Crude Service", "Open-Ended Line", "1.6", "0.045"],
-   ["All Components – Heavy Crude Service", "Pump", "3.7", "0.105"],
-   ["All Components – Heavy Crude Service", "Agitator Seal", "3.7", "0.105"],
-   ["All Components – Heavy Crude Service", "Other", "3.1", "0.088"],
-   ["Onshore Natural Gas Processing Plants Compressor Components, Gas Service", "Valve", "14.84", "0.420"],
-   ["Onshore Natural Gas Processing Plants Compressor Components, Gas Service", "Connector", "5.59", "0.158"],
-   ["Onshore Natural Gas Processing Plants Compressor Components, Gas Service", "Open-Ended Line", "17.27", "0.489"],
-   ["Onshore Natural Gas Processing Plants Compressor Components, Gas Service", "Pressure Relief Valve", "39.66", "1.13"],
-   ["Onshore Natural Gas Processing Plants Compressor Components, Gas Service", "Meter", "19.33", "0.55"],
-   ["Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service", "Valve", "6.42", "0.18"],
-   ["Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service", "Connector", "5.71", "0.16"],
-   ["Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service", "Open-Ended Line", "11.27", "0.32"],
-   ["Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service", "Pressure Relief Valve", "2.01", "0.057"],
-   ["Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service", "Meter", "2.93", "0.083"]
+   [
+    "All Components – Gas Service",
+    "Valve",
+    "4.9",
+    "0.14"
+   ],
+   [
+    "All Components – Gas Service",
+    "Flange",
+    "4.1",
+    "0.12"
+   ],
+   [
+    "All Components – Gas Service",
+    "Connector(other)",
+    "1.3",
+    "0.037"
+   ],
+   [
+    "All Components – Gas Service",
+    "Open-Ended Line",
+    "2.8",
+    "0.079"
+   ],
+   [
+    "All Components – Gas Service",
+    "Pressure Relief Valve",
+    "4.5",
+    "0.13"
+   ],
+   [
+    "All Components – Gas Service",
+    "Pump Seal",
+    "3.7",
+    "0.10"
+   ],
+   [
+    "All Components – Gas Service",
+    "Other",
+    "4.5",
+    "0.13"
+   ],
+   [
+    "All Components – Light Crude Service",
+    "Valve",
+    "3.2",
+    "0.091"
+   ],
+   [
+    "All Components – Light Crude Service",
+    "Flange",
+    "2.7",
+    "0.076"
+   ],
+   [
+    "All Components – Light Crude Service",
+    "Connector(other)",
+    "1.0",
+    "0.028"
+   ],
+   [
+    "All Components – Light Crude Service",
+    "Open-Ended Line",
+    "1.6",
+    "0.045"
+   ],
+   [
+    "All Components – Light Crude Service",
+    "Pump",
+    "3.7",
+    "0.10"
+   ],
+   [
+    "All Components – Light Crude Service",
+    "Agitator Seal",
+    "3.7",
+    "0.10"
+   ],
+   [
+    "All Components – Light Crude Service",
+    "Other",
+    "3.1",
+    "0.088"
+   ],
+   [
+    "All Components – Heavy Crude Service",
+    "Valve",
+    "3.2",
+    "0.091"
+   ],
+   [
+    "All Components – Heavy Crude Service",
+    "Flange",
+    "2.7",
+    "0.076"
+   ],
+   [
+    "All Components – Heavy Crude Service",
+    "Connector(other)",
+    "1.0",
+    "0.028"
+   ],
+   [
+    "All Components – Heavy Crude Service",
+    "Open-Ended Line",
+    "1.6",
+    "0.045"
+   ],
+   [
+    "All Components – Heavy Crude Service",
+    "Pump",
+    "3.7",
+    "0.105"
+   ],
+   [
+    "All Components – Heavy Crude Service",
+    "Agitator Seal",
+    "3.7",
+    "0.105"
+   ],
+   [
+    "All Components – Heavy Crude Service",
+    "Other",
+    "3.1",
+    "0.088"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Compressor Components, Gas Service",
+    "Valve",
+    "14.84",
+    "0.420"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Compressor Components, Gas Service",
+    "Connector",
+    "5.59",
+    "0.158"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Compressor Components, Gas Service",
+    "Open-Ended Line",
+    "17.27",
+    "0.489"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Compressor Components, Gas Service",
+    "Pressure Relief Valve",
+    "39.66",
+    "1.13"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Compressor Components, Gas Service",
+    "Meter",
+    "19.33",
+    "0.55"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service",
+    "Valve",
+    "6.42",
+    "0.18"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service",
+    "Connector",
+    "5.71",
+    "0.16"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service",
+    "Open-Ended Line",
+    "11.27",
+    "0.32"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service",
+    "Pressure Relief Valve",
+    "2.01",
+    "0.057"
+   ],
+   [
+    "Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service",
+    "Meter",
+    "2.93",
+    "0.083"
+   ]
+  ]
+ },
+ "TGD1-Pneumatic-controls-and-pumps|Table 1.1": {
+  "note": "Page 4 only. Checked against the page image. The 'Exhibit X' endings are printed in the PDF cells. The PDF leaves the Mitigated cell of Option E empty; 'Mitigated' is filled in because it is Mitigation Option E. The variables table on page 7 is a separate table, not part of Table 1.1.",
+  "caption": "Table 1.1: Configurations for Natural Gas-Driven Pneumatic Controllers and Pumps",
+  "header": [
+   "Configurations",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "A \"high-bleed\" pneumatic controller bleeds on average greater than 6 scfh (0.17 scmh) natural gas to the atmosphere. Exhibit A",
+    "Unmitigated"
+   ],
+   [
+    "A pump is pneumatically powered and vents natural gas to the atmosphere. Exhibit D",
+    "Unmitigated"
+   ],
+   [
+    "A \"low-bleed\" pneumatic controller bleeds on average less than or equal to 6 scfh (0.17 scmh) natural gas. (Mitigation Option A) Exhibit A",
+    "Mitigated"
+   ],
+   [
+    "An intermittent bleed controller only vents/emits natural gas during the de-actuation portion of a control cycle; there is no emission when the valve is in a stationary position (Mitigation Option B) Exhibit B",
+    "Mitigated"
+   ],
+   [
+    "Pneumatic controllers and pumps are powered by compressed air (Mitigation Option C) Exhibit C",
+    "Mitigated"
+   ],
+   [
+    "A pump is pneumatically powered and natural gas emissions are routed through a closed vent system to a control device or process. (Mitigation Option D) Exhibit E",
+    "Mitigated"
+   ],
+   [
+    "Small chemical injection pump is driven by solar electric power. (Mitigation Option E) Exhibit F",
+    "Mitigated"
+   ]
+  ]
+ },
+ "TGD2-Fugitives|Table 2.7": {
+  "note": "Checked against pages 13-14. Printed on two pages; the header repeats on page 14. 'leak definition' is the 3, 6, 30 or 60 g/h column group.",
+  "caption": "Table 2.7: Alternative Leak/No-Leak Emission Factors for OGI technologies",
+  "header": [
+   "Component Type",
+   "Emission Factor Type",
+   "Emission Factor (g/h/component) for 3 g/h Leak Definition",
+   "Emission Factor (g/h/component) for 6 g/h Leak Definition",
+   "Emission Factor (g/h/component) for 30 g/h Leak Definition",
+   "Emission Factor (g/h/component) for 60 g/h Leak Definition"
+  ],
+  "rows": [
+   [
+    "Valves",
+    "No-leak",
+    "0.019",
+    "0.043",
+    "0.17",
+    "0.27"
+   ],
+   [
+    "Valves",
+    "leak",
+    "55",
+    "73",
+    "140",
+    "200"
+   ],
+   [
+    "Pumps, Compressors",
+    "No-leak",
+    "0.096",
+    "0.13",
+    "0.59",
+    "0.75"
+   ],
+   [
+    "Pumps, Compressors",
+    "leak",
+    "140",
+    "160",
+    "310",
+    "350"
+   ],
+   [
+    "Flanges",
+    "No-leak",
+    "0.0026",
+    "0.0041",
+    "0.01",
+    "0.014"
+   ],
+   [
+    "Flanges",
+    "leak",
+    "29",
+    "45",
+    "88",
+    "120"
+   ],
+   [
+    "Other components",
+    "No-leak",
+    "0.007",
+    "0.014",
+    "0.051",
+    "0.081"
+   ],
+   [
+    "Other components",
+    "leak",
+    "56",
+    "75",
+    "150",
+    "210"
+   ]
+  ]
+ },
+ "TGD3-Centrifugal-Compressors|Table 3.3": {
+  "note": "Checked against page 7. Footnote A (assumes two seals per compressor and four compressors) removed from the label.",
+  "caption": "Table 3.3: Wet Seal Degassing Recovery System Installation and Equipment Costs, Two Scenarios",
+  "header": [
+   "Equipment",
+   "One Centrifugal Compressor, Capital Cost ($2011)",
+   "Centrifugal Compressor (x4) Station, Capital Cost ($2011)"
+  ],
+  "rows": [
+   [
+    "Seal Oil Gas Disengagement Vessels",
+    "$19,000",
+    "$76,000"
+   ],
+   [
+    "Seal Oil Gas Demister – Low-Quality Gas",
+    "$9,000",
+    "$9,000"
+   ],
+   [
+    "Seal Oil Gas Demister – High-Quality Gas",
+    "$5,000",
+    "$5,000"
+   ],
+   [
+    "Total",
+    "$33,000",
+    "$90,000"
+   ]
+  ]
+ },
+ "TGD1-Pneumatic-controls-and-pumps|Table 1.2": {
+  "note": "Checked against page 15. Footnote letters removed from labels; the two sector heading rows are kept as heading rows.",
+  "caption": "Table 1.2: Default Emission Factors for Pneumatic Controller Vents",
+  "header": [
+   "Sector/Source",
+   "Methane Emission Factor (scm/hour/device)",
+   "Methane Emission Factor (scf/hour/device)"
+  ],
+  "rows": [
+   [
+    "Oil & Gas Production and Gathering & Boosting",
+    "Oil & Gas Production and Gathering & Boosting",
+    "Oil & Gas Production and Gathering & Boosting"
+   ],
+   [
+    "High continuous bleed pneumatic controller vents (\"Unmitigated\")",
+    "1.1",
+    "37.3"
+   ],
+   [
+    "Intermittent bleed pneumatic controller vents",
+    "0.4",
+    "13.5"
+   ],
+   [
+    "Low continuous bleed pneumatic controller vents (\"Mitigated\")",
+    "0.04",
+    "1.39"
+   ],
+   [
+    "Gas Transmission & Storage",
+    "Gas Transmission & Storage",
+    "Gas Transmission & Storage"
+   ],
+   [
+    "High continuous bleed pneumatic controller vents (\"Unmitigated\")",
+    "0.5",
+    "18.20"
+   ],
+   [
+    "Intermittent bleed pneumatic controller vents",
+    "0.07",
+    "2.35"
+   ],
+   [
+    "Low continuous bleed pneumatic controller vents (\"Mitigated\")",
+    "0.04",
+    "1.37"
+   ]
+  ]
+ },
+ "TGD1-Pneumatic-controls-and-pumps|Table 1.3": {
+  "note": "Checked against page 16.",
+  "caption": "Table 1.3: Default Emission Factors for Pneumatic Pumps",
+  "header": [
+   "Sector/Source",
+   "Methane Emission Factor (scm/hour/pump)",
+   "Methane Emission Factor (scf/hour/pump)"
+  ],
+  "rows": [
+   [
+    "Oil & Gas Production",
+    "Oil & Gas Production",
+    "Oil & Gas Production"
+   ],
+   [
+    "Pneumatic pumps – Diaphragm (\"Unmitigated\")",
+    "0.53",
+    "18.58"
+   ],
+   [
+    "Pneumatic pumps – Piston (\"Unmitigated\")",
+    "0.06",
+    "2.03"
+   ],
+   [
+    "Solar, electric, or instrument air pump (\"Mitigated\")",
+    "0.0",
+    "0.0"
+   ]
+  ]
+ },
+ "TGD1-Pneumatic-controls-and-pumps|Table 1.4": {
+  "note": "Checked against page 16. Blank survey form: only the column names.",
+  "caption": "Table 1.4: Pneumatic Controller Survey Form",
+  "header": [
+   "Company Device Identifier",
+   "Classification based on time series (intermittent (I) OR continuous (C))",
+   "Manufacturer/Model",
+   "Manufacturer Classification (High (H), Low (L))",
+   "Controller application (Level, Temperature, Pressure, Position, Safety)",
+   "Tubing Diameter (in or m)",
+   "Tubing Length Between Device and Control Valve (in or m)",
+   "Supply Pressure (psig or kPag)",
+   "Actuation frequency (average number of actuations per hour)"
+  ],
+  "rows": []
+ },
+ "TGD1-Pneumatic-controls-and-pumps|Table 1.5": {
+  "note": "Checked against page 17: 31 devices. Footnote numbers removed from 'Norriseal 1001' and 'Fisher Fieldvue DVC6000'. Type is blank in the PDF for the generic and Invalco rows.",
+  "caption": "Table 1.5: High-Bleed Pneumatic Devices",
+  "header": [
+   "Pneumatic Device",
+   "Average Bleed Rate (scm/hr)",
+   "Type"
+  ],
+  "rows": [
+   [
+    "Norriseal 1001",
+    "0.19",
+    "Level Controller"
+   ],
+   [
+    "Fisher i2P-100",
+    "0.22",
+    "Transducer"
+   ],
+   [
+    "Generic High-Bleed Intermittent Controller",
+    "0.25",
+    ""
+   ],
+   [
+    "Generic High-Bleed Controller",
+    "0.26",
+    ""
+   ],
+   [
+    "Fisher Fieldvue DVC6000",
+    "0.26",
+    "Positioner"
+   ],
+   [
+    "Fisher 546",
+    "0.35",
+    "Transducer"
+   ],
+   [
+    "Williams P125",
+    "0.41",
+    "Pump"
+   ],
+   [
+    "Fisher 4150",
+    "0.42",
+    "Pressure Controller"
+   ],
+   [
+    "Generic Piston Pump",
+    "0.59",
+    "Pump"
+   ],
+   [
+    "Williams P500",
+    "0.70",
+    "Pump"
+   ],
+   [
+    "Williams P250",
+    "0.80",
+    "Pump"
+   ],
+   [
+    "Texsteam 5100",
+    "0.97",
+    "Pump"
+   ],
+   [
+    "Generic Diaphragm Pump",
+    "1.05",
+    "Pump"
+   ],
+   [
+    "Morgan HD312",
+    "1.13",
+    "Pump"
+   ],
+   [
+    "Invalco Snap-Acting",
+    "7.76",
+    ""
+   ],
+   [
+    "Invalco CTU",
+    "8.07",
+    ""
+   ],
+   [
+    "Invalco CTU",
+    "9.17",
+    ""
+   ],
+   [
+    "Invalco CTU-415",
+    "11.75",
+    ""
+   ],
+   [
+    "Invalco Throttling",
+    "14.66",
+    ""
+   ],
+   [
+    "Invalco CTU",
+    "15.28",
+    ""
+   ],
+   [
+    "Invalco CTU-415",
+    "16.91",
+    ""
+   ],
+   [
+    "Invalco CTU-415",
+    "16.96",
+    ""
+   ],
+   [
+    "Invalco CTU-415",
+    "18.00",
+    ""
+   ],
+   [
+    "Invalco CTS-215",
+    "18.54",
+    ""
+   ],
+   [
+    "Invalco CTU",
+    "18.59",
+    ""
+   ],
+   [
+    "Invalco CTU",
+    "19.89",
+    ""
+   ],
+   [
+    "Invalco CTU",
+    "20.15",
+    ""
+   ],
+   [
+    "Invalco CTU-215",
+    "21.06",
+    ""
+   ],
+   [
+    "Invalco CTU",
+    "27.85",
+    ""
+   ],
+   [
+    "Invalco CTU",
+    "29.26",
+    ""
+   ],
+   [
+    "Invalco CTU-215",
+    "29.78",
+    ""
+   ]
+  ]
+ },
+ "TGD2-Fugitives|Table 2.6": {
+  "note": "Checked against page 13.",
+  "caption": "Table 2.6: Default GRI\\EPA Methane Composition",
+  "header": [
+   "Industry Segment",
+   "Average CH4 Composition",
+   "Uncertainty"
+  ],
+  "rows": [
+   [
+    "Production",
+    "78.8%",
+    "5.53%"
+   ],
+   [
+    "Gas Processing",
+    "86.8%",
+    "6.54%"
+   ],
+   [
+    "Transmission",
+    "93.4%",
+    "1.80%"
+   ],
+   [
+    "Distribution",
+    "93.4%",
+    "1.80%"
+   ]
+  ]
+ },
+ "TGD2-Fugitives|Table 2.8": {
+  "note": "Checked against page 14.",
+  "caption": "Table 2.8: Default Density Values for Crude Oil and Natural Gas",
+  "header": [
+   "Fuel",
+   "Typical Density"
+  ],
+  "rows": [
+   [
+    "Crude Oil",
+    "873.46 kg/scm"
+   ],
+   [
+    "Natural Gas",
+    "0.6728 kg/scm"
+   ]
+  ]
+ },
+ "TGD2-Fugitives|Table 2.1": {
+  "note": "Checked against page 2. Footnote numbers removed; 'Exhibit A' in the header dropped from the column name.",
+  "caption": "Table 2.1: Sources of Equipment/Component Leaks",
+  "header": [
+   "Process Equipment/Component",
+   "Common Source/Reason for Leak(s)"
+  ],
+  "rows": [
+   [
+    "Pumps",
+    "Typically occur at the drive shaft seal."
+   ],
+   [
+    "Valves",
+    "Commonly occur at the stem seal of the valve and are commonly caused by a deterioration of the valve stem packing, grease packing, or rubber O-ring."
+   ],
+   [
+    "Connectors/Flanges",
+    "Usually caused from gasket failure and improperly torqued bolts on flanges."
+   ],
+   [
+    "Sampling Connections",
+    "Typically a through-valve leak at the outlet of the sampling valve caused by fouling, corrosion, or over-torqueing."
+   ],
+   [
+    "Compressors",
+    "All compressors, centrifugal and reciprocating, periodically develop leaks around gaskets, flanges, valves, and connectors as the unit commonly experiences vibrations and temperature/pressure fluctuations."
+   ],
+   [
+    "Pressure Relief Devices that vent to the atmosphere",
+    "Usually occur if the valve plug is not seated properly, is operating too close to the set point, or if the seal is worn, damaged, or fouled with process debris. Leaks from rupture disks can occur around the disk gasket if the gasket is not properly installed."
+   ],
+   [
+    "Open-Ended Lines",
+    "Occur from through-valve leakage of a shut-off valve that vents or drains process equipment through a line open to the atmosphere. It is often caused by the valve not being closed tightly or debris fouling the valve seat."
+   ],
+   [
+    "Scrubber Dump Valves",
+    "Gas/liquid separator and compressor scrubber dump valve emissions result from gas that is leaking through a dump valve that is not tightly closed, and might manifest themselves from vents or atmospheric pressure relief devices on the tank roof."
+   ]
+  ]
+ },
+ "TGD2-Fugitives|Table 2.2": {
+  "note": "Checked against page 3. The spanning row 'Asset has implemented a DI&M program, and:' is prefixed to the two rows under it.",
+  "caption": "Table 2.2: Configurations for Equipment/Component Leaks",
+  "header": [
+   "Configuration",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "Asset has not implemented a DI&M program",
+    "Unmitigated"
+   ],
+   [
+    "Asset has implemented a DI&M program, and: Components found to be leaking are repaired within 12 months of identification, unless repair within this time span is determined to not be cost-effective, e.g. in cases where repair requires a shutdown. Exhibits B and C",
+    "Mitigated"
+   ],
+   [
+    "Asset has implemented a DI&M program, and: The repair of components found to be leaking is not in accordance with the principles described above.",
+    "Unmitigated"
+   ]
+  ]
+ },
+ "TGD2-Fugitives|Table 2.4": {
+  "note": "Checked against pages 11-12: 20 rows (3 on page 11, 17 on page 12). Footnote a (service types) is put in the Service column name; THC = total hydrocarbons.",
+  "caption": "Table 2.4: Emission Factors for Fugitive Emissions After the Implementation of a Formal DI&M Program",
+  "header": [
+   "Sector",
+   "Component Type",
+   "Service (GV = gas/vapor, LL = light liquid, All = all service types)",
+   "EF (scf THC/h/source)",
+   "EF (scm THC/h/source)"
+  ],
+  "rows": [
+   [
+    "Gas",
+    "Compressor Seals",
+    "GV",
+    "41.97",
+    "41.97"
+   ],
+   [
+    "Gas",
+    "Connector",
+    "GV",
+    "0.03",
+    "0.001"
+   ],
+   [
+    "Gas",
+    "Connector",
+    "LL",
+    "0.01",
+    "0.000"
+   ],
+   [
+    "Gas",
+    "Control Valve",
+    "GV",
+    "1.57",
+    "0.044"
+   ],
+   [
+    "Gas",
+    "Open-Ended Line",
+    "All",
+    "1.83",
+    "0.052"
+   ],
+   [
+    "Gas",
+    "Pressure Relief Valve",
+    "All",
+    "0.01",
+    "0.000"
+   ],
+   [
+    "Gas",
+    "Pump Seal",
+    "All",
+    "0.11",
+    "0.003"
+   ],
+   [
+    "Gas",
+    "Regulator",
+    "All",
+    "1.51",
+    "0.043"
+   ],
+   [
+    "Gas",
+    "Valve",
+    "GV",
+    "0.02",
+    "0.001"
+   ],
+   [
+    "Gas",
+    "Valve",
+    "LL",
+    "0.03",
+    "0.001"
+   ],
+   [
+    "Oil",
+    "Compressor Seals",
+    "GV",
+    "0.58",
+    "0.016"
+   ],
+   [
+    "Oil",
+    "Connector",
+    "GV",
+    "0.02",
+    "0.001"
+   ],
+   [
+    "Oil",
+    "Connector",
+    "LL",
+    "0.01",
+    "0.000"
+   ],
+   [
+    "Oil",
+    "Control Valve",
+    "GV",
+    "3.55",
+    "0.101"
+   ],
+   [
+    "Oil",
+    "Open-Ended Line",
+    "All",
+    "6.15",
+    "0.174"
+   ],
+   [
+    "Oil",
+    "Pressure Relief Valve",
+    "All",
+    "0.01",
+    "0.000"
+   ],
+   [
+    "Oil",
+    "Pump Seal",
+    "All",
+    "0.09",
+    "0.003"
+   ],
+   [
+    "Oil",
+    "Regulator",
+    "All",
+    "20.72",
+    "0.587"
+   ],
+   [
+    "Oil",
+    "Valve",
+    "GV",
+    "0.05",
+    "0.001"
+   ],
+   [
+    "Oil",
+    "Valve",
+    "LL",
+    "0.02",
+    "0.001"
+   ]
+  ]
+ },
+ "TGD2-Fugitives|Table 2.5": {
+  "note": "Checked against pages 12-13. Footnotes: pegged = instrument registers full scale; ppm = parts per million parts. SV = screening value.",
+  "caption": "Table 2.5: Correlation Equations and Pegged Emission Factors for TOC",
+  "header": [
+   "Source",
+   "Service",
+   "Equation",
+   "Pegged Value 10,000 ppm",
+   "Pegged Value 100,000 ppm",
+   "Default Zero Emission Rates scf/hr/source",
+   "Default Zero Emission Rates scm/hr/source"
+  ],
+  "rows": [
+   [
+    "Valves",
+    "All",
+    "2.29E-06 x (SV)^0.746",
+    "0.064",
+    "0.140",
+    "3.06E-04",
+    "8.67E-06"
+   ],
+   [
+    "Pump Seals",
+    "All",
+    "5.03E-05 x (SV)^0.610",
+    "0.074",
+    "0.160",
+    "9.41E-04",
+    "2.67E-05"
+   ],
+   [
+    "Connectors",
+    "All",
+    "1.53E-06 x (SV)^0.735",
+    "0.028",
+    "0.030",
+    "2.94E-04",
+    "8.33E-06"
+   ],
+   [
+    "Flanges",
+    "All",
+    "4.61E-06 x (SV)^0.703",
+    "0.085",
+    "0.084",
+    "1.22E-05",
+    "3.44E-07"
+   ],
+   [
+    "Open-End Lines",
+    "All",
+    "2.20E-06 x (SV)^0.704",
+    "0.030",
+    "0.079",
+    "7.84E-05",
+    "2.22E-06"
+   ],
+   [
+    "Others",
+    "All",
+    "1.36E-05 x (SV)^0.589",
+    "0.073",
+    "0.110",
+    "1.57E-04",
+    "4.44E-06"
+   ]
+  ]
+ },
+ "TGD3-Centrifugal-Compressors|Table 3.1": {
+  "note": "Checked against page 3. Footnote marks removed.",
+  "caption": "Table 3.1: Configurations for Wet Oil Seal Compressor Degassing Systems",
+  "header": [
+   "Configuration",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "Seal oil is degassed at atmospheric pressure and the gas is routed to an open vent stack. Exhibit A",
+    "Unmitigated"
+   ],
+   [
+    "Seal oil is degassed at intermediate pressure and intermediate pressure gas is routed to an open vent stack; seal oil is degassed again at atmospheric pressure, venting the small portion of gas remaining in the oil to the atmosphere. Exhibit A",
+    "Unmitigated"
+   ],
+   [
+    "Seal oil is degassed at intermediate pressure and intermediate pressure gas is routed to productive use (e.g., compressor suction, fuel gas) or routed to flare; seal oil is degassed again at atmospheric pressure, venting the small portion of gas remaining in the oil to the atmosphere. Exhibit B",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION A)"
+   ],
+   [
+    "Seal oil is degassed at atmospheric pressure and the gas is recovered and used (e.g., routed to a vapor recovery unit (VRU) or other destination and not vented) or flared. Exhibit B",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION B)"
+   ],
+   [
+    "Wet oil seal is replaced by a mechanical dry seal. Exhibit C",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION C)"
+   ]
+  ]
+ },
+ "TGD3-Centrifugal-Compressors|Table 3.2": {
+  "note": "Checked against page 5. Values are at standard conditions (20°C, 101.325 kPa); based on compressors operated outside the United States for natural gas processing.",
+  "caption": "Table 3.2: Default Emission Factors for Centrifugal Compressors with Wet Seals",
+  "header": [
+   "Source",
+   "Methane Emission Factor (scm/minute/compressor)",
+   "Methane Emission Factor (scm/hour/compressor)",
+   "Methane Emission Factor (scf/minute/compressor)",
+   "Methane Emission Factor (scf/hour/compressor)"
+  ],
+  "rows": [
+   [
+    "Centrifugal compressor with wet seal (\"Unmitigated\")",
+    "1.01",
+    "60.6",
+    "35.7",
+    "2,140"
+   ]
+  ]
+ },
+ "TGD3-Centrifugal-Compressors|Table 3.4": {
+  "note": "Checked against page 10. Values are at standard conditions (20°C, 101.325 kPa); based on a U.S. onshore context.",
+  "caption": "Table 3.4: Default Emission Factor for Centrifugal Compressors with Dry Seals",
+  "header": [
+   "Source",
+   "Methane Emission Factor (scm/minute/compressor)",
+   "Methane Emission Factor (scm/hour/compressor)",
+   "Methane Emission Factor (scf/minute/compressor)",
+   "Methane Emission Factor (scf/hour/compressor)"
+  ],
+  "rows": [
+   [
+    "Centrifugal compressor with dry seal (\"Mitigated\")",
+    "0.17",
+    "10.2",
+    "6.0",
+    "360"
+   ]
+  ]
+ },
+ "TGD4-Reciprocating-Compressors|Table 4.1": {
+  "note": "Checked against page 3. Footnote marks removed.",
+  "caption": "Table 4.1: Configurations for Reciprocating Compressors",
+  "header": [
+   "Configuration",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "\"Distance piece\" or packing case vents (point where rod packing leakage exits the compressor) are vented to the atmosphere and rings are replaced only on a schedule that exceeds every 26,000 hours or three years.",
+    "Unmitigated"
+   ],
+   [
+    "\"Distance piece\" or packing case vents (point where rod packing leakage exits the compressor) are vented to the atmosphere and rings are replaced at least every 26,000 hours or no less frequently than every three years.",
+    "Mitigated"
+   ],
+   [
+    "Whenever maintenance occurs, Partner identifies and stops excessive leakage. If leakage identification is planned for, and repair, if required, occurs between main engine overhauls, the source will be considered mitigated.",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION A)"
+   ],
+   [
+    "Rod packing is vented to the atmosphere and Partner conducts periodic (annual) emissions measurement around each rod seal for excessive seal/packing leakage, and replaces rings/rods on seals/packing found to be excessively leaking.",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION A)"
+   ],
+   [
+    "Each rod \"distance piece\" or packing case is equipped with a leak indicating device and rings/packing cups/gaskets are replaced when the rod packing exhibits excessive leaking.",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION A)"
+   ],
+   [
+    "Reciprocating compressor \"distance piece\" or rod packing vents (point where rod packing leakage exits the compressor) are routed to recovery (e.g., vapor recovery unit, or VRU) or flare.",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION B)"
+   ]
+  ]
+ },
+ "TGD4-Reciprocating-Compressors|Table 4.2": {
+  "note": "Checked against page 6. Footnote marks removed. Average cylinders per compressor: Production 4, Gathering & Boosting 3.3, Processing 2.5, Transmission 3.3, Storage 4.5.",
+  "caption": "Table 4.2: Default Emission Factors for Reciprocating Compressor Rod Packing",
+  "header": [
+   "Industry Sector",
+   "Methane Emission Factor (scm/hour-compressor)",
+   "Methane Emission Factor (scf/hour-compressor)"
+  ],
+  "rows": [
+   [
+    "Production (Well Pads)",
+    "0.031",
+    "1.08"
+   ],
+   [
+    "Gathering & Boosting",
+    "2.4",
+    "85.5"
+   ],
+   [
+    "Processing",
+    "4.03",
+    "142.5"
+   ],
+   [
+    "Transmission",
+    "5.3",
+    "188.1"
+   ],
+   [
+    "Storage",
+    "6.5",
+    "229.5"
+   ]
+  ]
+ },
+ "TGD4-Reciprocating-Compressors|Table 4.3": {
+  "note": "Checked against page 9. Assumes a gas value of $250/thousand scm ($3.00/Mscf) with 8,000 operating hours/year.",
+  "caption": "Table 4.3: Typical Economic Replacement Threshold for Packing Rings",
+  "header": [
+   "Leak Reduction Expected (scmh)",
+   "Leak Reduction Expected (scfh)",
+   "Payback Period (months)"
+  ],
+  "rows": [
+   [
+    "4.2",
+    "148",
+    "12"
+   ],
+   [
+    "2.2",
+    "78",
+    "24"
+   ],
+   [
+    "1.5",
+    "54",
+    "36"
+   ],
+   [
+    "1.2",
+    "43",
+    "48"
+   ],
+   [
+    "1.0",
+    "36",
+    "60"
+   ]
+  ]
+ },
+ "TGD5-Glycol-Dehydrators|Table 5.1": {
+  "note": "Checked against page 2. Footnote marks removed.",
+  "caption": "Table 5.1: Configurations for Glycol Dehydrators",
+  "header": [
+   "Configuration",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "Dehydrator does not have a flash tank separator and regenerator vents are routed to the atmosphere. Exhibit A",
+    "Unmitigated"
+   ],
+   [
+    "Dehydrator has a flash tank separator that vents to atmosphere. Exhibit B",
+    "Unmitigated"
+   ],
+   [
+    "Dehydrator uses stripping gas (natural gas) in the regenerator that vents with the steam and other gases to the atmosphere.",
+    "Unmitigated"
+   ],
+   [
+    "Dehydrator has a flash tank separator that directs gas to beneficial use (e.g., fuel gas, low-pressure sales line, compressor suction) or control device (e.g. flare); no stripping gas is used in the regenerator and regenerator vents are routed to the atmosphere. Exhibit C",
+    "Mitigated (if confirmed to be functioning with low or no methane emissions) (OPTION A)"
+   ],
+   [
+    "Dehydrator system has all vents routed to a flare, VRU, or other beneficial use. Exhibit D",
+    "Mitigated (if confirmed to be functioning with low or no methane emissions) (OPTION B(a))"
+   ],
+   [
+    "Dehydrator has an electric circulation pump and uses no stripping gas (which will eliminate most of the methane, VOC and HAP emissions), and vents to the atmosphere. Exhibit E",
+    "Mitigated (if confirmed to be functioning with low or no methane emissions) (OPTION B(b))"
+   ]
+  ]
+ },
+ "TGD5-Glycol-Dehydrators|Table 5.2": {
+  "note": "Checked against page 4. The PDF prints the same number in the scm and scf columns.",
+  "caption": "Table 5.2: Default Emission Factors from Glycol Dehydrator Vents",
+  "header": [
+   "Industry Segment",
+   "Methane Emission Factor (scm/MM scm throughput)",
+   "Methane Emission Factor (scf/MMscf throughput)"
+  ],
+  "rows": [
+   [
+    "Production",
+    "275.6",
+    "275.6"
+   ],
+   [
+    "Processing",
+    "121.6",
+    "121.6"
+   ],
+   [
+    "Transmission",
+    "93.72",
+    "93.72"
+   ],
+   [
+    "Storage",
+    "117.2",
+    "117.2"
+   ]
+  ]
+ },
+ "TGD6-Storage-Tanks|Table 6.1": {
+  "note": "Checked against page 2. Footnote marks removed.",
+  "caption": "Table 6.1: Configurations for Unstabilized Hydrocarbon Liquid Storage Tanks",
+  "header": [
+   "Configuration",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "Tank vapors are emitted to the atmosphere via routing through an open vent, unlit flare, and/or through openings in the fixed roof of an oil or condensate production tank (e.g., open/unsealed thief hatch, cracks/corrosion in tank roof, weighted pressure/vacuum relief valve). Exhibit A",
+    "Unmitigated"
+   ],
+   [
+    "Tank vapors are recovered by routing to a Vapor Recovery Unit (VRU) system and directing to productive use (e.g., fuel gas, compressor suction, gas lift). Exhibit B",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION A)"
+   ],
+   [
+    "Stabilization towers are installed ahead of tanks to reduce the amount of entrained gas and flash gas emitted from the tank(s).",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION B)"
+   ],
+   [
+    "Tank vapors are routed to a flare/combustion device.",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION C)"
+   ]
+  ]
+ },
+ "TGD7-Liquids-unloading|Table 7.1": {
+  "note": "Checked against pages 3-4. The 7th row runs across the page break; Docling split it into two rows, here it is one row.",
+  "caption": "Table 7.1: Configurations for Well Liquids Unloading",
+  "header": [
+   "Configuration",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "Manual liquids unloading is conducted with atmospheric venting (e.g., separator is bypassed and gas vented from atmospheric tank). Exhibit A",
+    "Unmitigated"
+   ],
+   [
+    "Manual liquids unloading is conducted without atmospheric venting (gas from separator going to sales).",
+    "Mitigated"
+   ],
+   [
+    "Automated liquids unloading is conducted with atmospheric venting but operator has optimized the intermittent venting such that the vented emissions are substantially less than manual liquids unloading venting.",
+    "Mitigated"
+   ],
+   [
+    "Automated liquids unloading is conducted without atmospheric venting.",
+    "Mitigated"
+   ],
+   [
+    "Foaming agents, soap strings, and surfactants (Option A); and velocity tubing/strings (Option B) are used to abate or substantially minimize manual liquid unloading events.",
+    "Mitigated"
+   ],
+   [
+    "Plunger lift is used for liquids unloading without atmospheric venting (gas going to sales and liquids to storage) (Option C). Exhibit B",
+    "Mitigated"
+   ],
+   [
+    "Plunger lift is used for liquids unloading with routine atmospheric venting occurs (e.g., separator is bypassed) but operator has optimized the plunger lift operations such that vented emissions are substantially less than manual liquids unloading venting (Option C). Exhibit B",
+    "Mitigated"
+   ],
+   [
+    "Pumps (e.g., electric submersible pump, jet pump, progressive cavity pumps) are used to removed liquids from the well and abate or negate the need for manual unloading (Option D). Exhibit C",
+    "Mitigated"
+   ],
+   [
+    "Gas lift or wellsite compressor is used to remove or reduce liquids in the well (and hence abate the need for manual unloading) (Option D).",
+    "Mitigated"
+   ]
+  ]
+ },
+ "TGD7-Liquids-unloading|Table 7.2": {
+  "note": "Checked against page 14. Source: API and ANGA report. Per well per year (Table 7.3 is per event).",
+  "caption": "Table 7.2: Methane Emission Factors for Liquids Unloading (Source: API and ANGA report)",
+  "header": [
+   "Source",
+   "Methane Emission Factor (thousand scm/year/well)",
+   "Methane Emission Factor (thousand scf/year/well)"
+  ],
+  "rows": [
+   [
+    "Liquids Unloading Venting – without using plunger lifts",
+    "9",
+    "304"
+   ],
+   [
+    "Liquids Unloading Venting – using plunger lifts",
+    "14",
+    "345"
+   ]
+  ]
+ },
+ "TGD7-Liquids-unloading|Table 7.3": {
+  "note": "Checked against page 15. Source: adapted from 2012 and 2013 reports to the US Greenhouse Gas Reporting Program. Per event (Table 7.2 is per well per year).",
+  "caption": "Table 7.3: Methane Emission Factors for Liquids Unloading (Source: Adapted from 2012 and 2013 reports to the US Greenhouse Gas Reporting Program)",
+  "header": [
+   "Source",
+   "Methane Emission Factor (scm/year/event)",
+   "Methane Emission Factor (scf/year/event)"
+  ],
+  "rows": [
+   [
+    "Liquids Unloading Venting – without using plunger lifts",
+    "96.3",
+    "3,400"
+   ],
+   [
+    "Liquids Unloading Venting – using plunger lifts",
+    "4.7",
+    "166"
+   ]
+  ]
+ },
+ "TGD7-Liquids-unloading|Table 7.4": {
+  "note": "Checked against page 15. Source: UT Study (Allen, 2014). The two bold rows are section headings.",
+  "caption": "Table 7.4: Methane Emissions Factors for Liquids Unloading (Source: UT Study)",
+  "header": [
+   "Source",
+   "Methane Emissions Factor (scm/event)",
+   "Methane Emissions Factor (scf methane/event)",
+   "Methane Emissions Factor (Average Events/Year)"
+  ],
+  "rows": [
+   [
+    "Liquids Unloading without Plunger Lift (manual venting to atmosphere)",
+    "Liquids Unloading without Plunger Lift (manual venting to atmosphere)",
+    "Liquids Unloading without Plunger Lift (manual venting to atmosphere)",
+    "Liquids Unloading without Plunger Lift (manual venting to atmosphere)"
+   ],
+   [
+    "< 10 events per year",
+    "609",
+    "21,500",
+    "2.9"
+   ],
+   [
+    "11 to 50 events per year",
+    "682",
+    "24,100",
+    "20.3"
+   ],
+   [
+    "51 to 200 events per year",
+    "991",
+    "35,000",
+    "75.6"
+   ],
+   [
+    "Liquids Unloading with Plunger Lift",
+    "Liquids Unloading with Plunger Lift",
+    "Liquids Unloading with Plunger Lift",
+    "Liquids Unloading with Plunger Lift"
+   ],
+   [
+    "Plunger Lift < 100 events/year",
+    "273",
+    "9,650",
+    "7.7"
+   ],
+   [
+    "Plunger Lift > 100 events/year",
+    "36",
+    "1,260",
+    "1200"
+   ]
+  ]
+ },
+ "TGD8-Well-completions|Table 8.1": {
+  "note": "Checked against page 2. Footnote A: 'low' methane emissions means consistent with expected emission levels when the mitigation option is in place and functioning properly.",
+  "caption": "Table 8.1: Configurations for Well Venting/Flaring during Well Completions for Hydraulically Fractured Gas Wells",
+  "header": [
+   "Configuration",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "During completion of hydraulically fractured gas well, well is produced to a pit or tanks where water, hydrocarbon liquids, and sand are captured and slugs of gas vented to the atmosphere. Exhibit A",
+    "Unmitigated"
+   ],
+   [
+    "During completion of hydraulically fractured gas well, reduced emission (green) completion is implemented, using speciality flow-back equipment if necessary, and flowback gas is routed to sales or flare as soon as feasible (e.g., gas content of flowback is sufficient) rather than vent to the atmosphere. Exhibit B",
+    "Mitigated (if confirmed to be functioning with low or no methane emissions)"
+   ]
+  ]
+ },
+ "TGD8-Well-completions|Table 8.2": {
+  "note": "Checked against page 6. Applies to onshore gas wells in the United States where REC use is well established. REC = reduced emission completion.",
+  "caption": "Table 8.2: Default Emission Factors for Well Completions of Hydraulically Fractured Wells",
+  "header": [
+   "Source",
+   "Methane Emissions Factor (scm/completion)",
+   "Methane Emissions Factor (scf/completion)"
+  ],
+  "rows": [
+   [
+    "Hydraulically fractured gas well completions and workovers with venting only",
+    "60,287",
+    "2,128,764"
+   ],
+   [
+    "Hydraulically fractured gas well completions and workovers with flaring only",
+    "7,352",
+    "259,605"
+   ],
+   [
+    "Hydraulically fractured gas well completions and workovers with RECs",
+    "4,411",
+    "155,763"
+   ],
+   [
+    "Hydraulically fractured gas well completions and workovers with RECs and flaring",
+    "8,822",
+    "311,527"
+   ]
+  ]
+ },
+ "TGD9-Casinghead-venting|Table 9.1": {
+  "note": "Checked against page 2. Footnote marks removed.",
+  "caption": "Table 9.1: Configurations for Casinghead Gas Venting",
+  "header": [
+   "Configuration",
+   "Mitigated or Unmitigated"
+  ],
+  "rows": [
+   [
+    "Casinghead gas is vented directly to the atmosphere, either continuously or periodically to relieve pressure build-up. Exhibit A",
+    "Unmitigated"
+   ],
+   [
+    "Casinghead gas is recovered by a wellhead compressor/vapor recovery unit (VRU) and routed to sales or for on-site use. Exhibit B",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION A)"
+   ],
+   [
+    "Casinghead gas is routed to tanks with new or existing VRU systems and routed to sales or for on-site use.",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION B)"
+   ],
+   [
+    "Casinghead gas is routed to a flare. Exhibit C",
+    "Mitigated (if confirmed to be functioning with low or no emissions) (OPTION C)"
+   ]
+  ]
+ },
+ "TGD9-Casinghead-venting|Table 9.2": {
+  "note": "Checked against page 6. A dash in the PDF means no cost, stored as an empty cell. Assumes a 30-HP electric rotary compressor delivering up to 200 Mscf (5.7 Mscm) of gas per day to a 100-psig sales line; installation = 1.5 times equipment cost; gas value $3/Mcf.",
+  "caption": "Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario)",
+  "header": [
+   "Project Component",
+   "Implementation Costs",
+   "Annual Costs"
+  ],
+  "rows": [
+   [
+    "Capital Cost",
+    "$12,500",
+    ""
+   ],
+   [
+    "Installation Costs",
+    "$18,750",
+    ""
+   ],
+   [
+    "O&M Costs (Electricity)",
+    "",
+    "$7,350"
+   ],
+   [
+    "Gas Savings",
+    "",
+    "-$104,800"
+   ],
+   [
+    "Total",
+    "$31,250",
+    "-$97,450"
+   ]
   ]
  }
 }

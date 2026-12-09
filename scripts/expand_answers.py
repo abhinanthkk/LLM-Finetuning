@@ -66,6 +66,7 @@ def main():
         raw = make_qa.call_llm(client, model, PROMPT.format(items=text, extra=STRICT if V2 else ""))
         try:
             got = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])
+            got = {k.removeprefix("ITEM ").strip(): v for k, v in got.items()}      # the model sometimes echoes the "ITEM " label
         except json.JSONDecodeError:                           # malformed reply: leave this batch for the next pass
             print(f"batch {k // 25}: unreadable reply, skipped", flush=True)
             continue

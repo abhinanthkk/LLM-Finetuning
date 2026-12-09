@@ -40,6 +40,23 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def snap(ev, text):
+    """The chunk's own spelling of a quote that matches it up to case, spacing, quote and dash style, so that stored
+    evidence is exactly what the chunk says (split_final.py compares evidence as raw text)."""
+    table = str.maketrans({"“": '"', "”": '"', "’": "'", "‘": "'", "–": "-", "—": "-"})
+    out, idx = [], []
+    for i, ch in enumerate(text):
+        ch = ch.translate(table).lower()
+        if ch.isspace():
+            if out and out[-1] == " ":
+                continue
+            ch = " "
+        out.append(ch); idx.append(i)
+    n = norm(ev)
+    k = "".join(out).find(n)
+    return text[idx[k]: idx[k + len(n) - 1] + 1] if k >= 0 else ev
+
+
 def numbers(s):
     """Every number in a text, commas removed ("1,000" -> "1000"), for the answer-vs-evidence check."""
     return {n.replace(",", "") for n in NUMBER.findall(s)}
@@ -80,12 +97,12 @@ def is_value(v):
 
 def stem(field):
     """Column name without its unit in brackets: "Emission Factor (scf/h)" -> "Emission Factor"."""
-    return re.sub(r"\s*\(.*\)\s*$", "", field).strip()
+    return re.sub(r"\s*\([^()]*\)\s*$", "", field).strip()
 
 
-# tables whose headers can't be phrased as one question (2.5: correlation formulas; 2.7: unlabelled multi-level
-# values; 3.3: three-level cost header); their content still reaches the model through the prose pairs
-SKIP_TABLES = {"Table 2.5", "Table 2.7", "Table 3.3"}
+# tables that can't be phrased as one question (2.5: correlation formulas); their content still reaches the model
+# through the prose pairs. 2.7 and 3.3 have clean multi-level headers since the gold tables replaced Docling's.
+SKIP_TABLES = {"Table 2.5"}
 
 
 def drop_ambiguous(pairs):
@@ -116,11 +133,17 @@ def template_pairs(chunk):
         # footnote letter left after a label ('controller vents A'); not after 'Option'/'Type'/'Level'
         subject = ", ".join(re.sub(r"(?<!Option)(?<!Type)(?<!Level)(?<=[a-z]) [A-C]$", "", v) for _, v in keys)
         words = [k.split() for k, _ in vals]
-        common = [w[0] for w in zip(*words) if len(set(w)) == 1] if len(vals) > 1 else []
+        common = []                                      # the words every value column starts with (a prefix, not every position that happens to agree)
+        for w in (zip(*words) if len(vals) > 1 else []):
+            if len(set(w)) > 1:
+                break
+            common.append(w[0])
         stems = {stem(k) for k, _ in vals}
         if len(common) >= 2 and len(stems) > 1:   # "Methane Emissions Factor scm/event", "... scf/event"
-            what = " ".join(common)
-            answer_vals = "; ".join(f"{v} {' '.join(k.split()[len(common):]).strip('()')}" for k, v in vals)
+            what = re.sub(r"\s+for$", "", " ".join(common))          # 'Emission Factor (g/h/component) for' + '3 g/h Leak Definition'
+            rest = lambda k: " ".join(k.split()[len(common):]).strip("()")
+            # a column that starts with a number (a leak definition) goes before its value, so '3 g/h Leak Definition: 0.019' is not read as two numbers
+            answer_vals = "; ".join(f"{rest(k)}: {v}" if re.match(r"\d", rest(k)) else f"{v} {rest(k)}" for k, v in vals)
         elif len(stems) == 1:          # one quantity in several units: "4.9 scf/hour/component; 0.14 scm/hour/component"
             what = stems.pop()
             unit = lambda k: (re.search(r"\((.*)\)", k) or [None, ""])[1]
@@ -317,7 +340,7 @@ def cached_llm_pairs(chunks, drops):
             out.append({"chunk_id": home["id"], "doc": home["doc"], "section": home["section"], "type": p["type"],
                         "source": "llm", "generator": p.get("generator", "gemini"), "kind": p.get("kind"), "holdout": bool(p.get("holdout")),
                         "question": p["question"].strip(), "answer": p["answer"].strip(),
-                        "evidence": p["evidence"].strip()})
+                        "evidence": snap(p["evidence"], home["text"]).strip()})
     covered = {p["chunk_id"] for p in out}
     drops["prose chunk without LLM pairs"] += sum(1 for c in chunks if wants_llm(c) and c["id"] not in covered)
     return out
@@ -339,6 +362,10 @@ def self_check():
     assert drop_ambiguous([a, b, dict(a, answer=a["answer"].replace("CTU", "CTS"))])[1] == 2
     ok = {"type": "why", "question": "q", "answer": "It is 4.9.", "evidence": "Valve; Leaker"}
     assert check_pair(dict(ok, evidence="Leaker Emission Factor (scf/hour/component): 4.9"), line) is None
+    t27 = dict(chunk, text="Table 2.7: Leaks: Component Type: Valves; Emission Factor Type: leak; Emission Factor (g/h/component) for 3 g/h Leak Definition: 55; "
+                           "Emission Factor (g/h/component) for 6 g/h Leak Definition: 73.")
+    assert "3 g/h Leak Definition: 55; 6 g/h Leak Definition: 73" in template_pairs(t27)[0]["answer"], template_pairs(t27)[0]["answer"]
+    assert snap("table 2.3 – x", "A  Table 2.3 - X, y") == "Table 2.3 - X"          # dash, case and spacing follow the chunk
     assert check_pair(dict(ok, evidence="Valve; Leaker"), line) == "answer number not in evidence"
     assert check_pair(dict(ok, evidence="not in the text"), line) == "evidence not verbatim in chunk"
 

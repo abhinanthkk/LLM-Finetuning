@@ -27,8 +27,8 @@ Conventional wells typically do not require production stimulation due to the we
 
 Completions and workovers well may be configured in a variety of ways, as shown in Table 8.1.
 
-Table 8.1: Configurations for Well Venting/Flaring during Well Completions for Hydraulically Fractured Gas Wells: Configuration: During completion of hydraulically fractured gas well, well is produced to a pit or tanks where water, hydrocarbon liquids, and sand are captured and slugs of gas vented to the atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated.
-Table 8.1: Configurations for Well Venting/Flaring during Well Completions for Hydraulically Fractured Gas Wells: Configuration: During completion of hydraulically fractured gas well, reduced emission (green) completion is implemented, using speciality flow- back equipment if necessary, and flowback gas is routed to sales or flare as soon as feasible (e.g., gas content of flowback is sufficient) rather than vent to the atmosphere. Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no methane emissions).
+Table 8.1: Configurations for Well Venting/Flaring during Well Completions for Hydraulically Fractured Gas Wells: Configuration: During completion of hydraulically fractured gas well, well is produced to a pit or tanks where water, hydrocarbon liquids, and sand are captured and slugs of gas vented to the atmosphere. Exhibit A; Mitigated or Unmitigated: Unmitigated.
+Table 8.1: Configurations for Well Venting/Flaring during Well Completions for Hydraulically Fractured Gas Wells: Configuration: During completion of hydraulically fractured gas well, reduced emission (green) completion is implemented, using speciality flow-back equipment if necessary, and flowback gas is routed to sales or flare as soon as feasible (e.g., gas content of flowback is sufficient) rather than vent to the atmosphere. Exhibit B; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no methane emissions).
 
 [Table 8.1: Configurations for Completions Gas Wells]
 

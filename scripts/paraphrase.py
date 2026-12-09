@@ -65,8 +65,12 @@ def main():
     ap.add_argument("--only-missing", action="store_true", help="retry questions that got no rewording, keep the rest")
     ap.add_argument("--top-up", action="store_true", help="ask again for questions with fewer than 4 rewordings and add the new ones")
     ap.add_argument("--new-only", action="store_true", help="only pairs that are not in data/qa/split_frozen.json (the frozen split must not change)")
+    ap.add_argument("--ids", help="JSON file with a list of pair ids: only these pairs (use with --only-missing so the rest is kept)")
     args = ap.parse_args()
     pairs = [json.loads(l) for l in open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8")][:args.limit]
+    if args.ids:
+        keep = set(json.loads(Path(args.ids).read_text(encoding="utf-8")))
+        pairs = [p for p in pairs if p["id"] in keep]
     previous = {}
     if args.new_only:
         frozen = json.loads((ROOT / "data/qa/split_frozen.json").read_text(encoding="utf-8"))

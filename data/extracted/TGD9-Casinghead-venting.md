@@ -21,10 +21,10 @@ For the purposes of the OGMP, Partners will quantify and evaluate for mitigation
 
 1 For reporting purposes as described in the CCAC Oil and Gas Methane Partnership Framework, Section 3.
 
-Table 9.1: Configurations for Casinghead Gas Venting: Configuration: Casinghead gas is vented directly to the atmosphere, either continuously or periodically to relieve pressure build-up. Exhibit; Mitigated or Unmitigated: Unmitigated.
-Table 9.1: Configurations for Casinghead Gas Venting: Configuration: Casinghead gas is recovered by a wellhead compressor/vapor recovery unit (VRU) and routed to sales or for on-site use. Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION A).
-Table 9.1: Configurations for Casinghead Gas Venting: Configuration: Casinghead gas is routed to tanks with new or existing VRU systems and routed to sales or for on-site use.; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION B).
-Table 9.1: Configurations for Casinghead Gas Venting: Configuration: Casinghead gas is routed to a flare. 2 Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no emissions) (OPTION C).
+Table 9.1: Configurations for Casinghead Gas Venting: Configuration: Casinghead gas is vented directly to the atmosphere, either continuously or periodically to relieve pressure build-up. Exhibit A; Mitigated or Unmitigated: Unmitigated.
+Table 9.1: Configurations for Casinghead Gas Venting: Configuration: Casinghead gas is recovered by a wellhead compressor/vapor recovery unit (VRU) and routed to sales or for on-site use. Exhibit B; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no emissions) (OPTION A).
+Table 9.1: Configurations for Casinghead Gas Venting: Configuration: Casinghead gas is routed to tanks with new or existing VRU systems and routed to sales or for on-site use.; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no emissions) (OPTION B).
+Table 9.1: Configurations for Casinghead Gas Venting: Configuration: Casinghead gas is routed to a flare. Exhibit C; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no emissions) (OPTION C).
 
 [Table 9.1: Configurations for]
 
@@ -138,10 +138,10 @@ https://www.epa.gov/sites/production/files/2016-06/documents/installcompressors.
 
 The primary benefit of this project is the additional revenue received from the increased oil production. Secondary benefits include the sales of previously uncollected associated gas and the reduction in emissions. As illustrated in the example in Table 9.2, the value of the recovered gas would be $104,800 annually based on a gas price of $3 per thousand Standard cubic feet (Mscf) - a quick payback for this project. The value of the increased oil production, however, is likely to be even greater.
 
-Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: Capital Cost; Implementation Costs: $12,500; Annual Costs: -.
-Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: Installation Costs; Implementation Costs: $18,750; Annual Costs: -.
-Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: O&M Costs (Electricity); Implementation Costs: -; Annual Costs: $7,350.
-Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: Gas Savings D; Implementation Costs: -; Annual Costs: -$104,800.
+Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: Capital Cost; Implementation Costs: $12,500.
+Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: Installation Costs; Implementation Costs: $18,750.
+Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: O&M Costs (Electricity); Annual Costs: $7,350.
+Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: Gas Savings; Annual Costs: -$104,800.
 Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario): Project Component: Total; Implementation Costs: $31,250; Annual Costs: -$97,450.
 
 [Table 9.2: Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario)]

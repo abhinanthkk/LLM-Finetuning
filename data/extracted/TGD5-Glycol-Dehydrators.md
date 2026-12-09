@@ -29,12 +29,12 @@ Additional motive gas and some of the dissolved gas can be separated from the ri
 
 Glycol dehydrator systems may be configured in a variety of ways. Some options include the following:
 
-Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator does not have a flash tank separator and regenerator vents are routed to the atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated.
-Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator has a flash tank separator that vents to atmosphere. Exhibit; Mitigated or Unmitigated: Unmitigated.
+Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator does not have a flash tank separator and regenerator vents are routed to the atmosphere. Exhibit A; Mitigated or Unmitigated: Unmitigated.
+Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator has a flash tank separator that vents to atmosphere. Exhibit B; Mitigated or Unmitigated: Unmitigated.
 Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator uses stripping gas (natural gas) in the regenerator that vents with the steam and other gases to the atmosphere.; Mitigated or Unmitigated: Unmitigated.
-Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator has a flash tank separator that directs gas to beneficial use (e.g., fuel gas, low-pressure sales line, compressor suction) or control device (e.g. flare); no stripping gas is used in the regenerator and regenerator vents are routed to the atmosphere. Exhibit; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no methane emissions) (OPTION A).
-Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator system has all vents routed to a flare 2 , VRU, or other beneficial use. Exhibit D; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no methane emissions) (OPTION B(a)).
-Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator has an electric circulation pump and uses no stripping gas (which will eliminate most of the methane, VOC and HAP emissions), and vents to the atmosphere. Exhibit E; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low A or no methane emissions) (OPTION B(b)).
+Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator has a flash tank separator that directs gas to beneficial use (e.g., fuel gas, low-pressure sales line, compressor suction) or control device (e.g. flare); no stripping gas is used in the regenerator and regenerator vents are routed to the atmosphere. Exhibit C; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no methane emissions) (OPTION A).
+Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator system has all vents routed to a flare, VRU, or other beneficial use. Exhibit D; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no methane emissions) (OPTION B(a)).
+Table 5.1: Configurations for Glycol Dehydrators: Configuration: Dehydrator has an electric circulation pump and uses no stripping gas (which will eliminate most of the methane, VOC and HAP emissions), and vents to the atmosphere. Exhibit E; Mitigated or Unmitigated: Mitigated (if confirmed to be functioning with low or no methane emissions) (OPTION B(b)).
 
 [Table 5.1: Configurations for Glycol Dehydrators]
 

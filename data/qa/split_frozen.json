@@ -43,6 +43,10 @@
 "split": "train",
 "q": "How do subsequent annual asset surveys differ from initial first-year surveys regarding core methane emission sources?"
 },
+"Appendix-A-03-q05": {
+"split": "test_seen",
+"q": "What does a field emissions survey collect, per OGMP Appendix A?"
+},
 "Appendix-A-03-q06": {
 "split": "train",
 "q": "Who may carry out a field survey?"
@@ -67,6 +71,10 @@
 "split": "train",
 "q": "Which method does Appendix A consider in principle the most accurate for quantifying methane emissions?"
 },
+"Appendix-A-04-q05": {
+"split": "test_seen",
+"q": "What can measurement contribute when a sound basis is in place, according to OGMP Appendix A?"
+},
 "Appendix-A-04-q06": {
 "split": "train",
 "q": "Is the equipment information in OGMP Appendix A a comprehensive guide?"
@@ -87,6 +95,10 @@
 "split": "train",
 "q": "Which quantification equipment does OGMP Appendix A list for reciprocating compressor rod seal and packing vents?"
 },
+"Appendix-A-06-q03": {
+"split": "test_unseen",
+"q": "Which quantification equipment does Appendix A list for hydrocarbon liquid storage tanks?"
+},
 "Appendix-A-06-q04": {
 "split": "train",
 "q": "Which quantification equipment does Appendix A list for casinghead gas venting?"
@@ -102,6 +114,10 @@
 "Appendix-A-07-q01": {
 "split": "train",
 "q": "Why can a camera operator easily distinguish between a steam plume and a hydrocarbon gas plume when using an infrared camera for leak detection?"
+},
+"Appendix-A-07-q02": {
+"split": "test_unseen",
+"q": "During annual fugitive component and equipment leak surveys with an infrared camera, at what distance should leak detection be performed?"
 },
 "Appendix-A-07-q03": {
 "split": "train",
@@ -163,9 +179,17 @@
 "split": "train",
 "q": "Why is soaping restricted to specific equipment operating temperatures when detecting methane leaks?"
 },
+"Appendix-A-11-q03": {
+"split": "test_unseen",
+"q": "How many components per hour can an operator screen using soaping for methane leak detection?"
+},
 "Appendix-A-11-q04": {
 "split": "train",
 "q": "For methane leak detection, how does the effectiveness of soaping compare between loose fittings and large openings?"
+},
+"Appendix-A-12-q01": {
+"split": "test_seen",
+"q": "What is an Organic Vapor Analyser (OVA) and what concentration range can it measure when detecting methane leaks?"
 },
 "Appendix-A-12-q02": {
 "split": "train",
@@ -179,6 +203,10 @@
 "split": "train",
 "q": "What concentration range can the flame ionization detector of an OVA measure?"
 },
+"Appendix-A-12-q05": {
+"split": "test_unseen",
+"q": "How close must the suction probe of an OVA or TVA be to a seal or opening during screening?"
+},
 "Appendix-A-12-q06": {
 "split": "train",
 "q": "What is recorded as the leak screening value when using an OVA or TVA?"
@@ -187,6 +215,10 @@
 "split": "train",
 "q": "How can OVA and TVA concentrations be converted to approximate mass emission rates?"
 },
+"Appendix-A-13-q01": {
+"split": "test_unseen",
+"q": "How does acoustic leak detection identify internal through-valve leakage in gas piping systems?"
+},
 "Appendix-A-13-q02": {
 "split": "train",
 "q": "Why are acoustic leak detectors effective for inspecting leaking valves associated with elevated vent stacks?"
@@ -194,6 +226,10 @@
 "Appendix-A-13-q03": {
 "split": "train",
 "q": "From what distance can operators use ultrasonic leak detectors to locate methane leaks?"
+},
+"Appendix-A-13-q04": {
+"split": "test_unseen",
+"q": "What do acoustic screening devices detect for through valve leaks?"
 },
 "Appendix-A-13-q05": {
 "split": "train",
@@ -351,6 +387,10 @@
 "split": "train",
 "q": "How is a high volume sampler calibrated before and after a methane leak measurement campaign?"
 },
+"Appendix-A-23-q03": {
+"split": "test_unseen",
+"q": "What is the maximum leak rate measurement capacity of the high volume sampler?"
+},
 "Appendix-A-23-q04": {
 "split": "train",
 "q": "How often is calibration of the high volume sampler recommended?"
@@ -434,6 +474,10 @@
 "TGD1-Pneumatic-controls-and-pumps-02-q03": {
 "split": "train",
 "q": "How do gas pressure regulators compare to other types of natural gas driven pneumatic controllers in terms of atmospheric gas emissions?"
+},
+"TGD1-Pneumatic-controls-and-pumps-02-q04": {
+"split": "test_unseen",
+"q": "What distinguishes an intermittent bleed pneumatic controller from other valve controllers?"
 },
 "TGD1-Pneumatic-controls-and-pumps-03-q01": {
 "split": "train",
@@ -627,6 +671,10 @@
 "split": "train",
 "q": "What default unmitigated emission rate does the OGMP use for a high-bleed pneumatic controller?"
 },
+"TGD1-Pneumatic-controls-and-pumps-17-q05": {
+"split": "test_seen",
+"q": "What default emission rate does the OGMP use for a low-bleed pneumatic controller?"
+},
 "TGD1-Pneumatic-controls-and-pumps-18-q01": {
 "split": "train",
 "q": "What is the typical capital cost of a low-bleed pneumatic controller?"
@@ -675,6 +723,10 @@
 "split": "train",
 "q": "Why can facilities with a centralized power gas system save capital costs when converting to instrument air?"
 },
+"TGD1-Pneumatic-controls-and-pumps-21-q01": {
+"split": "test_unseen",
+"q": "What must be installed to retrofit high-bleed pneumatic controllers to low-bleed, and when is it done?"
+},
 "TGD1-Pneumatic-controls-and-pumps-21-q02": {
 "split": "train",
 "q": "What are the two main requirements for an instrument air system to replace gas pneumatics?"
@@ -686,6 +738,10 @@
 "TGD1-Pneumatic-controls-and-pumps-21-q04": {
 "split": "train",
 "q": "How should an instrument air system be sized when the existing pneumatic gas system has no meter?"
+},
+"TGD1-Pneumatic-controls-and-pumps-21-q05": {
+"split": "test_unseen",
+"q": "What equipment must be installed to convert gas pneumatic controls to instrument air?"
 },
 "TGD1-Pneumatic-controls-and-pumps-22-q01": {
 "split": "train",
@@ -699,6 +755,10 @@
 "split": "train",
 "q": "Why do facilities commonly install two instrument air compressors?"
 },
+"TGD1-Pneumatic-controls-and-pumps-22-q04": {
+"split": "test_unseen",
+"q": "How often are screw-type instrument air compressors overhauled and what does it cost?"
+},
 "TGD1-Pneumatic-controls-and-pumps-22-q05": {
 "split": "train",
 "q": "How is the volume tank sized for an instrument air system and what does it cost?"
@@ -710,6 +770,10 @@
 "TGD1-Pneumatic-controls-and-pumps-23-q02": {
 "split": "train",
 "q": "What are typical equipment and service costs for instrument air dryers?"
+},
+"TGD1-Pneumatic-controls-and-pumps-23-q03": {
+"split": "test_unseen",
+"q": "Where is converting pneumatics to instrument air usually economically viable?"
 },
 "TGD1-Pneumatic-controls-and-pumps-24-q01": {
 "split": "train",
@@ -767,10 +831,6 @@
 "split": "train",
 "q": "What is the Table 1.2 default methane emission factor for high continuous bleed controller vents in gas transmission & storage?"
 },
-"TGD1-Pneumatic-controls-and-pumps-31-q01": {
-"split": "train",
-"q": "For Oil & Gas Production – Pneumatic pumps - Diaphragm (\"Unmitigated\"), what methane emission factor does OGMP Table 1.3 of the Natural Gas Driven Pneumatic Controllers and Pumps guidance give?"
-},
 "TGD1-Pneumatic-controls-and-pumps-31-q03": {
 "split": "train",
 "q": "What is the methane emission factor for Oil & Gas Production – Solar, electric, or instrument air pump (\"Mitigated\") in OGMP Table 1.3 (Natural Gas Driven Pneumatic Controllers and Pumps)?"
@@ -779,13 +839,13 @@
 "split": "train",
 "q": "What is the default methane emission factor for unmitigated piston pneumatic pumps in Table 1.3?"
 },
+"TGD1-Pneumatic-controls-and-pumps-31-q05": {
+"split": "test_seen",
+"q": "What is the default methane emission factor for a solar, electric or instrument air pump in Table 1.3?"
+},
 "TGD1-Pneumatic-controls-and-pumps-31-q06": {
 "split": "train",
 "q": "Which EPA/GRI volume is the data source for the Table 1.3 pneumatic pump emission factors?"
-},
-"TGD1-Pneumatic-controls-and-pumps-32-q01": {
-"split": "train",
-"q": "For Norriseal 1001 38, Level Controller, what average bleed rate does OGMP Table 1.5 of the Natural Gas Driven Pneumatic Controllers and Pumps guidance give?"
 },
 "TGD1-Pneumatic-controls-and-pumps-32-q02": {
 "split": "train",
@@ -798,10 +858,6 @@
 "TGD1-Pneumatic-controls-and-pumps-32-q04": {
 "split": "train",
 "q": "For Generic High-Bleed Controller, Transducer, what average bleed rate does OGMP Table 1.5 of the Natural Gas Driven Pneumatic Controllers and Pumps guidance give?"
-},
-"TGD1-Pneumatic-controls-and-pumps-32-q05": {
-"split": "train",
-"q": "What is the average bleed rate for Fisher Fieldvue DVC6000 30, Positioner in OGMP Table 1.5 (Natural Gas Driven Pneumatic Controllers and Pumps)?"
 },
 "TGD1-Pneumatic-controls-and-pumps-32-q06": {
 "split": "train",
@@ -827,6 +883,10 @@
 "split": "train",
 "q": "According to OGMP Table 1.5 (High-Bleed Pneumatic Devices), what is the average bleed rate for Williams P250, Pump?"
 },
+"TGD1-Pneumatic-controls-and-pumps-33-q02": {
+"split": "test_unseen",
+"q": "What is the average bleed rate for Texsteam 5100, Pump in OGMP Table 1.5 (Natural Gas Driven Pneumatic Controllers and Pumps)?"
+},
 "TGD1-Pneumatic-controls-and-pumps-33-q03": {
 "split": "train",
 "q": "According to OGMP Table 1.5 (High-Bleed Pneumatic Devices), what is the average bleed rate for Generic Diaphragm Pump, Pump?"
@@ -843,6 +903,10 @@
 "split": "train",
 "q": "According to OGMP Table 1.5 (High-Bleed Pneumatic Devices), what is the average bleed rate for Invalco Throttling, Pump?"
 },
+"TGD1-Pneumatic-controls-and-pumps-34-q01": {
+"split": "test_seen",
+"q": "What is the average bleed rate for Invalco CTS-215, Pump in OGMP Table 1.5 (Natural Gas Driven Pneumatic Controllers and Pumps)?"
+},
 "TGD1-Pneumatic-controls-and-pumps-34-q02": {
 "split": "train",
 "q": "Which Invalco CTU-415 pump average bleed rate of 18.00 scm/hr appears in OGMP Table 1.5?"
@@ -850,6 +914,10 @@
 "TGD1-Pneumatic-controls-and-pumps-34-q03": {
 "split": "train",
 "q": "What is the average bleed rate of the Invalco CTS-215 pump in Table 1.5?"
+},
+"TGD1-Pneumatic-controls-and-pumps-34-q04": {
+"split": "test_unseen",
+"q": "Which Invalco CTU pump entry in Table 1.5 has an average bleed rate of 29.26 scm/hr?"
 },
 "TGD1-Pneumatic-controls-and-pumps-34-q05": {
 "split": "train",
@@ -939,6 +1007,10 @@
 "split": "train",
 "q": "Why must Partners' assets undergo directed inspection and maintenance surveys?"
 },
+"TGD2-Fugitives-03-q04": {
+"split": "test_seen",
+"q": "How soon should leaks be repaired according to the fugitives guidance?"
+},
 "TGD2-Fugitives-03-q05": {
 "split": "train",
 "q": "How does Table 2.2 classify an asset that has not implemented a DI&M program?"
@@ -998,6 +1070,10 @@
 "TGD2-Fugitives-06-q02": {
 "split": "train",
 "q": "Which leak screening techniques does the OGMP list for fugitive emissions?"
+},
+"TGD2-Fugitives-06-q03": {
+"split": "test_seen",
+"q": "Which direct measurement technologies can be used to measure fugitive leak rates?"
 },
 "TGD2-Fugitives-06-q04": {
 "split": "train",
@@ -1063,9 +1139,17 @@
 "split": "train",
 "q": "What should Partners do if a detected leak cannot be repaired immediately?"
 },
+"TGD2-Fugitives-10-q01": {
+"split": "test_unseen",
+"q": "How should DI&M survey frequency be adjusted if surveys find many large or recurring leaks?"
+},
 "TGD2-Fugitives-10-q02": {
 "split": "train",
 "q": "What elements should an effective DI&M plan include?"
+},
+"TGD2-Fugitives-10-q03": {
+"split": "test_seen",
+"q": "What are the trade-offs of using an internal team instead of contractors for leak detection and measurement?"
 },
 "TGD2-Fugitives-10-q04": {
 "split": "train",
@@ -1106,6 +1190,10 @@
 "TGD2-Fugitives-12-q04": {
 "split": "train",
 "q": "What capital cost does the fugitives guidance estimate for an internal team's leak screening and measurement equipment?"
+},
+"TGD2-Fugitives-12-q05": {
+"split": "test_seen",
+"q": "What does the FLIR Model GF320 infrared camera cost in the fugitives guidance estimate?"
 },
 "TGD2-Fugitives-12-q06": {
 "split": "train",
@@ -1179,6 +1267,10 @@
 "split": "train",
 "q": "According to OGMP Table 2.3 (Onshore Operations Methane Emission Factors), what is the leaker emission factor for All Components – Gas Service, Pressure Relief Valve?"
 },
+"TGD2-Fugitives-15-q06": {
+"split": "test_unseen",
+"q": "What is the leaker emission factor for All Components – Gas Service, Pump Seal in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?"
+},
 "TGD2-Fugitives-15-q07": {
 "split": "train",
 "q": "What are leaker emission factors and when are they applied for fugitive emissions?"
@@ -1235,6 +1327,10 @@
 "split": "train",
 "q": "For All Components – Heavy Crude Service, Open-Ended Line, what leaker emission factor does OGMP Table 2.3 of the Fugitive Component and Equipment Leaks guidance give?"
 },
+"TGD2-Fugitives-17-q06": {
+"split": "test_unseen",
+"q": "What is the leaker emission factor for All Components – Heavy Crude Service, Pump in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?"
+},
 "TGD2-Fugitives-17-q07": {
 "split": "train",
 "q": "What is the leaker emission factor for All Components – Heavy Crude Service, Agitator Seal in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?"
@@ -1271,6 +1367,10 @@
 "split": "train",
 "q": "What is the leaker emission factor for Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service, Connector in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?"
 },
+"TGD2-Fugitives-19-q02": {
+"split": "test_seen",
+"q": "What is the leaker emission factor for Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service, Open-Ended Line in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?"
+},
 "TGD2-Fugitives-19-q03": {
 "split": "train",
 "q": "For Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service, Pressure Relief Valve, what leaker emission factor does OGMP Table 2.3 of the Fugitive Component and Equipment Leaks guidance give?"
@@ -1287,229 +1387,177 @@
 "split": "train",
 "q": "What is the Table 2.3 leaker emission factor for open-ended lines in gas service at onshore natural gas processing plants?"
 },
-"TGD2-Fugitives-20-q01": {
-"split": "train",
-"q": "For Gas, Compressor Seals, GV, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-20-q02": {
-"split": "train",
-"q": "For Gas, Connector, GV, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-20-q03": {
-"split": "train",
-"q": "For Gas, Connector, LL, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
+"TGD2-Fugitives-19-q07": {
+"split": "test_seen",
+"q": "What is the Table 2.3 leaker emission factor for pressure relief valves at onshore natural gas processing plants (gas service)?"
 },
 "TGD2-Fugitives-20-q04": {
 "split": "train",
 "q": "What is the EF for Gas, Control Valve, GV in OGMP Table 2.4 (Fugitive Component and Equipment Leaks)?"
 },
-"TGD2-Fugitives-20-q05": {
-"split": "train",
-"q": "According to OGMP Table 2.4 (Emission Factors for Fugitive Emissions After the Implementation of a Formal DI&M Program), what is the EF for Gas, Open-Ended Line, All?"
-},
-"TGD2-Fugitives-20-q06": {
-"split": "train",
-"q": "For Gas, Pressure Relief Valve, All, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-21-q01": {
-"split": "train",
-"q": "According to OGMP Table 2.4 (Emission Factors for Fugitive Emissions After the Implementation of a Formal DI&M Program), what is the EF for Gas, Pump Seal, All?"
-},
-"TGD2-Fugitives-21-q02": {
-"split": "train",
-"q": "What is the EF for Gas, Regulator, All in OGMP Table 2.4 (Fugitive Component and Equipment Leaks)?"
-},
-"TGD2-Fugitives-21-q03": {
-"split": "train",
-"q": "What is the EF for Gas, Valve, GV in OGMP Table 2.4 (Fugitive Component and Equipment Leaks)?"
-},
-"TGD2-Fugitives-21-q04": {
+"TGD2-Fugitives-21-q05": {
 "split": "train",
 "q": "For Gas, Valve, LL, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
 },
-"TGD2-Fugitives-21-q05": {
+"TGD2-Fugitives-22-q01": {
 "split": "train",
 "q": "For Oil, Compressor Seals, GV, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
 },
-"TGD2-Fugitives-21-q06": {
+"TGD2-Fugitives-22-q02": {
 "split": "train",
 "q": "What is the EF for Oil, Connector, GV in OGMP Table 2.4 (Fugitive Component and Equipment Leaks)?"
 },
-"TGD2-Fugitives-21-q07": {
-"split": "train",
-"q": "For Oil, Connector, LL, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-22-q01": {
-"split": "train",
-"q": "According to OGMP Table 2.4 (Emission Factors for Fugitive Emissions After the Implementation of a Formal DI&M Program), what is the EF for Oil, Control Valve, GV?"
-},
-"TGD2-Fugitives-22-q02": {
-"split": "train",
-"q": "For Oil, Open-Ended Line, All, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-22-q03": {
-"split": "train",
-"q": "For Oil, Pressure Relief Valve, All, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-22-q04": {
-"split": "train",
-"q": "According to OGMP Table 2.4 (Emission Factors for Fugitive Emissions After the Implementation of a Formal DI&M Program), what is the EF for Oil, Pump Seal, All?"
-},
-"TGD2-Fugitives-22-q05": {
-"split": "train",
-"q": "For Oil, Regulator, All, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-22-q06": {
-"split": "train",
-"q": "According to OGMP Table 2.4 (Emission Factors for Fugitive Emissions After the Implementation of a Formal DI&M Program), what is the EF for Oil, Valve, GV?"
-},
-"TGD2-Fugitives-22-q07": {
-"split": "train",
-"q": "For Oil, Valve, LL, what EF does OGMP Table 2.4 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-23-q01": {
-"split": "train",
-"q": "How are TOC leak emissions converted to methane emissions?"
-},
-"TGD2-Fugitives-23-q02": {
-"split": "train",
-"q": "What correlation equation does OGMP Table 2.5 give for valves, all services?"
-},
-"TGD2-Fugitives-23-q03": {
-"split": "train",
-"q": "What are the pegged values at 10,000 ppm and 100,000 ppm for valves in Table 2.5?"
-},
-"TGD2-Fugitives-23-q04": {
-"split": "train",
-"q": "What is the default zero emission rate in scf/hr/source for valves in Table 2.5?"
-},
-"TGD2-Fugitives-23-q05": {
-"split": "train",
-"q": "What correlation equation does Table 2.5 give for pump seals?"
-},
 "TGD2-Fugitives-23-q06": {
-"split": "train",
-"q": "What are the pegged values at 10,000 ppm and 100,000 ppm for pump seals in Table 2.5?"
-},
-"TGD2-Fugitives-23-q07": {
 "split": "train",
 "q": "What does THC stand for in the fugitives guidance?"
 },
 "TGD2-Fugitives-24-q01": {
 "split": "train",
-"q": "What correlation equation does OGMP Table 2.5 give for connectors, all services?"
+"q": "How are TOC leak emissions converted to methane emissions?"
 },
 "TGD2-Fugitives-24-q02": {
 "split": "train",
-"q": "What is the pegged emission factor at 10,000 ppm for connectors in Table 2.5?"
+"q": "What correlation equation does OGMP Table 2.5 give for valves, all services?"
+},
+"TGD2-Fugitives-24-q03": {
+"split": "train",
+"q": "What are the pegged values at 10,000 ppm and 100,000 ppm for valves in Table 2.5?"
 },
 "TGD2-Fugitives-24-q04": {
 "split": "train",
-"q": "What correlation equation does Table 2.5 give for flanges?"
+"q": "What is the default zero emission rate in scf/hr/source for valves in Table 2.5?"
 },
 "TGD2-Fugitives-24-q05": {
 "split": "train",
-"q": "What are the pegged values at 10,000 ppm and 100,000 ppm for flanges in Table 2.5?"
+"q": "What correlation equation does Table 2.5 give for pump seals?"
 },
 "TGD2-Fugitives-24-q06": {
 "split": "train",
-"q": "What correlation equation does Table 2.5 give for open-end lines?"
+"q": "What are the pegged values at 10,000 ppm and 100,000 ppm for pump seals in Table 2.5?"
 },
 "TGD2-Fugitives-24-q07": {
 "split": "train",
-"q": "What pegged values does Table 2.5 give for open-end lines at 10,000 ppm and 100,000 ppm?"
+"q": "What correlation equation does OGMP Table 2.5 give for connectors, all services?"
+},
+"TGD2-Fugitives-24-q08": {
+"split": "train",
+"q": "What is the pegged emission factor at 10,000 ppm for connectors in Table 2.5?"
+},
+"TGD2-Fugitives-24-q09": {
+"split": "test_unseen",
+"q": "What is the default zero emission rate in scf/hr/source for connectors in Table 2.5?"
 },
 "TGD2-Fugitives-25-q01": {
 "split": "train",
-"q": "According to OGMP Table 2.6 (Default GRI\\EPA Methane Composition), what is the average CH4 composition and uncertainty for Production?"
+"q": "What correlation equation does Table 2.5 give for flanges?"
 },
 "TGD2-Fugitives-25-q02": {
 "split": "train",
-"q": "What is the average CH4 composition and uncertainty for Gas Processing in OGMP Table 2.6 (Fugitive Component and Equipment Leaks)?"
+"q": "What are the pegged values at 10,000 ppm and 100,000 ppm for flanges in Table 2.5?"
 },
 "TGD2-Fugitives-25-q03": {
 "split": "train",
-"q": "What is the average CH4 composition and uncertainty for Transmission in OGMP Table 2.6 (Fugitive Component and Equipment Leaks)?"
+"q": "What correlation equation does Table 2.5 give for open-end lines?"
 },
 "TGD2-Fugitives-25-q04": {
 "split": "train",
-"q": "For Distribution, what average CH4 composition and uncertainty does OGMP Table 2.6 of the Fugitive Component and Equipment Leaks guidance give?"
-},
-"TGD2-Fugitives-25-q05": {
-"split": "train",
-"q": "When should the correlation equations versus pegged emission factors be used for Method 21 screening values?"
-},
-"TGD2-Fugitives-25-q06": {
-"split": "train",
-"q": "What emission rate should be used for components that are not leaking under Method 21?"
-},
-"TGD2-Fugitives-25-q07": {
-"split": "train",
-"q": "Which emission factors apply when leakers are detected with optical gas imaging?"
+"q": "What pegged values does Table 2.5 give for open-end lines at 10,000 ppm and 100,000 ppm?"
 },
 "TGD2-Fugitives-26-q01": {
 "split": "train",
-"q": "Which API publication is cited for Table E-4 in the fugitives guidance?"
+"q": "According to OGMP Table 2.6 (Default GRI\\EPA Methane Composition), what is the average CH4 composition and uncertainty for Production?"
 },
 "TGD2-Fugitives-26-q02": {
 "split": "train",
-"q": "What is the no-leak emission factor for valves at a 3 g/h leak definition in OGMP Table 2.7?"
+"q": "What is the average CH4 composition and uncertainty for Gas Processing in OGMP Table 2.6 (Fugitive Component and Equipment Leaks)?"
 },
 "TGD2-Fugitives-26-q03": {
 "split": "train",
-"q": "What no-leak emission factors does Table 2.7 give for valves at the 6, 30 and 60 g/h leak definitions?"
+"q": "What is the average CH4 composition and uncertainty for Transmission in OGMP Table 2.6 (Fugitive Component and Equipment Leaks)?"
 },
 "TGD2-Fugitives-26-q04": {
 "split": "train",
+"q": "For Distribution, what average CH4 composition and uncertainty does OGMP Table 2.6 of the Fugitive Component and Equipment Leaks guidance give?"
+},
+"TGD2-Fugitives-26-q06": {
+"split": "train",
+"q": "When should the correlation equations versus pegged emission factors be used for Method 21 screening values?"
+},
+"TGD2-Fugitives-26-q07": {
+"split": "train",
+"q": "What emission rate should be used for components that are not leaking under Method 21?"
+},
+"TGD2-Fugitives-26-q08": {
+"split": "train",
+"q": "Which emission factors apply when leakers are detected with optical gas imaging?"
+},
+"TGD2-Fugitives-26-q09": {
+"split": "train",
+"q": "What is the no-leak emission factor for valves at a 3 g/h leak definition in OGMP Table 2.7?"
+},
+"TGD2-Fugitives-26-q10": {
+"split": "train",
+"q": "What no-leak emission factors does Table 2.7 give for valves at the 6, 30 and 60 g/h leak definitions?"
+},
+"TGD2-Fugitives-27-q05": {
+"split": "train",
 "q": "What leak emission factor does Table 2.7 give for valves at a 3 g/h leak definition?"
 },
-"TGD2-Fugitives-26-q05": {
-"split": "train",
-"q": "In what year was the optical gas imaging emission factor derivation paper by Epperson, Siegell and Ritter published, per the fugitives guidance?"
-},
-"TGD2-Fugitives-27-q01": {
+"TGD2-Fugitives-27-q06": {
 "split": "train",
 "q": "What are the no-leak emission factors for pumps and compressors at the 3, 6, 30 and 60 g/h leak definitions in OGMP Table 2.7?"
 },
-"TGD2-Fugitives-27-q02": {
+"TGD2-Fugitives-27-q07": {
 "split": "train",
 "q": "What are the leak emission factors for pumps and compressors in Table 2.7?"
 },
-"TGD2-Fugitives-27-q03": {
+"TGD2-Fugitives-27-q08": {
 "split": "train",
 "q": "What no-leak emission factor does Table 2.7 give for flanges at the 3 g/h leak definition?"
 },
-"TGD2-Fugitives-27-q04": {
+"TGD2-Fugitives-27-q09": {
 "split": "train",
 "q": "What is the Table 2.7 leak emission factor for pumps and compressors at the 60 g/h leak definition?"
 },
-"TGD2-Fugitives-28-q01": {
-"split": "train",
-"q": "What leak threshold separates leak and no-leak emission factors for optical gas imaging?"
-},
-"TGD2-Fugitives-28-q02": {
-"split": "train",
-"q": "What leak emission factors does Table 2.7 give for flanges at the 3, 6, 30 and 60 g/h leak definitions?"
-},
-"TGD2-Fugitives-28-q03": {
-"split": "train",
-"q": "What no-leak emission factors does Table 2.7 give for other components at the 3, 6, 30 and 60 g/h leak definitions?"
-},
 "TGD2-Fugitives-28-q04": {
 "split": "train",
-"q": "What leak emission factors does Table 2.7 give for other components?"
+"q": "Which API publication is cited for Table E-4 in the fugitives guidance?"
 },
 "TGD2-Fugitives-28-q05": {
 "split": "train",
-"q": "What does g/h mean in Table 2.7 and which leak definition is it based on?"
+"q": "What leak emission factors does Table 2.7 give for flanges at the 3, 6, 30 and 60 g/h leak definitions?"
+},
+"TGD2-Fugitives-28-q06": {
+"split": "train",
+"q": "What no-leak emission factors does Table 2.7 give for other components at the 3, 6, 30 and 60 g/h leak definitions?"
+},
+"TGD2-Fugitives-28-q07": {
+"split": "train",
+"q": "What leak emission factors does Table 2.7 give for other components?"
 },
 "TGD2-Fugitives-29-q01": {
 "split": "train",
-"q": "Which leak definition should Partners use for OGI emission factors if they have no information about the instrument?"
+"q": "What leak threshold separates leak and no-leak emission factors for optical gas imaging?"
 },
 "TGD2-Fugitives-29-q02": {
 "split": "train",
+"q": "Which leak definition should Partners use for OGI emission factors if they have no information about the instrument?"
+},
+"TGD2-Fugitives-29-q03": {
+"split": "train",
 "q": "How should methane emissions calculated in mass be converted to volume for fugitive leaks?"
+},
+"TGD2-Fugitives-29-q04": {
+"split": "train",
+"q": "In what year was the optical gas imaging emission factor derivation paper by Epperson, Siegell and Ritter published, per the fugitives guidance?"
+},
+"TGD2-Fugitives-29-q05": {
+"split": "train",
+"q": "What does g/h mean in Table 2.7 and which leak definition is it based on?"
+},
+"TGD2-Fugitives-29-q06": {
+"split": "test_seen",
+"q": "Which factors should be used to quantify a leak that can be seen with a gas imaging camera?"
 },
 "TGD3-Centrifugal-Compressors-01-q01": {
 "split": "train",
@@ -1534,6 +1582,10 @@
 "TGD3-Centrifugal-Compressors-02-q03": {
 "split": "train",
 "q": "How should Partners check that mitigated wet seal compressor degassing systems are working?"
+},
+"TGD3-Centrifugal-Compressors-02-q04": {
+"split": "test_unseen",
+"q": "What equipment failures can cause higher emissions from a mitigated centrifugal compressor seal system?"
 },
 "TGD3-Centrifugal-Compressors-03-q01": {
 "split": "train",
@@ -1607,13 +1659,13 @@
 "split": "train",
 "q": "When should Partners use the emission factor method for centrifugal compressor seal emissions?"
 },
-"TGD3-Centrifugal-Compressors-06-q01": {
-"split": "train",
-"q": "What is the methane emission factor for Centrifugal compressor with wet seal (\"Unmitigated\") in OGMP Table 3.2 (Centrifugal Compressors with “Wet” (Oil) Seals)?"
-},
 "TGD3-Centrifugal-Compressors-06-q02": {
 "split": "train",
 "q": "At what standard conditions are the OGMP default emission factors for wet seal centrifugal compressors given?"
+},
+"TGD3-Centrifugal-Compressors-06-q03": {
+"split": "test_unseen",
+"q": "What data are the OGMP default wet seal centrifugal compressor emission factors based on?"
 },
 "TGD3-Centrifugal-Compressors-07-q01": {
 "split": "train",
@@ -1655,31 +1707,39 @@
 "split": "train",
 "q": "What share of unmitigated emissions does a mitigated centrifugal compressor with degassing recovery emit?"
 },
+"TGD3-Centrifugal-Compressors-09-q06": {
+"split": "test_seen",
+"q": "What does a wet seal degassing recovery system cost per wet seal compressor?"
+},
+"TGD3-Centrifugal-Compressors-09-q07": {
+"split": "test_seen",
+"q": "What is the total installation and equipment cost for a four-compressor station?"
+},
 "TGD3-Centrifugal-Compressors-09-q08": {
 "split": "train",
 "q": "What seal and demisting assumptions does the $33,000 estimate use?"
 },
-"TGD3-Centrifugal-Compressors-10-q01": {
+"TGD3-Centrifugal-Compressors-10-q05": {
 "split": "train",
 "q": "How much does an individual seal oil/gas disengagement vessel cost for a centrifugal compressor?"
 },
-"TGD3-Centrifugal-Compressors-10-q02": {
+"TGD3-Centrifugal-Compressors-10-q06": {
 "split": "train",
 "q": "What station layout is assumed in the OGMP cost scenarios for wet seal degassing recovery?"
 },
-"TGD3-Centrifugal-Compressors-10-q03": {
+"TGD3-Centrifugal-Compressors-10-q07": {
 "split": "train",
 "q": "What is the capital cost of seal oil gas disengagement vessels for one centrifugal compressor in OGMP Table 3.3?"
 },
-"TGD3-Centrifugal-Compressors-10-q04": {
+"TGD3-Centrifugal-Compressors-10-q08": {
 "split": "train",
 "q": "What is the capital cost of seal oil gas disengagement vessels for the four-compressor station in Table 3.3?"
 },
-"TGD3-Centrifugal-Compressors-10-q05": {
+"TGD3-Centrifugal-Compressors-10-q09": {
 "split": "train",
 "q": "What is the capital cost of a low-quality gas seal oil gas demister in Table 3.3?"
 },
-"TGD3-Centrifugal-Compressors-10-q06": {
+"TGD3-Centrifugal-Compressors-10-q10": {
 "split": "train",
 "q": "What are the total capital costs of a wet seal degassing recovery system in Table 3.3?"
 },
@@ -1687,9 +1747,21 @@
 "split": "train",
 "q": "What is the total disengagement vessel cost per centrifugal compressor with two wet seals?"
 },
+"TGD3-Centrifugal-Compressors-11-q02": {
+"split": "test_unseen",
+"q": "How much does a single-stage seal oil gas demister/filter system cost?"
+},
+"TGD3-Centrifugal-Compressors-11-q03": {
+"split": "test_seen",
+"q": "Why might a second high-efficiency demister be needed when recovered seal oil gas is used as turbine fuel?"
+},
 "TGD3-Centrifugal-Compressors-11-q04": {
 "split": "train",
 "q": "What does the capital cost of each seal oil gas disengagement vessel include?"
+},
+"TGD3-Centrifugal-Compressors-11-q05": {
+"split": "test_unseen",
+"q": "What vessel size and design pressure does Table 3.3 assume for the seal oil gas disengagement vessels?"
 },
 "TGD3-Centrifugal-Compressors-11-q06": {
 "split": "train",
@@ -1706,6 +1778,10 @@
 "TGD3-Centrifugal-Compressors-12-q02": {
 "split": "train",
 "q": "What are the average unmitigated methane emissions from centrifugal compressor wet seal degassing?"
+},
+"TGD3-Centrifugal-Compressors-12-q03": {
+"split": "test_unseen",
+"q": "How much methane is recovered per centrifugal compressor with wet seal degassing recovery?"
 },
 "TGD3-Centrifugal-Compressors-12-q04": {
 "split": "train",
@@ -1787,6 +1863,10 @@
 "split": "train",
 "q": "How is the methane reduction from converting a centrifugal compressor to dry seals determined?"
 },
+"TGD3-Centrifugal-Compressors-19-q01": {
+"split": "test_seen",
+"q": "What ancillary equipment do dry seal systems require and what does it cost?"
+},
 "TGD3-Centrifugal-Compressors-19-q02": {
 "split": "train",
 "q": "How much do tandem dry seals cost per inch of shaft diameter in the OGMP centrifugal compressors guidance?"
@@ -1847,6 +1927,14 @@
 "split": "train",
 "q": "What materials are reciprocating compressor packing rings made from?"
 },
+"TGD4-Reciprocating-Compressors-02-q01": {
+"split": "test_unseen",
+"q": "How much gas does a new, properly fitted rod packing system leak on small to medium production compressors?"
+},
+"TGD4-Reciprocating-Compressors-02-q02": {
+"split": "test_seen",
+"q": "What determines how much a reciprocating compressor rod packing system leaks?"
+},
 "TGD4-Reciprocating-Compressors-02-q03": {
 "split": "train",
 "q": "Why is lubricating oil injected into reciprocating compressor rod packing?"
@@ -1854,6 +1942,10 @@
 "TGD4-Reciprocating-Compressors-02-q04": {
 "split": "train",
 "q": "What does the leakage of a rod packing system depend on?"
+},
+"TGD4-Reciprocating-Compressors-02-q05": {
+"split": "test_unseen",
+"q": "How much gas may a new, properly fitted packing system on a small to medium size production compressor lose?"
 },
 "TGD4-Reciprocating-Compressors-04-q01": {
 "split": "train",
@@ -1875,6 +1967,10 @@
 "split": "train",
 "q": "What device makes a reciprocating compressor rod distance piece or packing case a mitigated configuration in Table 4.1?"
 },
+"TGD4-Reciprocating-Compressors-04-q06": {
+"split": "test_unseen",
+"q": "What is Mitigation Option B for reciprocating compressor rod packing vents?"
+},
 "TGD4-Reciprocating-Compressors-05-q01": {
 "split": "train",
 "q": "What counts as excessive rod packing leakage on a reciprocating compressor?"
@@ -1886,6 +1982,10 @@
 "TGD4-Reciprocating-Compressors-05-q03": {
 "split": "train",
 "q": "Why might a Partner delay repairing reciprocating compressor rod packing leaks until the next maintenance stop?"
+},
+"TGD4-Reciprocating-Compressors-05-q04": {
+"split": "test_unseen",
+"q": "What is the optimal mitigation approach for reciprocating compressor rod packing where stops are hard to schedule?"
 },
 "TGD4-Reciprocating-Compressors-06-q01": {
 "split": "train",
@@ -1919,6 +2019,10 @@
 "split": "train",
 "q": "Where are rod packing emissions typically routed on a reciprocating compressor?"
 },
+"TGD4-Reciprocating-Compressors-07-q05": {
+"split": "test_seen",
+"q": "When does rod packing normally leak more gas through the packing case?"
+},
 "TGD4-Reciprocating-Compressors-07-q06": {
 "split": "train",
 "q": "Under what conditions should Partners conduct reciprocating compressor measurements?"
@@ -1951,6 +2055,10 @@
 "split": "train",
 "q": "What average numbers of cylinders are used for gathering and boosting, processing, transmission and storage?"
 },
+"TGD4-Reciprocating-Compressors-09-q05": {
+"split": "test_seen",
+"q": "What is the reciprocating compressor emission factor a composite of?"
+},
 "TGD4-Reciprocating-Compressors-10-q01": {
 "split": "train",
 "q": "According to OGMP Table 4.2 (Default Emission Factors for Reciprocating Compressor Rod Packing), what is the methane emission factor for Production (Well Pads)?"
@@ -1978,6 +2086,10 @@
 "TGD4-Reciprocating-Compressors-11-q02": {
 "split": "train",
 "q": "What does Mitigation Option A involve for reciprocating compressor rod packing?"
+},
+"TGD4-Reciprocating-Compressors-11-q03": {
+"split": "test_unseen",
+"q": "Why does the reciprocating compressors guidance refer to a maximum replacement frequency for rod packing?"
 },
 "TGD4-Reciprocating-Compressors-11-q04": {
 "split": "train",
@@ -2011,6 +2123,10 @@
 "split": "train",
 "q": "Which components may be replaced when maintaining reciprocating compressor rod packing?"
 },
+"TGD4-Reciprocating-Compressors-14-q03": {
+"split": "test_unseen",
+"q": "What does a regular time-based packing replacement schedule fail to account for?"
+},
 "TGD4-Reciprocating-Compressors-15-q01": {
 "split": "train",
 "q": "Which factors affect the emission reductions from replacing reciprocating compressor rod packing?"
@@ -2034,6 +2150,10 @@
 "TGD4-Reciprocating-Compressors-15-q06": {
 "split": "train",
 "q": "What is the economic replacement threshold for reciprocating compressor packing rings?"
+},
+"TGD4-Reciprocating-Compressors-16-q01": {
+"split": "test_unseen",
+"q": "What leak reduction pays back a reciprocating compressor packing ring replacement in one year?"
 },
 "TGD4-Reciprocating-Compressors-16-q02": {
 "split": "train",
@@ -2103,6 +2223,10 @@
 "split": "train",
 "q": "What does a flash tank separator do in a glycol dehydrator system?"
 },
+"TGD5-Glycol-Dehydrators-02-q02": {
+"split": "test_unseen",
+"q": "How effective is a glycol dehydrator flash tank with an energy exchange pump compared with an electric pump?"
+},
 "TGD5-Glycol-Dehydrators-02-q03": {
 "split": "train",
 "q": "How can methane be recovered from a glycol dehydrator regenerator vent?"
@@ -2114,6 +2238,10 @@
 "TGD5-Glycol-Dehydrators-03-q02": {
 "split": "train",
 "q": "How does Table 5.1 classify a dehydrator with a flash tank separator that vents to atmosphere?"
+},
+"TGD5-Glycol-Dehydrators-03-q03": {
+"split": "test_unseen",
+"q": "Why is a glycol dehydrator that uses stripping gas in the regenerator unmitigated in Table 5.1?"
 },
 "TGD5-Glycol-Dehydrators-03-q04": {
 "split": "train",
@@ -2134,6 +2262,10 @@
 "TGD5-Glycol-Dehydrators-05-q01": {
 "split": "train",
 "q": "Which quantification methods does the OGMP recommend for glycol dehydrator methane emissions?"
+},
+"TGD5-Glycol-Dehydrators-06-q01": {
+"split": "test_seen",
+"q": "What safety issue arises when measuring glycol dehydrator regenerator vents?"
 },
 "TGD5-Glycol-Dehydrators-06-q02": {
 "split": "train",
@@ -2191,9 +2323,17 @@
 "split": "train",
 "q": "What is missing from the OGMP default glycol dehydrator emission factors?"
 },
+"TGD5-Glycol-Dehydrators-09-q01": {
+"split": "test_unseen",
+"q": "What does Mitigation Option A for glycol dehydrators involve?"
+},
 "TGD5-Glycol-Dehydrators-10-q01": {
 "split": "train",
 "q": "How does the glycol circulation rate affect methane emissions from a dehydrator?"
+},
+"TGD5-Glycol-Dehydrators-10-q02": {
+"split": "test_unseen",
+"q": "What low-cost measure can reduce glycol dehydrator emissions?"
 },
 "TGD5-Glycol-Dehydrators-10-q03": {
 "split": "train",
@@ -2251,6 +2391,10 @@
 "split": "train",
 "q": "How much electricity does an electric glycol pump use?"
 },
+"TGD5-Glycol-Dehydrators-16-q04": {
+"split": "test_unseen",
+"q": "Why do electric glycol pumps need less maintenance than gas-assisted glycol pumps?"
+},
 "TGD5-Glycol-Dehydrators-16-q05": {
 "split": "train",
 "q": "What are the typical annual maintenance costs of an electric glycol pump?"
@@ -2270,6 +2414,10 @@
 "TGD6-Storage-Tanks-01-q03": {
 "split": "train",
 "q": "What are flash losses from hydrocarbon storage tanks?"
+},
+"TGD6-Storage-Tanks-01-q04": {
+"split": "test_unseen",
+"q": "What is the difference between working losses and standing losses from storage tanks?"
 },
 "TGD6-Storage-Tanks-01-q05": {
 "split": "train",
@@ -2359,9 +2507,17 @@
 "split": "train",
 "q": "Why should a storage tank be viewed with an IR camera while a turbine meter measures the vent?"
 },
+"TGD6-Storage-Tanks-07-q01": {
+"split": "test_unseen",
+"q": "Why can storage tank emissions exceed what separator flashing explains?"
+},
 "TGD6-Storage-Tanks-07-q02": {
 "split": "train",
 "q": "How can dump valve leakage and vortexing be ruled out during storage tank measurement?"
+},
+"TGD6-Storage-Tanks-07-q03": {
+"split": "test_seen",
+"q": "Besides the vent, where can storage tanks leak methane?"
 },
 "TGD6-Storage-Tanks-07-q04": {
 "split": "train",
@@ -2435,6 +2591,10 @@
 "split": "train",
 "q": "What methane reduction is expected from installing a VRU on a storage tank?"
 },
+"TGD6-Storage-Tanks-15-q01": {
+"split": "test_unseen",
+"q": "How should a storage tank VRU be sized?"
+},
 "TGD6-Storage-Tanks-15-q02": {
 "split": "train",
 "q": "Which other vented gas streams can a storage tank VRU recover to improve project economics?"
@@ -2483,6 +2643,10 @@
 "split": "train",
 "q": "How does a crude oil stabilization tower work?"
 },
+"TGD6-Storage-Tanks-18-q04": {
+"split": "test_unseen",
+"q": "Are storage tanks fed by stabilization towers considered mitigated under the OGMP?"
+},
 "TGD6-Storage-Tanks-18-q05": {
 "split": "train",
 "q": "Why are stabilization towers unlikely to be retrofitted just to cut storage tank methane?"
@@ -2507,6 +2671,10 @@
 "split": "train",
 "q": "Why do gas wells need liquids unloading?"
 },
+"TGD7-Liquids-unloading-01-q02": {
+"split": "test_seen",
+"q": "What are the four flow regimes in a gas well?"
+},
 "TGD7-Liquids-unloading-01-q03": {
 "split": "train",
 "q": "Why is mist flow ideal in a gas well, and what happens in bubble flow?"
@@ -2526,6 +2694,10 @@
 "TGD7-Liquids-unloading-01-q07": {
 "split": "train",
 "q": "How many main flow regimes normally occur in a gas well?"
+},
+"TGD7-Liquids-unloading-01-q08": {
+"split": "test_unseen",
+"q": "Which flow regime is ideal in a gas well?"
 },
 "TGD7-Liquids-unloading-01-q09": {
 "split": "train",
@@ -2607,6 +2779,14 @@
 "split": "train",
 "q": "How can the gas vented during liquids unloading be measured?"
 },
+"TGD7-Liquids-unloading-07-q03": {
+"split": "test_unseen",
+"q": "Why should Partners review site flow and use an IR camera before measuring liquids unloading emissions?"
+},
+"TGD7-Liquids-unloading-07-q04": {
+"split": "test_unseen",
+"q": "How are annual whole gas emissions from liquids unloading calculated from measured flow?"
+},
 "TGD7-Liquids-unloading-07-q05": {
 "split": "train",
 "q": "Where can the frequency of liquids unloading venting events be obtained?"
@@ -2675,6 +2855,14 @@
 "split": "train",
 "q": "In which gas wells do foaming agents work best?"
 },
+"TGD7-Liquids-unloading-13-q02": {
+"split": "test_unseen",
+"q": "How are surfactants delivered in shallow versus deep gas wells?"
+},
+"TGD7-Liquids-unloading-13-q03": {
+"split": "test_unseen",
+"q": "What does a surfactant injection system for gas wells include?"
+},
 "TGD7-Liquids-unloading-14-q01": {
 "split": "train",
 "q": "How much gas can foaming agents save per well compared with swabbing and blowdown?"
@@ -2682,6 +2870,10 @@
 "TGD7-Liquids-unloading-14-q02": {
 "split": "train",
 "q": "What does using foaming agents for liquids unloading cost?"
+},
+"TGD7-Liquids-unloading-14-q03": {
+"split": "test_unseen",
+"q": "How much did production increase with foaming agents at Natural Gas STAR companies?"
 },
 "TGD7-Liquids-unloading-15-q01": {
 "split": "train",
@@ -2819,22 +3011,6 @@
 "split": "train",
 "q": "How are mitigated emissions estimated for wells using foaming agents or velocity tubing?"
 },
-"TGD7-Liquids-unloading-27-q01": {
-"split": "train",
-"q": "For Liquids Unloading Venting - without using plunger lifts, what methane emission factor does OGMP Table 7.2 of the Well Venting for Liquids Unloading guidance give?"
-},
-"TGD7-Liquids-unloading-27-q03": {
-"split": "train",
-"q": "What is the methane emission factor for Liquids Unloading Venting - without using plunger lifts in OGMP Table 7.3 (Well Venting for Liquids Unloading)?"
-},
-"TGD7-Liquids-unloading-27-q04": {
-"split": "train",
-"q": "For Liquids Unloading Venting - using plunger lifts, what methane emission factor does OGMP Table 7.3 of the Well Venting for Liquids Unloading guidance give?"
-},
-"TGD7-Liquids-unloading-28-q02": {
-"split": "train",
-"q": "What is the methane emissions factor for Liquids Unloading with Plunger Lift – Plunger Lift > 100 events/year in OGMP Table 7.4 (Well Venting for Liquids Unloading)?"
-},
 "TGD7-Liquids-unloading-28-q03": {
 "split": "train",
 "q": "What methane emissions factor does OGMP Table 7.4 give for manual venting without plunger lift with fewer than 10 events per year?"
@@ -2882,6 +3058,10 @@
 "TGD8-Well-completions-02-q03": {
 "split": "train",
 "q": "Why do conventional gas wells typically not need hydraulic fracturing?"
+},
+"TGD8-Well-completions-02-q04": {
+"split": "test_seen",
+"q": "How does the OGMP quote 40 CFR Part 98.6 as defining a well completion?"
 },
 "TGD8-Well-completions-02-q05": {
 "split": "train",
@@ -3011,6 +3191,14 @@
 "split": "train",
 "q": "What is the methane emissions factor for Hydraulically fractured gas well completions and workovers with RECs and flaring in OGMP Table 8.2 (Well Venting/Flaring During Well Completion for Hydraulically Fractured Wells)?"
 },
+"TGD8-Well-completions-11-q05": {
+"split": "test_unseen",
+"q": "What data are the OGMP well completion emission factors based on, and where do they apply?"
+},
+"TGD9-Casinghead-venting-01-q01": {
+"split": "test_unseen",
+"q": "What is casinghead gas?"
+},
 "TGD9-Casinghead-venting-01-q02": {
 "split": "train",
 "q": "Why must casinghead gas be removed from mature oil wells?"
@@ -3103,6 +3291,10 @@
 "split": "train",
 "q": "What is the risk of relying on one compressor or VRU for several wells' casinghead gas?"
 },
+"TGD9-Casinghead-venting-08-q04": {
+"split": "test_unseen",
+"q": "What equipment is needed to capture casinghead gas with a compressor or VRU?"
+},
 "TGD9-Casinghead-venting-09-q01": {
 "split": "train",
 "q": "What are annual operating costs of a casinghead gas compressor in that example?"
@@ -3147,10 +3339,6 @@
 "split": "train",
 "q": "According to OGMP Table 9.2 (Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario)), what is the implementation costs for Installation Costs?"
 },
-"TGD9-Casinghead-venting-11-q03": {
-"split": "train",
-"q": "What is the annual costs for O&M Costs (Electricity) in OGMP Table 9.2 (Casinghead Gas Venting)?"
-},
 "TGD9-Casinghead-venting-11-q04": {
 "split": "train",
 "q": "According to OGMP Table 9.2 (Project Costs and Savings for Casinghead Vent Gas Recovery with a Compressor (Example Scenario)), what is the implementation costs for Total?"
@@ -3158,6 +3346,10 @@
 "TGD9-Casinghead-venting-12-q01": {
 "split": "train",
 "q": "Why is connecting casinghead gas to an existing tank VRU convenient?"
+},
+"TGD9-Casinghead-venting-12-q02": {
+"split": "test_unseen",
+"q": "When are pressure regulators needed when routing casinghead gas to a VRU?"
 },
 "TGD9-Casinghead-venting-12-q03": {
 "split": "train",
@@ -3207,6 +3399,10 @@
 "split": "train",
 "q": "What signal does the process measurement send to the pneumatic controller in a continuous bleed throttling control loop?"
 },
+"TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q03": {
+"split": "test_seen",
+"q": "Which process variables can the process measurement in the OGMP continuous bleed throttling control loop exhibit measure?"
+},
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q04": {
 "split": "train",
 "q": "In a continuous bleed throttling control loop, what does the pneumatic controller send to the valve actuator?"
@@ -3219,9 +3415,17 @@
 "split": "train",
 "q": "What do the photos beside the continuous bleed throttling control loop in OGMP Exhibit A show?"
 },
+"TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q07": {
+"split": "test_seen",
+"q": "What is the inlet natural gas pressure before the regulator in the continuous bleed throttling control loop exhibit?"
+},
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q08": {
 "split": "train",
 "q": "How does regulated gas reach the pneumatic controller itself, besides feeding the process measurement, in a continuous bleed throttling control loop?"
+},
+"TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q09": {
+"split": "test_seen",
+"q": "At what pressure is regulated gas supplied to the process measurement in the intermittent bleed control loop exhibit?"
 },
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q10": {
 "split": "train",
@@ -3238,6 +3442,10 @@
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitB-p18-q03": {
 "split": "train",
 "q": "How is the actuator vent labelled in the intermittent bleed control loop exhibit?"
+},
+"TGD1-Pneumatic-controls-and-pumps-fig-exhibitB-p18-q04": {
+"split": "test_seen",
+"q": "What kind of process flow runs through the valve in an intermittent bleed control loop?"
 },
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitC-p19-q01": {
 "split": "train",
@@ -3283,6 +3491,10 @@
 "split": "train",
 "q": "Which type of gas pneumatic pump is the yellow pump with two rounded chambers in Exhibit D?"
 },
+"TGD1-Pneumatic-controls-and-pumps-fig-exhibitE-p20-q01": {
+"split": "test_seen",
+"q": "In OGMP Exhibit E on gas pneumatic pump discharge routed to a control device, what is the diaphragm pump linked to by the blue arrow?"
+},
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitE-p20-q02": {
 "split": "train",
 "q": "What is fitted on the crude oil stock tank in the Exhibit E pump discharge diagram?"
@@ -3299,6 +3511,10 @@
 "split": "train",
 "q": "Where does liquid from the scrubber go in the Exhibit E pump discharge diagram?"
 },
+"TGD1-Pneumatic-controls-and-pumps-fig-exhibitE-p20-q06": {
+"split": "test_unseen",
+"q": "Which source is cited for the Exhibit E diagram of a gas pneumatic pump discharge routed to a control device?"
+},
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitE-p20-q07": {
 "split": "train",
 "q": "What kind of pump is photographed in OGMP Exhibit E?"
@@ -3306,6 +3522,10 @@
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitF-p20-q01": {
 "split": "train",
 "q": "What do the three photographs in OGMP Exhibit F show?"
+},
+"TGD1-Pneumatic-controls-and-pumps-fig-exhibitF-p20-q02": {
+"split": "test_unseen",
+"q": "What is shown next to the wellhead in the first Exhibit F photograph of solar-electric chemical pumps?"
 },
 "TGD1-Pneumatic-controls-and-pumps-fig-exhibitF-p20-q03": {
 "split": "train",
@@ -3327,6 +3547,14 @@
 "split": "train",
 "q": "What does the dehydrator in the Exhibit A sketch of leak sources contain?"
 },
+"TGD2-Fugitives-fig-exhibitA-p15-q04": {
+"split": "test_unseen",
+"q": "Which typical leak sources are pointed out by call-outs in the OGMP Exhibit A sketch?"
+},
+"TGD2-Fugitives-fig-exhibitA-p15-q05": {
+"split": "test_unseen",
+"q": "On which valve does the Exhibit A leak sources sketch show stem packing as a leak source?"
+},
 "TGD2-Fugitives-fig-exhibitA-p15-q06": {
 "split": "train",
 "q": "How is the dehydrator drawn in the Exhibit A sketch of equipment and component leaks?"
@@ -3334,6 +3562,14 @@
 "TGD2-Fugitives-fig-exhibitB-p15-q01": {
 "split": "train",
 "q": "Which hand-held leak detection instruments are shown in OGMP Exhibit B?"
+},
+"TGD2-Fugitives-fig-exhibitB-p15-q02": {
+"split": "test_unseen",
+"q": "What does the close-up photo in OGMP Exhibit B on hand-held leak detection show?"
+},
+"TGD2-Fugitives-fig-exhibitB-p15-q03": {
+"split": "test_seen",
+"q": "How is the acoustic leak detector used in the Exhibit B photograph?"
 },
 "TGD2-Fugitives-fig-exhibitC-p16-q01": {
 "split": "train",
@@ -3415,6 +3651,10 @@
 "split": "train",
 "q": "What does OGMP Exhibit A of the centrifugal compressors guidance illustrate?"
 },
+"TGD3-Centrifugal-Compressors-fig-exhibitA-p12-q02": {
+"split": "test_unseen",
+"q": "What seal oil discharge pressure is shown in the Exhibit A wet seal loop that vents to atmosphere?"
+},
 "TGD3-Centrifugal-Compressors-fig-exhibitA-p12-q03": {
 "split": "train",
 "q": "Where is gas vented to atmosphere in the Exhibit A wet seal loop?"
@@ -3430,6 +3670,10 @@
 "TGD3-Centrifugal-Compressors-fig-exhibitA-p12-q06": {
 "split": "train",
 "q": "What do the arrows mark in the cutaway compressor photo in Exhibit A?"
+},
+"TGD3-Centrifugal-Compressors-fig-exhibitB-p12-q01": {
+"split": "test_unseen",
+"q": "What does OGMP Exhibit B of the centrifugal compressors guidance show?"
 },
 "TGD3-Centrifugal-Compressors-fig-exhibitB-p12-q02": {
 "split": "train",
@@ -3466,6 +3710,10 @@
 "TGD3-Centrifugal-Compressors-fig-exhibitC-p13-q03": {
 "split": "train",
 "q": "What prevents process gas from leaking in the dry seal shown in Exhibit C?"
+},
+"TGD3-Centrifugal-Compressors-fig-exhibitC-p13-q04": {
+"split": "test_unseen",
+"q": "What does the spring do in the Exhibit C dry seal?"
 },
 "TGD3-Centrifugal-Compressors-fig-exhibitC-p13-q05": {
 "split": "train",
@@ -3519,6 +3767,14 @@
 "split": "train",
 "q": "How does lean TEG return to the contactor in glycol dehydrator Exhibit A?"
 },
+"TGD5-Glycol-Dehydrators-fig-exhibitA-p8-q04": {
+"split": "test_unseen",
+"q": "What does the dashed motive gas bypass line connect in glycol dehydrator Exhibit A?"
+},
+"TGD5-Glycol-Dehydrators-fig-exhibitA-p8-q05": {
+"split": "test_seen",
+"q": "What gas rate is given on the rich TEG line from the contactor in glycol dehydrator Exhibit A?"
+},
 "TGD5-Glycol-Dehydrators-fig-exhibitA-p8-q06": {
 "split": "train",
 "q": "What gas rate is given on the motive gas bypass in glycol dehydrator Exhibit A?"
@@ -3531,13 +3787,17 @@
 "split": "train",
 "q": "What enters the reboiler in glycol dehydrator Exhibit A?"
 },
-"TGD5-Glycol-Dehydrators-fig-exhibitA-p8-q09": {
+"TGD5-Glycol-Dehydrators-fig-exhibitA-p8-q11": {
 "split": "train",
 "q": "What goes from the regenerator vent to the atmosphere in glycol dehydrator Exhibit E?"
 },
 "TGD5-Glycol-Dehydrators-fig-exhibitB-p8-q01": {
 "split": "train",
 "q": "What does OGMP glycol dehydrator Exhibit B show?"
+},
+"TGD5-Glycol-Dehydrators-fig-exhibitB-p8-q02": {
+"split": "test_seen",
+"q": "Where does gas from the flash tank go in glycol dehydrator Exhibit B?"
 },
 "TGD5-Glycol-Dehydrators-fig-exhibitB-p8-q03": {
 "split": "train",
@@ -3558,6 +3818,10 @@
 "TGD5-Glycol-Dehydrators-fig-exhibitC-p9-q02": {
 "split": "train",
 "q": "How is the flash tank separator marked in glycol dehydrator Exhibit C?"
+},
+"TGD5-Glycol-Dehydrators-fig-exhibitC-p9-q03": {
+"split": "test_seen",
+"q": "Where can gas from the flash tank separator go in glycol dehydrator Exhibit C?"
 },
 "TGD5-Glycol-Dehydrators-fig-exhibitC-p9-q04": {
 "split": "train",
@@ -3659,6 +3923,10 @@
 "split": "train",
 "q": "Which source is cited for the storage tank vapor recovery unit diagram?"
 },
+"TGD7-Liquids-unloading-fig-exhibitA-p16-q01": {
+"split": "test_seen",
+"q": "What does the photo in OGMP liquids unloading Exhibit A show?"
+},
 "TGD7-Liquids-unloading-fig-exhibitA-p16-q02": {
 "split": "train",
 "q": "Where is the wellhead in the liquids unloading venting photo of Exhibit A?"
@@ -3695,6 +3963,10 @@
 "split": "train",
 "q": "How many pictures does OGMP liquids unloading Exhibit B (plunger lift system) contain?"
 },
+"TGD7-Liquids-unloading-fig-exhibitB-p16-q07": {
+"split": "test_seen",
+"q": "Which company name appears on the controller box in the plunger lift photograph?"
+},
 "TGD7-Liquids-unloading-fig-exhibitC-p18-q01": {
 "split": "train",
 "q": "What does OGMP liquids unloading Exhibit C show?"
@@ -3707,13 +3979,29 @@
 "split": "train",
 "q": "Which parts of the rod pump does the Exhibit C beam pump drawing name?"
 },
+"TGD7-Liquids-unloading-fig-exhibitC-p18-q04": {
+"split": "test_seen",
+"q": "Which tube is labelled pull tube #1 in the beam pump rod pump drawing?"
+},
+"TGD7-Liquids-unloading-fig-exhibitC-p18-q05": {
+"split": "test_seen",
+"q": "Which pump barrels does the beam pump rod pump drawing name, and where are they?"
+},
 "TGD7-Liquids-unloading-fig-exhibitC-p18-q06": {
 "split": "train",
 "q": "Which parts does the second drawing of beam pump Exhibit C show in the well?"
 },
+"TGD7-Liquids-unloading-fig-exhibitC-p18-q07": {
+"split": "test_seen",
+"q": "What is the gas anchor also called in the beam pump drawing of liquids unloading Exhibit C?"
+},
 "TGD8-Well-completions-fig-exhibitA-p7-q01": {
 "split": "train",
 "q": "What does OGMP well completions Exhibit A show?"
+},
+"TGD8-Well-completions-fig-exhibitA-p7-q02": {
+"split": "test_seen",
+"q": "What does the first photo in well completions Exhibit A show?"
 },
 "TGD8-Well-completions-fig-exhibitA-p7-q03": {
 "split": "train",
@@ -3735,6 +4023,14 @@
 "split": "train",
 "q": "What flow does the process diagram of the reduced emissions completion skid show?"
 },
+"TGD8-Well-completions-fig-exhibitB-p8-q03": {
+"split": "test_unseen",
+"q": "Where does gas from the separator go in the reduced emissions completion skid diagram?"
+},
+"TGD8-Well-completions-fig-exhibitB-p8-q04": {
+"split": "test_unseen",
+"q": "Where do the flare lines branch off in the reduced emissions completion skid diagram?"
+},
 "TGD8-Well-completions-fig-exhibitB-p8-q05": {
 "split": "train",
 "q": "What does the photo of the reduced emissions completion skid label?"
@@ -3751,6 +4047,10 @@
 "split": "train",
 "q": "What does the worker do in the first casinghead gas Exhibit A photograph?"
 },
+"TGD9-Casinghead-venting-fig-exhibitA-p9-q03": {
+"split": "test_seen",
+"q": "What does the second photograph in casinghead gas Exhibit A show?"
+},
 "TGD9-Casinghead-venting-fig-exhibitA-p9-q04": {
 "split": "train",
 "q": "What colour is the counterweight of the beam pumping unit in the second manual venting photo?"
@@ -3763,6 +4063,10 @@
 "split": "train",
 "q": "What does the first casinghead gas Exhibit B photograph show?"
 },
+"TGD9-Casinghead-venting-fig-exhibitB-p9-q03": {
+"split": "test_seen",
+"q": "What does the second casinghead gas Exhibit B photograph show?"
+},
 "TGD9-Casinghead-venting-fig-exhibitB-p9-q04": {
 "split": "train",
 "q": "What runs to the wellhead from the skid-mounted wellhead compressor unit?"
@@ -3774,6 +4078,14 @@
 "TGD9-Casinghead-venting-fig-exhibitC-p10-q02": {
 "split": "train",
 "q": "What does the photo in casinghead gas Exhibit C show?"
+},
+"TGD9-Casinghead-venting-fig-exhibitC-p10-q03": {
+"split": "test_seen",
+"q": "What is burning in the foreground of the casinghead gas flare photo?"
+},
+"Appendix-A-fig-exhibit1-p3-q01": {
+"split": "test_unseen",
+"q": "Which detection equipment does OGMP Appendix A Exhibit 1 list for natural gas driven pneumatic controllers and pumps?"
 },
 "Appendix-A-fig-exhibit1-p3-q02": {
 "split": "train",
@@ -3790,6 +4102,10 @@
 "Appendix-A-fig-exhibit1-p3-q05": {
 "split": "train",
 "q": "Which Appendix A exhibit shows organic vapor analysers and toxic vapor analysers?"
+},
+"Appendix-A-fig-exhibit1-p3-q06": {
+"split": "test_seen",
+"q": "Which quantification equipment does Appendix A Exhibit 1 list for fugitive equipment and process leaks?"
 },
 "Appendix-A-fig-exhibit1-p3-q07": {
 "split": "train",
@@ -3822,6 +4138,10 @@
 "Appendix-A-fig-exhibitB-p15-q01": {
 "split": "train",
 "q": "What does OGMP Appendix A Exhibit B show?"
+},
+"Appendix-A-fig-exhibitB-p15-q02": {
+"split": "test_unseen",
+"q": "What scan distance does the Appendix A Exhibit B laser leak detector example use?"
 },
 "Appendix-A-fig-exhibitB-p15-q03": {
 "split": "train",
@@ -3863,6 +4183,10 @@
 "split": "train",
 "q": "What does the picture titled Toxic Vapor Analyzer in Appendix A Exhibit D show?"
 },
+"Appendix-A-fig-exhibitE-p17-q01": {
+"split": "test_seen",
+"q": "What does OGMP Appendix A Exhibit E show?"
+},
 "Appendix-A-fig-exhibitE-p17-q02": {
 "split": "train",
 "q": "What does the photo titled Acoustic Leak in Appendix A Exhibit E show?"
@@ -3890,6 +4214,14 @@
 "Appendix-A-fig-exhibitF-p18-q03": {
 "split": "train",
 "q": "Which safety gear does the worker wear in the calibrated vent bag photo?"
+},
+"Appendix-A-fig-exhibitF-p18-q04": {
+"split": "test_seen",
+"q": "What does the calibrated vent bag in Appendix A Exhibit F collect?"
+},
+"Appendix-A-fig-exhibitG-p18-q01": {
+"split": "test_seen",
+"q": "What does OGMP Appendix A Exhibit G show?"
 },
 "Appendix-A-fig-exhibitG-p18-q02": {
 "split": "train",
@@ -3947,6 +4279,10 @@
 "split": "train",
 "q": "What does the calibrated vent bag picture in the OGMP fugitives guidance show?"
 },
+"TGD2-Fugitives-fig-calibratedventbag-p18-q02": {
+"split": "test_seen",
+"q": "What is fitted to the vent pipe in the fugitives guidance calibrated vent bag picture?"
+},
 "TGD2-Fugitives-fig-calibratedventbag-p18-q03": {
 "split": "train",
 "q": "What colour is the inflatable bag in the fugitives guidance calibrated vent bag picture?"
@@ -3954,6 +4290,18 @@
 "TGD2-Fugitives-fig-turbinemeter-p18-q01": {
 "split": "train",
 "q": "What does the turbine meter with totalizer picture in the OGMP fugitives guidance show?"
+},
+"TGD2-Fugitives-fig-turbinemeter-p18-q02": {
+"split": "test_seen",
+"q": "Where is the turbine meter with totalizer fitted in the fugitives guidance photo?"
+},
+"TGD2-Fugitives-fig-turbinemeter-p18-q03": {
+"split": "test_seen",
+"q": "What does the display housing of the turbine meter in the fugitives guidance picture have on top?"
+},
+"TGD2-Fugitives-fig-turbinemeter-p18-q04": {
+"split": "test_seen",
+"q": "What is the body of the turbine meter in the fugitives guidance picture like?"
 },
 "TGD2-Fugitives-fig-turbinemeter-p18-q05": {
 "split": "train",
@@ -3963,9 +4311,21 @@
 "split": "train",
 "q": "What does the acoustic detection device picture for through valve leaks show in the OGMP fugitives guidance?"
 },
+"TGD2-Fugitives-fig-acousticdetection-p19-q02": {
+"split": "test_unseen",
+"q": "What does the mounting hardware of the ultrasonic meter include in the fugitives guidance picture?"
+},
 "TGD2-Fugitives-fig-acousticdetection-p19-q03": {
 "split": "train",
 "q": "What is the picture of the acoustic detection device for through valve leaks labelled?"
+},
+"TGD2-Fugitives-fig-acousticdetection-p19-q04": {
+"split": "test_unseen",
+"q": "How many frames with threaded rods does the acoustic detection device hardware picture show?"
+},
+"TGD2-Fugitives-fig-acousticdetection-p19-q05": {
+"split": "test_unseen",
+"q": "What colour are the clamp blocks in the acoustic detection hardware picture?"
 },
 "TGD7-Liquids-unloading-fig-equation-p6-q01": {
 "split": "train",
@@ -3982,6 +4342,10 @@
 "TGD7-Liquids-unloading-fig-equation-p6-q04": {
 "split": "train",
 "q": "What are TD_p and WD_p in the plunger lift unloading equation?"
+},
+"TGD7-Liquids-unloading-fig-equation-p6-q05": {
+"split": "test_unseen",
+"q": "What are SP_p and SFR_p in the plunger lift unloading equation?"
 },
 "TGD7-Liquids-unloading-fig-equation-p6-q06": {
 "split": "train",
@@ -4011,480 +4375,16 @@
 "split": "train",
 "q": "What does n stand for in the discount factor equation?"
 },
-"Appendix-A-03-q05": {
-"split": "test_seen",
-"q": "What does a field emissions survey collect, per OGMP Appendix A?"
-},
-"Appendix-A-04-q05": {
-"split": "test_seen",
-"q": "What can measurement contribute when a sound basis is in place, according to OGMP Appendix A?"
-},
-"Appendix-A-12-q01": {
-"split": "test_seen",
-"q": "What is an Organic Vapor Analyser (OVA) and what concentration range can it measure when detecting methane leaks?"
-},
-"TGD1-Pneumatic-controls-and-pumps-17-q05": {
-"split": "test_seen",
-"q": "What default emission rate does the OGMP use for a low-bleed pneumatic controller?"
-},
 "TGD1-Pneumatic-controls-and-pumps-31-q02": {
 "split": "test_seen",
-"q": "According to OGMP Table 1.3 (Default Emission Factors for Pneumatic Pumps), what is the methane emission factor for Oil & Gas Production – Pneumatic pumps - Piston (\"Unmitigated\")?"
-},
-"TGD1-Pneumatic-controls-and-pumps-31-q05": {
-"split": "test_seen",
-"q": "What is the default methane emission factor for a solar, electric or instrument air pump in Table 1.3?"
-},
-"TGD1-Pneumatic-controls-and-pumps-34-q01": {
-"split": "test_seen",
-"q": "What is the average bleed rate for Invalco CTS-215, Pump in OGMP Table 1.5 (Natural Gas Driven Pneumatic Controllers and Pumps)?"
-},
-"TGD2-Fugitives-03-q04": {
-"split": "test_seen",
-"q": "How soon should leaks be repaired according to the fugitives guidance?"
-},
-"TGD2-Fugitives-06-q03": {
-"split": "test_seen",
-"q": "Which direct measurement technologies can be used to measure fugitive leak rates?"
-},
-"TGD2-Fugitives-10-q03": {
-"split": "test_seen",
-"q": "What are the trade-offs of using an internal team instead of contractors for leak detection and measurement?"
-},
-"TGD2-Fugitives-12-q05": {
-"split": "test_seen",
-"q": "What does the FLIR Model GF320 infrared camera cost in the fugitives guidance estimate?"
-},
-"TGD2-Fugitives-19-q02": {
-"split": "test_seen",
-"q": "What is the leaker emission factor for Onshore Natural Gas Processing Plants Non-Compressor Components, Gas Service, Open-Ended Line in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?"
-},
-"TGD2-Fugitives-19-q07": {
-"split": "test_seen",
-"q": "What is the Table 2.3 leaker emission factor for pressure relief valves at onshore natural gas processing plants (gas service)?"
-},
-"TGD2-Fugitives-28-q06": {
-"split": "test_seen",
-"q": "Which factors should be used to quantify a leak that can be seen with a gas imaging camera?"
-},
-"TGD3-Centrifugal-Compressors-09-q06": {
-"split": "test_seen",
-"q": "What does a wet seal degassing recovery system cost per wet seal compressor?"
-},
-"TGD3-Centrifugal-Compressors-09-q07": {
-"split": "test_seen",
-"q": "What is the total installation and equipment cost for a four-compressor station?"
-},
-"TGD3-Centrifugal-Compressors-11-q03": {
-"split": "test_seen",
-"q": "Why might a second high-efficiency demister be needed when recovered seal oil gas is used as turbine fuel?"
-},
-"TGD3-Centrifugal-Compressors-19-q01": {
-"split": "test_seen",
-"q": "What ancillary equipment do dry seal systems require and what does it cost?"
-},
-"TGD4-Reciprocating-Compressors-02-q02": {
-"split": "test_seen",
-"q": "What determines how much a reciprocating compressor rod packing system leaks?"
-},
-"TGD4-Reciprocating-Compressors-07-q05": {
-"split": "test_seen",
-"q": "When does rod packing normally leak more gas through the packing case?"
-},
-"TGD4-Reciprocating-Compressors-09-q05": {
-"split": "test_seen",
-"q": "What is the reciprocating compressor emission factor a composite of?"
-},
-"TGD5-Glycol-Dehydrators-06-q01": {
-"split": "test_seen",
-"q": "What safety issue arises when measuring glycol dehydrator regenerator vents?"
-},
-"TGD6-Storage-Tanks-07-q03": {
-"split": "test_seen",
-"q": "Besides the vent, where can storage tanks leak methane?"
-},
-"TGD7-Liquids-unloading-01-q02": {
-"split": "test_seen",
-"q": "What are the four flow regimes in a gas well?"
-},
-"TGD7-Liquids-unloading-28-q01": {
-"split": "test_seen",
-"q": "According to OGMP Table 7.4 (Methane Emissions Factors for Liquids Unloading (Source: UT Study 20 )), what is the methane emissions factor for Liquids Unloading with Plunger Lift – Plunger Lift < 100 events/year?"
-},
-"TGD8-Well-completions-02-q04": {
-"split": "test_seen",
-"q": "How does the OGMP quote 40 CFR Part 98.6 as defining a well completion?"
-},
-"TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q03": {
-"split": "test_seen",
-"q": "Which process variables can the process measurement in the OGMP continuous bleed throttling control loop exhibit measure?"
-},
-"TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q07": {
-"split": "test_seen",
-"q": "What is the inlet natural gas pressure before the regulator in the continuous bleed throttling control loop exhibit?"
-},
-"TGD1-Pneumatic-controls-and-pumps-fig-exhibitA-p18-q09": {
-"split": "test_seen",
-"q": "At what pressure is regulated gas supplied to the process measurement in the intermittent bleed control loop exhibit?"
-},
-"TGD1-Pneumatic-controls-and-pumps-fig-exhibitB-p18-q04": {
-"split": "test_seen",
-"q": "What kind of process flow runs through the valve in an intermittent bleed control loop?"
-},
-"TGD1-Pneumatic-controls-and-pumps-fig-exhibitE-p20-q01": {
-"split": "test_seen",
-"q": "In OGMP Exhibit E on gas pneumatic pump discharge routed to a control device, what is the diaphragm pump linked to by the blue arrow?"
-},
-"TGD2-Fugitives-fig-exhibitB-p15-q03": {
-"split": "test_seen",
-"q": "How is the acoustic leak detector used in the Exhibit B photograph?"
-},
-"TGD5-Glycol-Dehydrators-fig-exhibitA-p8-q05": {
-"split": "test_seen",
-"q": "What gas rate is given on the rich TEG line from the contactor in glycol dehydrator Exhibit A?"
-},
-"TGD5-Glycol-Dehydrators-fig-exhibitB-p8-q02": {
-"split": "test_seen",
-"q": "Where does gas from the flash tank go in glycol dehydrator Exhibit B?"
-},
-"TGD5-Glycol-Dehydrators-fig-exhibitC-p9-q03": {
-"split": "test_seen",
-"q": "Where can gas from the flash tank separator go in glycol dehydrator Exhibit C?"
-},
-"TGD7-Liquids-unloading-fig-exhibitA-p16-q01": {
-"split": "test_seen",
-"q": "What does the photo in OGMP liquids unloading Exhibit A show?"
-},
-"TGD7-Liquids-unloading-fig-exhibitB-p16-q07": {
-"split": "test_seen",
-"q": "Which company name appears on the controller box in the plunger lift photograph?"
-},
-"TGD7-Liquids-unloading-fig-exhibitC-p18-q04": {
-"split": "test_seen",
-"q": "Which tube is labelled pull tube #1 in the beam pump rod pump drawing?"
-},
-"TGD7-Liquids-unloading-fig-exhibitC-p18-q05": {
-"split": "test_seen",
-"q": "Which pump barrels does the beam pump rod pump drawing name, and where are they?"
-},
-"TGD7-Liquids-unloading-fig-exhibitC-p18-q07": {
-"split": "test_seen",
-"q": "What is the gas anchor also called in the beam pump drawing of liquids unloading Exhibit C?"
-},
-"TGD8-Well-completions-fig-exhibitA-p7-q02": {
-"split": "test_seen",
-"q": "What does the first photo in well completions Exhibit A show?"
-},
-"TGD9-Casinghead-venting-fig-exhibitA-p9-q03": {
-"split": "test_seen",
-"q": "What does the second photograph in casinghead gas Exhibit A show?"
-},
-"TGD9-Casinghead-venting-fig-exhibitB-p9-q03": {
-"split": "test_seen",
-"q": "What does the second casinghead gas Exhibit B photograph show?"
-},
-"TGD9-Casinghead-venting-fig-exhibitC-p10-q03": {
-"split": "test_seen",
-"q": "What is burning in the foreground of the casinghead gas flare photo?"
-},
-"Appendix-A-fig-exhibit1-p3-q06": {
-"split": "test_seen",
-"q": "Which quantification equipment does Appendix A Exhibit 1 list for fugitive equipment and process leaks?"
-},
-"Appendix-A-fig-exhibitE-p17-q01": {
-"split": "test_seen",
-"q": "What does OGMP Appendix A Exhibit E show?"
-},
-"Appendix-A-fig-exhibitF-p18-q04": {
-"split": "test_seen",
-"q": "What does the calibrated vent bag in Appendix A Exhibit F collect?"
-},
-"Appendix-A-fig-exhibitG-p18-q01": {
-"split": "test_seen",
-"q": "What does OGMP Appendix A Exhibit G show?"
-},
-"TGD2-Fugitives-fig-calibratedventbag-p18-q02": {
-"split": "test_seen",
-"q": "What is fitted to the vent pipe in the fugitives guidance calibrated vent bag picture?"
-},
-"TGD2-Fugitives-fig-turbinemeter-p18-q02": {
-"split": "test_seen",
-"q": "Where is the turbine meter with totalizer fitted in the fugitives guidance photo?"
-},
-"TGD2-Fugitives-fig-turbinemeter-p18-q03": {
-"split": "test_seen",
-"q": "What does the display housing of the turbine meter in the fugitives guidance picture have on top?"
-},
-"TGD2-Fugitives-fig-turbinemeter-p18-q04": {
-"split": "test_seen",
-"q": "What is the body of the turbine meter in the fugitives guidance picture like?"
-},
-"Appendix-A-06-q03": {
-"split": "test_unseen",
-"q": "Which quantification equipment does Appendix A list for hydrocarbon liquid storage tanks?"
-},
-"Appendix-A-07-q02": {
-"split": "test_unseen",
-"q": "During annual fugitive component and equipment leak surveys with an infrared camera, at what distance should leak detection be performed?"
-},
-"Appendix-A-11-q03": {
-"split": "test_unseen",
-"q": "How many components per hour can an operator screen using soaping for methane leak detection?"
-},
-"Appendix-A-12-q05": {
-"split": "test_unseen",
-"q": "How close must the suction probe of an OVA or TVA be to a seal or opening during screening?"
-},
-"Appendix-A-13-q01": {
-"split": "test_unseen",
-"q": "How does acoustic leak detection identify internal through-valve leakage in gas piping systems?"
-},
-"Appendix-A-13-q04": {
-"split": "test_unseen",
-"q": "What do acoustic screening devices detect for through valve leaks?"
-},
-"Appendix-A-23-q03": {
-"split": "test_unseen",
-"q": "What is the maximum leak rate measurement capacity of the high volume sampler?"
-},
-"TGD1-Pneumatic-controls-and-pumps-02-q04": {
-"split": "test_unseen",
-"q": "What distinguishes an intermittent bleed pneumatic controller from other valve controllers?"
-},
-"TGD1-Pneumatic-controls-and-pumps-21-q01": {
-"split": "test_unseen",
-"q": "What must be installed to retrofit high-bleed pneumatic controllers to low-bleed, and when is it done?"
-},
-"TGD1-Pneumatic-controls-and-pumps-21-q05": {
-"split": "test_unseen",
-"q": "What equipment must be installed to convert gas pneumatic controls to instrument air?"
-},
-"TGD1-Pneumatic-controls-and-pumps-22-q04": {
-"split": "test_unseen",
-"q": "How often are screw-type instrument air compressors overhauled and what does it cost?"
-},
-"TGD1-Pneumatic-controls-and-pumps-23-q03": {
-"split": "test_unseen",
-"q": "Where is converting pneumatics to instrument air usually economically viable?"
-},
-"TGD1-Pneumatic-controls-and-pumps-33-q02": {
-"split": "test_unseen",
-"q": "What is the average bleed rate for Texsteam 5100, Pump in OGMP Table 1.5 (Natural Gas Driven Pneumatic Controllers and Pumps)?"
-},
-"TGD1-Pneumatic-controls-and-pumps-34-q04": {
-"split": "test_unseen",
-"q": "Which Invalco CTU pump entry in Table 1.5 has an average bleed rate of 29.26 scm/hr?"
-},
-"TGD2-Fugitives-10-q01": {
-"split": "test_unseen",
-"q": "How should DI&M survey frequency be adjusted if surveys find many large or recurring leaks?"
-},
-"TGD2-Fugitives-15-q06": {
-"split": "test_unseen",
-"q": "What is the leaker emission factor for All Components – Gas Service, Pump Seal in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?"
-},
-"TGD2-Fugitives-17-q06": {
-"split": "test_unseen",
-"q": "What is the leaker emission factor for All Components – Heavy Crude Service, Pump in OGMP Table 2.3 (Fugitive Component and Equipment Leaks)?"
-},
-"TGD2-Fugitives-24-q03": {
-"split": "test_unseen",
-"q": "What is the default zero emission rate in scf/hr/source for connectors in Table 2.5?"
-},
-"TGD3-Centrifugal-Compressors-02-q04": {
-"split": "test_unseen",
-"q": "What equipment failures can cause higher emissions from a mitigated centrifugal compressor seal system?"
-},
-"TGD3-Centrifugal-Compressors-06-q03": {
-"split": "test_unseen",
-"q": "What data are the OGMP default wet seal centrifugal compressor emission factors based on?"
-},
-"TGD3-Centrifugal-Compressors-11-q02": {
-"split": "test_unseen",
-"q": "How much does a single-stage seal oil gas demister/filter system cost?"
-},
-"TGD3-Centrifugal-Compressors-11-q05": {
-"split": "test_unseen",
-"q": "What vessel size and design pressure does Table 3.3 assume for the seal oil gas disengagement vessels?"
-},
-"TGD3-Centrifugal-Compressors-12-q03": {
-"split": "test_unseen",
-"q": "How much methane is recovered per centrifugal compressor with wet seal degassing recovery?"
-},
-"TGD4-Reciprocating-Compressors-02-q01": {
-"split": "test_unseen",
-"q": "How much gas does a new, properly fitted rod packing system leak on small to medium production compressors?"
-},
-"TGD4-Reciprocating-Compressors-02-q05": {
-"split": "test_unseen",
-"q": "How much gas may a new, properly fitted packing system on a small to medium size production compressor lose?"
-},
-"TGD4-Reciprocating-Compressors-04-q06": {
-"split": "test_unseen",
-"q": "What is Mitigation Option B for reciprocating compressor rod packing vents?"
-},
-"TGD4-Reciprocating-Compressors-05-q04": {
-"split": "test_unseen",
-"q": "What is the optimal mitigation approach for reciprocating compressor rod packing where stops are hard to schedule?"
-},
-"TGD4-Reciprocating-Compressors-11-q03": {
-"split": "test_unseen",
-"q": "Why does the reciprocating compressors guidance refer to a maximum replacement frequency for rod packing?"
-},
-"TGD4-Reciprocating-Compressors-14-q03": {
-"split": "test_unseen",
-"q": "What does a regular time-based packing replacement schedule fail to account for?"
-},
-"TGD4-Reciprocating-Compressors-16-q01": {
-"split": "test_unseen",
-"q": "What leak reduction pays back a reciprocating compressor packing ring replacement in one year?"
-},
-"TGD5-Glycol-Dehydrators-02-q02": {
-"split": "test_unseen",
-"q": "How effective is a glycol dehydrator flash tank with an energy exchange pump compared with an electric pump?"
-},
-"TGD5-Glycol-Dehydrators-03-q03": {
-"split": "test_unseen",
-"q": "Why is a glycol dehydrator that uses stripping gas in the regenerator unmitigated in Table 5.1?"
-},
-"TGD5-Glycol-Dehydrators-09-q01": {
-"split": "test_unseen",
-"q": "What does Mitigation Option A for glycol dehydrators involve?"
-},
-"TGD5-Glycol-Dehydrators-10-q02": {
-"split": "test_unseen",
-"q": "What low-cost measure can reduce glycol dehydrator emissions?"
-},
-"TGD5-Glycol-Dehydrators-16-q04": {
-"split": "test_unseen",
-"q": "Why do electric glycol pumps need less maintenance than gas-assisted glycol pumps?"
-},
-"TGD6-Storage-Tanks-01-q04": {
-"split": "test_unseen",
-"q": "What is the difference between working losses and standing losses from storage tanks?"
-},
-"TGD6-Storage-Tanks-07-q01": {
-"split": "test_unseen",
-"q": "Why can storage tank emissions exceed what separator flashing explains?"
-},
-"TGD6-Storage-Tanks-15-q01": {
-"split": "test_unseen",
-"q": "How should a storage tank VRU be sized?"
-},
-"TGD6-Storage-Tanks-18-q04": {
-"split": "test_unseen",
-"q": "Are storage tanks fed by stabilization towers considered mitigated under the OGMP?"
-},
-"TGD7-Liquids-unloading-01-q08": {
-"split": "test_unseen",
-"q": "Which flow regime is ideal in a gas well?"
-},
-"TGD7-Liquids-unloading-07-q03": {
-"split": "test_unseen",
-"q": "Why should Partners review site flow and use an IR camera before measuring liquids unloading emissions?"
-},
-"TGD7-Liquids-unloading-07-q04": {
-"split": "test_unseen",
-"q": "How are annual whole gas emissions from liquids unloading calculated from measured flow?"
-},
-"TGD7-Liquids-unloading-13-q02": {
-"split": "test_unseen",
-"q": "How are surfactants delivered in shallow versus deep gas wells?"
-},
-"TGD7-Liquids-unloading-13-q03": {
-"split": "test_unseen",
-"q": "What does a surfactant injection system for gas wells include?"
-},
-"TGD7-Liquids-unloading-14-q03": {
-"split": "test_unseen",
-"q": "How much did production increase with foaming agents at Natural Gas STAR companies?"
+"q": "For Oil & Gas Production – Pneumatic pumps – Piston (\"Unmitigated\"), what methane emission factor does OGMP Table 1.3 of the Natural Gas Driven Pneumatic Controllers and Pumps guidance give?"
 },
 "TGD7-Liquids-unloading-27-q02": {
 "split": "test_unseen",
-"q": "What is the methane emission factor for Liquids Unloading Venting - using plunger lifts in OGMP Table 7.2 (Well Venting for Liquids Unloading)?"
+"q": "For Liquids Unloading Venting – using plunger lifts, what methane emission factor does OGMP Table 7.2 of the Well Venting for Liquids Unloading guidance give?"
 },
-"TGD8-Well-completions-11-q05": {
-"split": "test_unseen",
-"q": "What data are the OGMP well completion emission factors based on, and where do they apply?"
-},
-"TGD9-Casinghead-venting-01-q01": {
-"split": "test_unseen",
-"q": "What is casinghead gas?"
-},
-"TGD9-Casinghead-venting-08-q04": {
-"split": "test_unseen",
-"q": "What equipment is needed to capture casinghead gas with a compressor or VRU?"
-},
-"TGD9-Casinghead-venting-12-q02": {
-"split": "test_unseen",
-"q": "When are pressure regulators needed when routing casinghead gas to a VRU?"
-},
-"TGD1-Pneumatic-controls-and-pumps-fig-exhibitE-p20-q06": {
-"split": "test_unseen",
-"q": "Which source is cited for the Exhibit E diagram of a gas pneumatic pump discharge routed to a control device?"
-},
-"TGD1-Pneumatic-controls-and-pumps-fig-exhibitF-p20-q02": {
-"split": "test_unseen",
-"q": "What is shown next to the wellhead in the first Exhibit F photograph of solar-electric chemical pumps?"
-},
-"TGD2-Fugitives-fig-exhibitA-p15-q04": {
-"split": "test_unseen",
-"q": "Which typical leak sources are pointed out by call-outs in the OGMP Exhibit A sketch?"
-},
-"TGD2-Fugitives-fig-exhibitA-p15-q05": {
-"split": "test_unseen",
-"q": "On which valve does the Exhibit A leak sources sketch show stem packing as a leak source?"
-},
-"TGD2-Fugitives-fig-exhibitB-p15-q02": {
-"split": "test_unseen",
-"q": "What does the close-up photo in OGMP Exhibit B on hand-held leak detection show?"
-},
-"TGD3-Centrifugal-Compressors-fig-exhibitA-p12-q02": {
-"split": "test_unseen",
-"q": "What seal oil discharge pressure is shown in the Exhibit A wet seal loop that vents to atmosphere?"
-},
-"TGD3-Centrifugal-Compressors-fig-exhibitB-p12-q01": {
-"split": "test_unseen",
-"q": "What does OGMP Exhibit B of the centrifugal compressors guidance show?"
-},
-"TGD3-Centrifugal-Compressors-fig-exhibitC-p13-q04": {
-"split": "test_unseen",
-"q": "What does the spring do in the Exhibit C dry seal?"
-},
-"TGD5-Glycol-Dehydrators-fig-exhibitA-p8-q04": {
-"split": "test_unseen",
-"q": "What does the dashed motive gas bypass line connect in glycol dehydrator Exhibit A?"
-},
-"TGD8-Well-completions-fig-exhibitB-p8-q03": {
-"split": "test_unseen",
-"q": "Where does gas from the separator go in the reduced emissions completion skid diagram?"
-},
-"TGD8-Well-completions-fig-exhibitB-p8-q04": {
-"split": "test_unseen",
-"q": "Where do the flare lines branch off in the reduced emissions completion skid diagram?"
-},
-"Appendix-A-fig-exhibit1-p3-q01": {
-"split": "test_unseen",
-"q": "Which detection equipment does OGMP Appendix A Exhibit 1 list for natural gas driven pneumatic controllers and pumps?"
-},
-"Appendix-A-fig-exhibitB-p15-q02": {
-"split": "test_unseen",
-"q": "What scan distance does the Appendix A Exhibit B laser leak detector example use?"
-},
-"TGD2-Fugitives-fig-acousticdetection-p19-q02": {
-"split": "test_unseen",
-"q": "What does the mounting hardware of the ultrasonic meter include in the fugitives guidance picture?"
-},
-"TGD2-Fugitives-fig-acousticdetection-p19-q04": {
-"split": "test_unseen",
-"q": "How many frames with threaded rods does the acoustic detection device hardware picture show?"
-},
-"TGD2-Fugitives-fig-acousticdetection-p19-q05": {
-"split": "test_unseen",
-"q": "What colour are the clamp blocks in the acoustic detection hardware picture?"
-},
-"TGD7-Liquids-unloading-fig-equation-p6-q05": {
-"split": "test_unseen",
-"q": "What are SP_p and SFR_p in the plunger lift unloading equation?"
+"TGD7-Liquids-unloading-28-q01": {
+"split": "test_seen",
+"q": "What is the methane emissions factor for Liquids Unloading with Plunger Lift – Plunger Lift < 100 events/year in OGMP Table 7.4 (Well Venting for Liquids Unloading)?"
 }
 }

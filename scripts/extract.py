@@ -46,7 +46,7 @@ def drop_header_marker(h):
     return re.sub(r"(?<=[a-z)])\s+[A-C]$", "", h).strip()                    # a trailing number is kept: it can be a real column value
 
 
-def table_sentences(rows, header, caption, state=None):
+def table_sentences(rows, header, caption, state=None, strip=True):
     """One sentence per data row: 'Caption: column: value; column: value.'
     - An empty LABEL cell inherits from the row above (merged cells); an empty NUMBER cell never does.
     - A row whose filled cells are all identical, or that has only its first cell filled, is a section heading
@@ -55,7 +55,7 @@ def table_sentences(rows, header, caption, state=None):
     prev, section = state or ([""] * len(header), "")
     out = []
     for row in rows:
-        row = [drop_marker(c) for c in row]
+        row = [drop_marker(c) if strip else c for c in row]          # gold cells are already clean: "Exhibit A" must keep its letter
         filled = [c for c in row if c]
         if len(row) > 1 and len(filled) >= 1 and (len(set(filled)) == 1 and (len(filled) > 1 or row[0])) and not is_number(filled[0]):
             section, prev = filled[0], [""] * len(header)       # heading row: Docling repeats a merged cell in every column
@@ -150,12 +150,16 @@ def read_document(doc, words, short=""):
         if label == "table":
             header_row, rows = table_parts(it)
             first = [clean(c.text) for c in it.data.grid[0]]
-            caption = tidy_caption(it.caption_text(doc)) or pending     # Docling sometimes leaves a caption unattached
+            own, stale = tidy_caption(it.caption_text(doc)), pending
+            caption = own or pending                                    # Docling sometimes leaves a caption unattached
             pending = ""
+            num = lambda c: (re.match(r"Table \d+\.\d+", c) or [None])[0]
+            if not own and last_table and num(stale) and num(stale) == num(last_table[1]):
+                caption = ""                                         # Docling repeats the caption after the table: this page continues it
             # a table without caption continues the previous one when it has no header of its own: its first row is data
             # (it has numbers) or repeats the previous header
             continued = (not caption and last_table is not None and len(header_row) == len(last_table[0])
-                         and (any(is_number(c) for c in first) or header_row == last_table[0]))
+                         and (last_table[3] or any(is_number(c) for c in first) or header_row == last_table[0]))   # after a gold table: gold already holds every page
             if continued and last_table[3]:
                 continue                                           # continuation of a table replaced by its verified version
             gold = GOLD.get(f"{short}|{(re.match(r'Table \d+\.\d+', caption) or re.match('x', 'x')).group(0)}")
@@ -168,7 +172,7 @@ def read_document(doc, words, short=""):
                 elif rows and [clean(c) for c in rows[0]] == last_table[0]:
                     rows = rows[1:]
                 header_row, caption, state = last_table[0], last_table[1], last_table[2]
-            sents, state = table_sentences(rows, header_row, caption, state)
+            sents, state = table_sentences(rows, header_row, caption, state, strip=not gold)
             if not sents and caption and any(header_row):          # a blank form: keep its column names
                 sents = [f"[{caption}] This form has the columns: " + "; ".join(h for h in header_row if h) + "."]
             last_table = (header_row, caption, state, bool(gold))
