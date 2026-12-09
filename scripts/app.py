@@ -41,7 +41,7 @@ base = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=tor
                                            bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16))
 model = PeftModel.from_pretrained(base, str(ROOT / args.adapter)).eval()
 
-# embeddings of every known question wording (to find a reference) and of every chunk (for grounding)
+# embeddings of every known question wording, to find a reference answer for the scorecard (nothing is read from the documents)
 emb = SentenceTransformer("BAAI/bge-small-en-v1.5", device="cuda")
 rouge = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
 pairs = [json.loads(l) for l in open(ROOT / "data/qa/qa_raw.jsonl", encoding="utf-8")]
@@ -55,8 +55,6 @@ for p in pairs:
         known_q.append(q)
         known_pair.append(p)
 Q_EMB = emb.encode(known_q, normalize_embeddings=True, convert_to_tensor=True)
-chunks = [json.loads(l) for l in open(ROOT / "data/chunks.jsonl", encoding="utf-8")]
-C_EMB = emb.encode([c["text"] for c in chunks], normalize_embeddings=True, convert_to_tensor=True)
 
 
 @torch.no_grad()
@@ -79,10 +77,9 @@ def generate(question, adapter_on):
 
 def metrics(answers, ref):
     """Rows of (name, hint, base value, fine-tuned value, decimals, higher_is_better); ref=None drops the reference metrics."""
-    A = emb.encode(answers, normalize_embeddings=True, convert_to_tensor=True)
-    ground = (A @ C_EMB.T).max(1).values.tolist()
     rows = []
     if ref is not None:
+        A = emb.encode(answers, normalize_embeddings=True, convert_to_tensor=True)
         R = emb.encode([ref], normalize_embeddings=True, convert_to_tensor=True)
         rel = (A @ R.T).squeeze(1).tolist()
         bleu = [sacrebleu.sentence_bleu(a, [ref]).score for a in answers]
@@ -90,8 +87,7 @@ def metrics(answers, ref):
         rows += [("BLEU", "n-gram overlap with the reference, 0 to 100", *bleu, 1, True),
                  ("ROUGE-L F1", "longest shared word sequence, 0 to 1", *rl, 3, True),
                  ("Relevance", "meaning similarity to the reference, 0 to 1", *rel, 3, True)]
-    rows += [("Grounding", "similarity to the closest OGMP passage, 0 to 1", *ground, 3, True),
-             ("Answer length", "words", len(answers[0].split()), len(answers[1].split()), 0, None)]
+    rows += [("Answer length", "words", len(answers[0].split()), len(answers[1].split()), 0, None)]
     return rows
 
 
@@ -124,7 +120,7 @@ def page(basel=None, tuned=None, score=""):
 
 def scorecard(question, basel, tuned):
     """Find the closest known question; with similarity >= MATCH score both answers against its reference,
-    otherwise show grounding only. Returns the scorecard HTML."""
+    otherwise show the answer length only. Returns the scorecard HTML."""
     sims = (emb.encode([question], normalize_embeddings=True, convert_to_tensor=True) @ Q_EMB.T)[0]
     best = int(sims.argmax())
     sim = float(sims[best])
@@ -140,8 +136,7 @@ def scorecard(question, basel, tuned):
                f"question. The closest one, at similarity <span class='sim'>{sim:.2f}</span> (a match needs {MATCH}), is: "
                f"{E(known_q[best])}</p></div>")
         rows = metrics([basel, tuned], None)
-        note = ("<p class='note'>BLEU, ROUGE-L and relevance need a reference answer, so only grounding is shown. "
-                "Grounding says how close an answer is to the OGMP text, not whether it is correct.</p>")
+        note = "<p class='note'>BLEU, ROUGE-L and relevance need a reference answer, so only the answer length is shown.</p>"
     body = ""
     for name, hint, b, t, dec, higher in rows:
         better_b = higher is not None and round(b, dec) > round(t, dec)
