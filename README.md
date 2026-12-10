@@ -42,18 +42,18 @@ Local Gradio app and held-out evaluation
 
 ## Evaluation results
 
-A run of the same recipe, trained **without** the held-out facts, was scored on **631 held-out question rows** by an LLM judge (NVIDIA nemotron-3-ultra, thinking off, scoring each answer 1–5 against the reference answer) and by text-overlap metrics.
+A run of the same recipe, trained **without** the held-out facts, answered **631 held-out question rows** with both the base model and the fine-tuned model (same weights, adapter off or on). Every answer was graded 1–5 against the reference by an LLM judge (NVIDIA nemotron-3-ultra, thinking off; answers of both models shuffled together so the judge cannot tell them apart) and scored with text-overlap metrics. Each cell shows base → fine-tuned.
 
-| Test split | Rows | Judged correct (≥4) | Judged poor (≤2) | Mean judge (1–5) | ROUGE-L F1 | Semantic relevance |
-|---|---:|---:|---:|---:|---:|---:|
-| Seen facts | 220 | 25.9% | 61.4% | 2.52 | 0.367 | 0.872 |
-| Unseen facts | 272 | 13.2% | 72.4% | 2.12 | 0.295 | 0.867 |
-| New questions | 139 | 19.4% | 67.6% | 2.32 | 0.229 | 0.847 |
-| **All** | **631** | **19.0%** | **67.5%** | **2.31** | | |
+| Test split | Rows | Judged correct (≥4) | Judged poor (≤2) | Mean judge (1–5) | ROUGE-L F1 | BLEU (sentence mean) | Semantic similarity |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Seen facts | 220 | 3.6% → **32.3%** | 86.8% → 55.9% | 1.83 → **2.70** | 0.157 → **0.356** | 3.5 → **20.7** | 0.808 → 0.868 |
+| Unseen facts | 272 | 4.8% → **17.3%** | 91.5% → 75.0% | 1.75 → **2.20** | 0.153 → **0.276** | 3.3 → **12.5** | 0.829 → 0.858 |
+| New questions | 139 | 0.7% → **19.4%** | 94.2% → 64.0% | 1.68 → **2.32** | 0.131 → **0.211** | 1.8 → **6.3** | 0.823 → 0.833 |
+| **All** | **631** | 3.5% → **23.0%** | 90.5% → 65.9% | 1.76 → **2.40** | 0.150 → **0.290** | 3.0 → **14.0** | 0.821 → 0.856 |
 
-For comparison, the untuned base model is judged correct on 4% of a 100-question sample (mean 1.73), against a mean of 2.37 for the adapter on the same sample.
+Fine-tuned answers are also much shorter and closer to the reference style: about 71 words on average against 200 for the base model. The full per-split reports (with 95% bootstrap confidence intervals for the base-to-fine-tuned change) and the error analysis are in [`results/`](results/): `eval_report_seen.md`, `eval_report_unseen.md`, `eval_report_new.md` and `error_analysis.md`. In the error analysis, "relevance" is the embedding cosine; the judge score is in the evaluation reports.
 
-The model reproduces the questions it was trained on almost word for word (about 99% judged correct), but only about one in five answers to new questions is judged correct, and wrong answers read as confidently as right ones. The judge is strict and the test set is small (52, 67 and 31 distinct questions), so treat differences of a few points as noise. Verify technical claims, and especially numbers, against the official guidance.
+The model reproduces the questions it was trained on almost word for word (about 99% judged correct), but only about one in five answers to new questions is judged correct, and wrong answers read as confidently as right ones. Exact numbers are the weakest point: the share of reference numbers that reappear in the answer is 0.43 for seen facts, 0.28 for unseen facts and 0.01 for new questions. The judge is strict, it is a language model and so varies slightly from run to run (an earlier run of the same answers gave 19.0% judged correct overall), and the test set is small (52, 67 and 31 distinct questions), so treat differences of a few points as noise. Verify technical claims, and especially numbers, against the official guidance.
 
 The adapter in the release was trained on every fact, held-out ones included, so it has no held-out score of its own; expect about the numbers above on new questions.
 
@@ -112,7 +112,7 @@ done
 OUTD=outputs_heldout .venv/bin/python scripts/error_analysis.py
 ```
 
-`--judge` takes a Gemini model name, or `nim:<model>` to use NVIDIA's API (set `GEMINI_API_KEY` or `NVIDIA_API_KEY` in `.env`). Add `--skip-base` to `eval.py` to skip the base model's answers, but the error analysis needs them. This writes the per-split answer CSVs and reports plus `outputs_heldout/error_analysis.md`. The error analysis groups results by question kind, checks reference-number recall, and lists low-overlap examples for manual review; it does not label answers as correct or incorrect.
+`--judge` takes a Gemini model name, or `nim:<model>` to use NVIDIA's API (set `GEMINI_API_KEY` or `NVIDIA_API_KEY` in `.env`). Add `--skip-base` to `eval.py` to skip the base model's answers, but the error analysis needs them. This writes the per-split answer CSVs and reports plus `outputs_heldout/error_analysis.md`; the committed copies of the reports are in `results/`. The error analysis groups results by question kind, checks reference-number recall, and lists low-overlap examples for manual review; it does not label answers as correct or incorrect.
 
 ## Important files
 
@@ -127,6 +127,7 @@ OUTD=outputs_heldout .venv/bin/python scripts/error_analysis.py
 | `data/chunks.jsonl` | Source text and figure-description chunks |
 | `data/qa/long/` | Training, validation, and test examples |
 | `outputs_final/loss_curves.png` | Training and validation loss of the release adapter |
+| `results/` | Base vs fine-tuned evaluation reports per test split and the error analysis |
 | `requirements.txt` | Pinned Python dependencies |
 
 ## Rebuilding the source data
