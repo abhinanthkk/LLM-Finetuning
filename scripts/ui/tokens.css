@@ -1,8 +1,10 @@
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
-  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  /* one fluid base (17px on a phone, about 18.5px on a laptop, 20px on a wide monitor); every other size is a multiple of it */
+  --text-md: clamp(1.0625rem, 0.9rem + 0.3vw, 1.25rem);
+  --text-xs: calc(var(--text-md) * 0.8); --text-sm: calc(var(--text-md) * 0.9); --text-lg: calc(var(--text-md) * 1.25); --text-xl: calc(var(--text-md) * 1.5); --text-2xl: calc(var(--text-md) * 1.8); --text-3xl: calc(var(--text-md) * 2.1);
+  --text-display-s: calc(var(--text-md) * 1.5); --text-display: calc(var(--text-md) * 1.9); --text-section: calc(var(--text-md) * 1.35); --text-title: calc(var(--text-md) * 1.1); --text-lead: var(--text-md);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);

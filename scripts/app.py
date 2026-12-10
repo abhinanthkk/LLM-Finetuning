@@ -99,6 +99,16 @@ def metrics(question, answers, ref):
 
 
 E = html.escape                     # model text is escaped before it goes into the page
+
+
+def md(text):
+    """An answer as safe HTML: escaped first, then the little Markdown the models write (**bold**, *italic*, `code`,
+    # headings) is turned into tags. Lists and line breaks stay as they are (the CSS keeps the line breaks)."""
+    t = E(text)
+    t = re.sub(r"^#{1,6}[ \t]+(.+)$", r"<strong>\1</strong>", t, flags=re.M)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?![\s*])([^*\n]+?)(?<![\s*])\*(?![\w*])", r"<em>\1</em>", t)
+    return re.sub(r"`([^`\n]+)`", r"<code>\1</code>", t)
 SHELL = ("<div class='bar'><span class='wordmark'>OGMP methane QA</span>"
          "<span class='model'>Qwen2.5-1.5B-Instruct, base and QLoRA fine-tuned</span></div>")
 EMPTY = ("<div class='state'><h2>No question yet</h2><p>Ask about methane emissions in oil and gas operations, or "
@@ -113,7 +123,7 @@ def pane(title, who, answer, cls=""):
     else:
         n = len(answer.split())
         cut = ", <span class='cut-off'>cut off at the 1024-token limit</span>" if answer.endswith("\u2026") else ""
-        body = f"<div class='answer'>{E(answer)}</div><p class='count'>{n} word{'s' * (n != 1)}{cut}</p>"
+        body = f"<div class='answer'>{md(answer)}</div><p class='count'>{n} word{'s' * (n != 1)}{cut}</p>"
     return f"<article class='pane {cls}'><h2>{title}</h2><p class='who'>{who}</p>{body}</article>"
 
 
