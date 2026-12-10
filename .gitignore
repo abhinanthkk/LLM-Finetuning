@@ -44,6 +44,9 @@ outputs_*/adapter/
 # generated caches and intermediate data (regenerate with the scripts)
 data/gold/drafts/
 data/gold/pages/
+data/qa/long_all/
+data/qa/short_all/
+outputs_smoke/
 data/qa/cache/
 data/qa/claude_batches/
 data/figures/batches/

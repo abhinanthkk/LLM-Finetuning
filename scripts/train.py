@@ -126,6 +126,8 @@ def main():
     ap.add_argument("--max-steps", type=int, help="stop after N steps (quick check)")
     ap.add_argument("--num-weight", type=float, default=1.0, help="loss weight of tokens that contain a digit (1 = off)")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--fp16", action="store_true", help="fp16 with a loss scaler, for GPUs without bf16 (T4, P100); default bf16")
+    ap.add_argument("--no-grad-ckpt", action="store_true", help="skip gradient checkpointing: faster, needs about 10 GB at batch 8")
     ap.add_argument("--data", default="data/qa/long", help="folder with train.jsonl and val.jsonl")
     ap.add_argument("--out", default="outputs_v7", help="folder for adapter, log and curves")
     args = ap.parse_args()
@@ -147,13 +149,15 @@ def main():
         train += load_passages(tok, args.max_len, args.passages)
     print(f"train {len(train)} examples (incl. passages x{args.passages}), val {len(val)}")
 
-    model = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=torch.bfloat16,
+    dt = torch.float16 if args.fp16 else torch.bfloat16
+    model = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=dt,
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                               bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16))
+                                               bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dt))
     model.config.use_cache = False                     # a KV cache would silently switch off gradient checkpointing
     # not prepare_model_for_kbit_training: it would copy the 151k-token embedding to fp32 (~0.9 GB)
-    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-    model.enable_input_require_grads()
+    if not args.no_grad_ckpt:
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        model.enable_input_require_grads()
     model = get_peft_model(model, LoraConfig(r=args.rank, lora_alpha=2 * args.rank, lora_dropout=args.dropout,
         task_type="CAUSAL_LM", target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
     model.print_trainable_parameters()
@@ -166,6 +170,7 @@ def main():
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / warmup if s < warmup
                                               else 0.5 * (1 + math.cos(math.pi * (s - warmup) / max(1, total - warmup))))
 
+    scaler = torch.amp.GradScaler("cuda", enabled=args.fp16)      # fp16 gradients underflow without loss scaling; a no-op for bf16
     log, best, bad, step, t0 = [], float("inf"), 0, 0, time.time()
     first_val = evaluate(model, val, args.batch, tok.pad_token_id)
     log.append({"step": 0, "epoch": 0, "val_loss": first_val})
@@ -175,9 +180,10 @@ def main():
     for epoch in range(1, args.epochs + 1):
         for ids, labels, mask in batches(train, args.batch, tok.pad_token_id, True, rng):
             loss = answer_loss(model, ids.cuda(), labels.cuda(), mask.cuda(), num_w)
-            loss.backward()
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
-            opt.step(); sched.step(); opt.zero_grad()                # update LoRA weights, advance the LR schedule
+            scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad()      # update LoRA weights, advance the LR schedule
             step += 1
             entry = {"step": step, "epoch": round(step / steps_per_epoch, 3), "train_loss": loss.item(),
                      "lr": sched.get_last_lr()[0]}

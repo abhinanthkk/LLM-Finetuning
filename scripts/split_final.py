@@ -105,12 +105,14 @@ def main():
     for p in pairs:                                            # --long: 50-100 word answers (expand_answers.py), written to data/qa/long/
         assert not long or p["id"] in long, f"no long answer for {p['id']}"
         p["short_answer"], p["answer"] = p["answer"], long.get(p["id"], p["answer"])
-    out_dir = QA / "long" if long else QA
+    out_dir = (QA / "long_all" if long else QA / "short_all") if "--all-train" in sys.argv else QA / "long" if long else QA
     out_dir.mkdir(exist_ok=True)
     para = {r["id"]: r["paraphrases"] for r in map(json.loads, open(QA / "paraphrases.jsonl", encoding="utf-8"))}
     weight = {p["id"]: 1 + len(para.get(p["id"], [])) for p in pairs}
     fact = facts_of(pairs)
     split = assign(pairs, weight, fact)
+    if "--all-train" in sys.argv:                              # final model: every fact is trained on; there is no held-out test
+        split = {p["id"]: "train" for p in pairs}
 
     rows = defaultdict(list)
     rng = random.Random(7)

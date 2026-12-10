@@ -213,11 +213,27 @@ def prose_of(chunk):
     return "\n".join(l for l in chunk["text"].split("\n") if not TABLE_ROW.match(l)).strip()
 
 
-def call_llm(client, model, prompt, retries=6):
+NIM_URL = "https://integrate.api.nvidia.com/v1"
+_CLIENTS = {}
+
+
+def ask(model, prompt):
+    """call_llm for either service: "nim:<model>" goes to NVIDIA's endpoint (NVIDIA_API_KEY), any other name to Gemini."""
+    nim = model.startswith("nim:")
+    if nim not in _CLIENTS:
+        url, key = (NIM_URL, os.environ.get("NVIDIA_API_KEY")) if nim else (BASE_URL, os.environ.get("QA_API_KEY") or os.environ.get("GEMINI_API_KEY"))
+        _CLIENTS[nim] = httpx.Client(base_url=url, timeout=180 if nim else 300, headers={"Authorization": f"Bearer {key}"})   # a hung NVIDIA call must not stall a long run
+    # NVIDIA's big models think silently before answering (thousands of tokens, minutes per batch); a grading or
+    # rewriting job does not need that, so thinking is switched off
+    return call_llm(_CLIENTS[nim], model.removeprefix("nim:"), prompt,
+                    extra={"chat_template_kwargs": {"enable_thinking": False}} if nim else None)
+
+
+def call_llm(client, model, prompt, retries=6, extra=None):
     """Send one prompt to the chat endpoint and return the reply text; waits and retries when busy or offline."""
     for attempt in range(retries):
         try:
-            r = client.post("/chat/completions", json={"model": model, "temperature": 0.2,
+            r = client.post("/chat/completions", json={"model": model, "temperature": 0.2, **(extra or {}),
                                                        "messages": [{"role": "user", "content": prompt}]})
             if r.status_code == 429 and "PerDay" in r.text:
                 raise DailyQuota(r.text)
@@ -227,7 +243,7 @@ def call_llm(client, model, prompt, retries=6):
                 time.sleep(wait)
                 continue
             r.raise_for_status()
-            return r.json()["choices"][0]["message"]["content"]
+            return r.json()["choices"][0]["message"]["content"] or ""       # a reasoning model can return no content
         except httpx.TransportError as e:
             time.sleep(5 * 2 ** attempt)
             print(f"    network error {e!r}, retrying")
@@ -420,6 +436,7 @@ def main():
     llm = cached_llm_pairs(chunks, drops) if not args.templates_only else []
     for i, c in enumerate(chunks, 1):
         got = [p for p in templates + llm if p["chunk_id"] == c["id"]]
+        got.sort(key=lambda p: p.get("generator") == "gemini-more")     # extra questions are numbered last: ids of existing pairs never move
         for j, p in enumerate(got, 1):
             pairs.append({"id": f"{c['id']}-q{j:02d}", **p, "kind": kind_of(p, c)})
         print(f"[{i}/{len(chunks)}] {c['id']}: {len(got)} pairs", flush=True)

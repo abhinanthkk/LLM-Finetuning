@@ -54,12 +54,12 @@ BLEU and ROUGE-L measure text overlap; semantic relevance measures similarity to
 
 ## Data
 
-The prepared corpus contains **269 text chunks**, **1,316 canonical QA pairs**, and **4,506 alternate question wordings**, built from the hand-checked tables. The training data is in `data/qa/long/`. The shipped v7 adapter was trained on the earlier version of this data (1,304 pairs, 4,011 training rows) before the table corrections, so its benchmark above is not yet re-measured on these files:
+The prepared corpus contains **269 text chunks**, **3,198 canonical QA pairs**, and **4,506 alternate question wordings** (the 1,882 later-added questions are distinct questions about the same facts and have none), built from the hand-checked tables. The training data is in `data/qa/long/`. The shipped v7 adapter was trained on the earlier version of this data (1,304 pairs, 4,011 training rows) before the table corrections and the extra questions, so its benchmark above is not re-measured on these files (see `outputs_v12a/comparison.md` for a like-for-like comparison):
 
 | File | Rows | Use |
 |---|---:|---|
-| `train.jsonl` | 4,031 | Adapter training examples |
-| `val.jsonl` | 1,160 | Checkpoint selection and early stopping |
+| `train.jsonl` | 5,535 | Adapter training examples |
+| `val.jsonl` | 1,538 | Checkpoint selection and early stopping |
 | `test_seen.jsonl` | 220 | Different phrasings of facts present in training |
 | `test_unseen.jsonl` | 272 | Facts held out from training |
 | `test_new.jsonl` | 139 | Later-added questions held out from training |
@@ -71,7 +71,7 @@ The prepared corpus contains **269 text chunks**, **1,316 canonical QA pairs**, 
 
 1. `scripts/extract.py` reads the guidance PDFs and creates readable Markdown plus `data/chunks.jsonl`.
 2. `scripts/figures.py`, `scripts/save_descriptions.py`, and `scripts/add_figures.py` create text descriptions for figures and add them to the source chunks.
-3. `scripts/make_qa.py` creates table and prose QA pairs with evidence checks. `scripts/claude_batch.py` supports adding human-written pairs.
+3. `scripts/make_qa.py` creates table and prose QA pairs with evidence checks. `scripts/claude_batch.py` supports adding human-written pairs. `scripts/more_questions.py` asks for extra questions about the same facts, and `scripts/drop_held_out_siblings.py` removes any that touch held-out facts or copy a test question.
 4. `scripts/paraphrase.py` creates alternate question wording. `scripts/expand_answers.py` expands answers using their source chunks.
 5. `scripts/split_final.py` writes fact-aware training, validation, and test files.
 6. `scripts/train.py` trains the adapter. `scripts/eval.py` and the evaluation utilities measure the results.
@@ -106,6 +106,14 @@ done
 ```
 
 This writes the per-split answer CSVs and reports plus `outputs_v7/error_analysis.md`. The error analysis groups results by question kind, checks reference-number recall, and lists low-overlap examples for manual review; it does not label answers as correct or incorrect.
+
+## Accuracy experiments
+
+`outputs_v12a/comparison.md` compares v7, v11, v12a and v12b with one judge on the same frozen test questions. In short:
+rebuilding the tables did not change accuracy, extra distinct questions per fact helped modestly (mean judge score 2.13 to
+2.31, 17% to 19% judged correct), and decoding changes and short answers did not help. The closed-book 1.5B model
+memorises its training questions (about 99% correct) but only about one in five answers to new questions is judged correct.
+v7 remains the shipped adapter.
 
 ## Important files
 
