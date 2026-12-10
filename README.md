@@ -24,6 +24,8 @@ unzip v7-adapter.zip -d outputs_v7
 .venv/bin/python scripts/app.py
 ```
 
+The app uses `outputs_final/adapter` (the all-facts model) when that folder exists and the v7 adapter otherwise. Pick one with `--adapter outputs_v7/adapter` or `--adapter outputs_final/adapter`.
+
 Open **http://127.0.0.1:7860**. The app shows an answer from the base model and an answer with the OGMP adapter, side by side. When a question matches a checked question in the dataset, it also displays reference-based metrics. The scorecard is a diagnostic aid; it does not certify that an answer is correct.
 
 ## System flow

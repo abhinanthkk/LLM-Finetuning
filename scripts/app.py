@@ -29,7 +29,9 @@ def same_subject(user_q, known_q):
     return not a or len(a & b) / len(a) >= 0.5
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--adapter", default="outputs_v7/adapter", help="LoRA adapter folder (default: the final v7 adapter)")
+NEW = "outputs_final/adapter"           # the all-facts adapter, used when present; otherwise the published v7 adapter
+ap.add_argument("--adapter", default=NEW if (ROOT / NEW).exists() else "outputs_v7/adapter",
+                help=f"LoRA adapter folder (default: {NEW} if it exists, else outputs_v7/adapter)")
 ap.add_argument("--share", action="store_true", help="also create a public gradio.live link")
 args = ap.parse_args()
 
