@@ -7,7 +7,7 @@ so compare rows of this table only with each other.
 
 | run | what changed | judged correct (>=4) | judged poor (<=2) | mean judge (1-5) |
 |---|---|---:|---:|---:|
-| v7 (shipped) | the original data | 17.7% | 75.2% | 2.09 |
+| v7 (published earlier) | the original data | 17.7% | 75.2% | 2.09 |
 | v11 | all 31 tables rebuilt from checked cells | 17.1% | 76.4% | 2.13 |
 | **v12a** | + 1,882 extra distinct questions about the same facts | **19.0%** | **67.5%** | **2.31** |
 | v12b | v12a data with short answers | 20.1%* | 73.9%* | 2.20* |
@@ -36,5 +36,5 @@ Paired by question, v12a minus v11 is +0.18 mean judge score (95% interval +0.04
 - A repetition penalty of 1.1 at decoding changes nothing (mean 2.52 both ways on the seen split).
 - The test sets are small (52, 67 and 31 distinct questions), so differences of a few points between runs are noise.
 - The final model `outputs_final` was trained on every fact, held-out ones included, so it has no honest test score.
-  Expect roughly the v12a numbers on new questions. Adapters are not published; v7 remains the shipped model.
+  Expect roughly the v12a numbers on new questions. The adapter is published as the `v12-adapter` release; v7 stays available as `v7-adapter`.
 - v12c (rank 32, up to 8 epochs) was skipped. The fp16 option in `train.py` and `eval.py` is untested on a real T4.

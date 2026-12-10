@@ -1,6 +1,6 @@
 # OGMP Methane QA
 
-A local question-answering assistant for oil-and-gas methane guidance. The project fine-tunes **Qwen2.5-1.5B-Instruct** with **QLoRA** on checked OGMP question-and-answer examples. The shipped adapter is **v7**.
+A local question-answering assistant for oil-and-gas methane guidance. The project fine-tunes **Qwen2.5-1.5B-Instruct** with **QLoRA** on checked OGMP question-and-answer examples. Two adapters are published as releases: **v12** (trained on all facts, the app default) and **v7** (the one benchmarked below).
 
 ## Quick start
 
@@ -17,10 +17,10 @@ python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-Download [`v7-adapter.zip`](https://github.com/abhinanthkk/LLM-Finetuning/releases/tag/v7-adapter) and extract it into the repository:
+Download [`v12-adapter.zip`](https://github.com/abhinanthkk/LLM-Finetuning/releases/tag/v12-adapter) (the app default) or [`v7-adapter.zip`](https://github.com/abhinanthkk/LLM-Finetuning/releases/tag/v7-adapter) and extract it into the repository:
 
 ```bash
-unzip v7-adapter.zip -d outputs_v7
+unzip v12-adapter.zip -d outputs_final     # or: unzip v7-adapter.zip -d outputs_v7
 .venv/bin/python scripts/app.py
 ```
 
@@ -56,7 +56,7 @@ BLEU and ROUGE-L measure text overlap; semantic relevance measures similarity to
 
 ## Data
 
-The prepared corpus contains **269 text chunks**, **3,198 canonical QA pairs**, and **4,506 alternate question wordings** (the 1,882 later-added questions are distinct questions about the same facts and have none), built from the hand-checked tables. The training data is in `data/qa/long/`. The shipped v7 adapter was trained on the earlier version of this data (1,304 pairs, 4,011 training rows) before the table corrections and the extra questions, so its benchmark above is not re-measured on these files (see `outputs_v12a/comparison.md` for a like-for-like comparison):
+The prepared corpus contains **269 text chunks**, **3,198 canonical QA pairs**, and **4,506 alternate question wordings** (the 1,882 later-added questions are distinct questions about the same facts and have none), built from the hand-checked tables. The training data is in `data/qa/long/`. The v7 adapter was trained on the earlier version of this data (1,304 pairs, 4,011 training rows) before the table corrections and the extra questions, so its benchmark above is not re-measured on these files (see `outputs_v12a/comparison.md` for a like-for-like comparison):
 
 | File | Rows | Use |
 |---|---:|---|
@@ -115,7 +115,7 @@ This writes the per-split answer CSVs and reports plus `outputs_v7/error_analysi
 rebuilding the tables did not change accuracy, extra distinct questions per fact helped modestly (mean judge score 2.13 to
 2.31, 17% to 19% judged correct), and decoding changes and short answers did not help. The closed-book 1.5B model
 memorises its training questions (about 99% correct) but only about one in five answers to new questions is judged correct.
-v7 remains the shipped adapter.
+The v12 adapter was trained on every fact, held-out ones included, so it has no honest test score; expect roughly the v12a numbers on new questions. Both adapters are published as releases.
 
 ## Important files
 
