@@ -13,7 +13,7 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "outputs_v7"
+OUT = ROOT / "outputs_final"
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 EMBED = "BAAI/bge-small-en-v1.5"
 
@@ -88,9 +88,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--judge", help="LLM model id for blind 1-5 grading (optional)")
     ap.add_argument("--limit", type=int)
-    ap.add_argument("--adapter", default="outputs_v7/adapter")
+    ap.add_argument("--adapter", default="outputs_final/adapter")
     ap.add_argument("--test", default="data/qa/test_seen.jsonl")
-    ap.add_argument("--out", default="outputs_v7")
+    ap.add_argument("--out", default="outputs_final")
     ap.add_argument("--tag", default="", help="suffix for output file names, e.g. _seen")
     ap.add_argument("--skip-base", action="store_true", help="do not generate or score the base model's answers (halves the run time)")
     ap.add_argument("--rep-penalty", type=float, default=1.0, help="repetition penalty at generation (1 = off)")

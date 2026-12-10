@@ -1,5 +1,5 @@
 """Fine-tunes Qwen2.5-1.5B-Instruct with QLoRA on the long-answer QA split and saves the best LoRA adapter,
-training log and loss curves (default output: outputs_v7/)."""
+training log and loss curves (default output: outputs_final/)."""
 import argparse
 import json
 import math
@@ -18,7 +18,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
-OUT = ROOT / "outputs_v7"
+OUT = ROOT / "outputs_final"
 
 
 def load(split, tok, max_len, data_dir=ROOT / "data/qa/long"):
@@ -129,7 +129,7 @@ def main():
     ap.add_argument("--fp16", action="store_true", help="fp16 with a loss scaler, for GPUs without bf16 (T4, P100); default bf16")
     ap.add_argument("--no-grad-ckpt", action="store_true", help="skip gradient checkpointing: faster, needs about 10 GB at batch 8")
     ap.add_argument("--data", default="data/qa/long", help="folder with train.jsonl and val.jsonl")
-    ap.add_argument("--out", default="outputs_v7", help="folder for adapter, log and curves")
+    ap.add_argument("--out", default="outputs_final", help="folder for adapter, log and curves")
     args = ap.parse_args()
 
     random.seed(args.seed)

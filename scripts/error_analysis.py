@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTD = ROOT / os.environ.get("OUTD", "outputs_v7")
+OUTD = ROOT / os.environ.get("OUTD", "outputs_final")
 DATA = ROOT / os.environ.get("DATA", "data/qa/long")
 SPLITS = ("seen", "unseen", "new")
 METRICS = (("Mean sentence BLEU", "ft_bleu", "base_bleu"),
@@ -81,7 +81,7 @@ def main():
         all_rows[split] = load_split(split, short_answers)
 
     report = [
-        "# Automated error analysis — v7 OGMP QA",
+        "# Automated error analysis — OGMP QA",
         "",
         "This report uses reference-based automatic metrics only. It does not assign a correctness label. Low text overlap,"
         " low semantic similarity, or a missed reference number is a signal for manual review, not proof that an answer is wrong.",
@@ -103,8 +103,8 @@ def main():
         )
 
     report += ["", "## Results by QA kind", "",
-               "The table compares the base output with the v7 output. Kind labels are text, table, diagram, photo, and equation.", "",
-               "| Split | Kind | Rows | Base ROUGE-L | v7 ROUGE-L | Base relevance | v7 relevance | v7 number recall* |",
+               "The table compares the base output with the fine-tuned output. Kind labels are text, table, diagram, photo, and equation.", "",
+               "| Split | Kind | Rows | Base ROUGE-L | Fine-tuned ROUGE-L | Base relevance | Fine-tuned relevance | Fine-tuned number recall* |",
                "|---|---|---:|---:|---:|---:|---:|---:|"]
     for split, rows in all_rows.items():
         grouped = defaultdict(list)
@@ -123,7 +123,7 @@ def main():
                "It checks whether those reference numbers appear in the fine-tuned answer; units and technical meaning are not validated.", ""]
 
     report += ["## Metric changes by split", "",
-               "| Split | Metric | Base | v7 | Change (v7 − base) |",
+               "| Split | Metric | Base | Fine-tuned | Change (fine-tuned − base) |",
                "|---|---|---:|---:|---:|"]
     for split, rows in all_rows.items():
         for label, tuned_col, base_col in METRICS:
@@ -134,7 +134,7 @@ def main():
                           else f"| {split} | {label} | {fmt(base_score)} | {fmt(tuned_score)} | — |")
 
     report += ["", "## Examples for manual review", "",
-               "These are the three lowest-ROUGE-L v7 answers in each split. Low overlap can also occur for a valid paraphrase;"
+               "These are the three lowest-ROUGE-L fine-tuned answers in each split. Low overlap can also occur for a valid paraphrase;"
                " compare the full source and answer before classifying a failure.", ""]
     for split, rows in all_rows.items():
         report += [f"### {split}", ""]
@@ -146,7 +146,7 @@ def main():
                        f"  - **ROUGE-L / relevance / number recall:** {fmt(metric_value(row, 'ft_rougeL'))} / "
                        f"{fmt(metric_value(row, 'ft_relevance'))} / {fmt(number_recall(row))}",
                        f"  - **Reference:** {reference[:350]}",
-                       f"  - **v7 answer:** {answer[:350]}"]
+                       f"  - **Fine-tuned answer:** {answer[:350]}"]
         report.append("")
 
     out_path = OUTD / "error_analysis.md"
