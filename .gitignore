@@ -42,3 +42,4 @@ data/figures/batches/
 data/qa/leaked_unseen.json
 data/qa/long_answers_*.json
 *.log
+scripts/make_kaggle_bundle.py
