@@ -15,11 +15,12 @@ from rouge_score import rouge_scorer
 from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-import make_qa                          # loads the API keys from .env
+from make_qa import load_env
 from eval import judge as llm_judge     # the same blind 1-5 grader used for the evaluation
 from split_qa import SYSTEM
 
 ROOT = Path(__file__).resolve().parent.parent
+load_env()                              # the API keys for the grader come from .env
 # LLM judge for the scorecard: JUDGE_MODEL, else NVIDIA if its key is set, else Gemini if its key is set. "off" turns it off.
 # The question, the reference and both answers are sent to that service.
 JUDGE = os.environ.get("JUDGE_MODEL") or ("nim:nvidia/nemotron-3-ultra-550b-a55b" if os.environ.get("NVIDIA_API_KEY")

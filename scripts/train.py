@@ -34,18 +34,6 @@ def load(split, tok, max_len, data_dir=ROOT / "data/qa/long"):
     return rows
 
 
-def load_passages(tok, max_len, copies):  # shortcut: windows capped at 96 tokens, the full-vocab logits of longer ones overflow 4 GB
-    """Plain-text examples from every chunk (loss on all tokens), cut into windows of at most max_len tokens."""
-    rows = []
-    for line in open(ROOT / "data/chunks.jsonl", encoding="utf-8"):
-        ids, max_len = tok(json.loads(line)["text"])["input_ids"], min(max_len, 96)
-        for k in range(0, len(ids), max_len):
-            piece = ids[k:k + max_len]
-            if len(piece) >= 16:
-                rows += [{"ids": piece, "labels": piece}] * copies
-    return rows
-
-
 def batches(rows, size, pad_id, shuffle, rng):
     """Yield padded (input_ids, labels, attention_mask) tensors, `size` examples at a time."""
     order = list(range(len(rows)))
@@ -119,15 +107,12 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--dropout", type=float, default=0.05, help="LoRA dropout")
-    ap.add_argument("--passages", type=int, default=0, help="copies of every document chunk added as plain-text examples (0 = none)")
-    ap.add_argument("--max-len", type=int, default=256)        # QA examples are at most 195 tokens; 13 long passages get cut
+    ap.add_argument("--max-len", type=int, default=256)        # QA examples are at most 195 tokens
     ap.add_argument("--eval-every", type=int, default=50)
     ap.add_argument("--patience", type=int, default=4, help="evaluations without improvement before stopping")
     ap.add_argument("--max-steps", type=int, help="stop after N steps (quick check)")
     ap.add_argument("--num-weight", type=float, default=1.0, help="loss weight of tokens that contain a digit (1 = off)")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--fp16", action="store_true", help="fp16 with a loss scaler, for GPUs without bf16 (T4, P100); default bf16")
-    ap.add_argument("--no-grad-ckpt", action="store_true", help="skip gradient checkpointing: faster, needs about 10 GB at batch 8")
     ap.add_argument("--data", default="data/qa/long", help="folder with train.jsonl and val.jsonl")
     ap.add_argument("--out", default="outputs_final", help="folder for adapter, log and curves")
     args = ap.parse_args()
@@ -145,19 +130,15 @@ def main():
         n = len(tok)                                          # shortcut: ids above len(tok) never occur as targets
         num_w = torch.tensor([args.num_weight if any(ch.isdigit() for ch in tok.decode([i])) else 1.0 for i in range(n)]).cuda()
     train, val = load("train", tok, args.max_len, ROOT / args.data), load("val", tok, args.max_len, ROOT / args.data)
-    if args.passages:
-        train += load_passages(tok, args.max_len, args.passages)
-    print(f"train {len(train)} examples (incl. passages x{args.passages}), val {len(val)}")
+    print(f"train {len(train)} examples, val {len(val)}")
 
-    dt = torch.float16 if args.fp16 else torch.bfloat16
-    model = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=dt,
+    model = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=torch.bfloat16,
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                               bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dt))
+                                               bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16))
     model.config.use_cache = False                     # a KV cache would silently switch off gradient checkpointing
     # not prepare_model_for_kbit_training: it would copy the 151k-token embedding to fp32 (~0.9 GB)
-    if not args.no_grad_ckpt:
-        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-        model.enable_input_require_grads()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
     model = get_peft_model(model, LoraConfig(r=args.rank, lora_alpha=2 * args.rank, lora_dropout=args.dropout,
         task_type="CAUSAL_LM", target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
     model.print_trainable_parameters()
@@ -170,20 +151,18 @@ def main():
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / warmup if s < warmup
                                               else 0.5 * (1 + math.cos(math.pi * (s - warmup) / max(1, total - warmup))))
 
-    scaler = torch.amp.GradScaler("cuda", enabled=args.fp16)      # fp16 gradients underflow without loss scaling; a no-op for bf16
     log, best, bad, step, t0 = [], float("inf"), 0, 0, time.time()
     first_val = evaluate(model, val, args.batch, tok.pad_token_id)
     log.append({"step": 0, "epoch": 0, "val_loss": first_val})
     print(f"step 0: val loss {first_val:.3f} (base model, before training)")
     torch.cuda.reset_peak_memory_stats()
     stop = False
-    for epoch in range(1, args.epochs + 1):
+    for _ in range(args.epochs):
         for ids, labels, mask in batches(train, args.batch, tok.pad_token_id, True, rng):
             loss = answer_loss(model, ids.cuda(), labels.cuda(), mask.cuda(), num_w)
-            scaler.scale(loss).backward()
-            scaler.unscale_(opt)
+            loss.backward()
             torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
-            scaler.step(opt); scaler.update(); sched.step(); opt.zero_grad()      # update LoRA weights, advance the LR schedule
+            opt.step(); sched.step(); opt.zero_grad()                # update LoRA weights, advance the LR schedule
             step += 1
             entry = {"step": step, "epoch": round(step / steps_per_epoch, 3), "train_loss": loss.item(),
                      "lr": sched.get_last_lr()[0]}

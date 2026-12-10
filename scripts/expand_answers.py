@@ -1,13 +1,11 @@
 """Rewrites each short answer as a 50-100 word answer using only its source chunk (Gemini), keeping every number
 checkable; writes data/qa/long_answers.json {pair id: answer}. Resumable. Usage: expand_answers.py MODEL[,MODEL...] [--limit N] [--v2]. With several models, one whose free daily
 quota runs out is skipped for the rest of the run (each model has its own quota)."""
-import json, os, re, sys
+import json, re, sys
 from pathlib import Path
 import httpx
-from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-load_dotenv(ROOT / ".env")
 import make_qa
 
 V2 = "--v2" in sys.argv                                        # v2: held-out evidence removed from the source, stricter on-topic rule

@@ -35,7 +35,6 @@ outputs_*/adapter/
 data/gold/drafts/
 data/gold/pages/
 data/qa/long_all/
-data/qa/short_all/
 outputs_smoke/
 data/qa/cache/
 data/qa/claude_batches/

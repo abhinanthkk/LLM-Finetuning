@@ -6,7 +6,6 @@ Then run: make_qa.py --from-cache, then drop_held_out_siblings.py.
 Usage: more_questions.py MODEL[,MODEL...] [--limit N]. With several models, one whose free daily quota runs out is
 skipped for the rest of the run (each model has its own quota)."""
 import json
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path

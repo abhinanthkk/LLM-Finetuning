@@ -68,9 +68,8 @@ The prepared corpus contains **269 text chunks**, **3,198 canonical QA pairs**, 
 | `test_seen.jsonl` | 220 | Different phrasings of facts present in training |
 | `test_unseen.jsonl` | 272 | Facts held out from training |
 | `test_new.jsonl` | 139 | Later-added questions held out from training |
-| `test.jsonl` | 492 | Combined seen and unseen test rows |
 
-`data/qa/qa_raw.jsonl` stores canonical questions, answers, and source evidence. `paraphrases.jsonl` stores alternate wordings; `long_answers.json` stores expanded reference answers. The root-level `data/qa/*.jsonl` files contain the short-answer split.
+`data/qa/qa_raw.jsonl` stores canonical questions, answers, and source evidence. `paraphrases.jsonl` stores alternate wordings; `long_answers.json` stores expanded reference answers.
 
 ## How the training example is built
 
@@ -92,7 +91,7 @@ The release adapter trained for 3,250 steps (early stopped), reached a best vali
 To train it again (every fact in training, no held-out test):
 
 ```bash
-.venv/bin/python scripts/split_final.py --long --all-train     # writes data/qa/long_all/
+.venv/bin/python scripts/split_final.py --all-train     # writes data/qa/long_all/
 .venv/bin/python scripts/train.py --data data/qa/long_all --out outputs_final --num-weight 3
 ```
 

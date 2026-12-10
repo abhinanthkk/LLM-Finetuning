@@ -19,7 +19,7 @@ EMBED = "BAAI/bge-small-en-v1.5"
 
 
 @torch.no_grad()
-def generate(model, tok, prompts, batch=8, max_new=1024, rep_penalty=1.0):
+def generate(model, tok, prompts, batch=8, max_new=1024):
     """Greedy answers for a list of chat prompts, 8 at a time."""
     tok.padding_side = "left"                                  # decoder-only models generate from the right edge
     out = []
@@ -27,7 +27,7 @@ def generate(model, tok, prompts, batch=8, max_new=1024, rep_penalty=1.0):
         enc = tok.apply_chat_template(prompts[k:k + batch], add_generation_prompt=True, return_tensors="pt",
                                       padding=True, return_dict=True).to("cuda")
         gen = model.generate(**enc, max_new_tokens=max_new, do_sample=False, temperature=None, top_p=None, top_k=None,
-                             repetition_penalty=rep_penalty, pad_token_id=tok.pad_token_id)
+                             pad_token_id=tok.pad_token_id)
         new = gen[:, enc["input_ids"].shape[1]:]
         done = (new == tok.eos_token_id).any(1) | (new == tok.convert_tokens_to_ids("<|im_end|>")).any(1)
         generate.unfinished += int((~done).sum())                  # answers that hit max_new without ending
@@ -89,13 +89,10 @@ def main():
     ap.add_argument("--judge", help="LLM model id for blind 1-5 grading (optional)")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--adapter", default="outputs_final/adapter")
-    ap.add_argument("--test", default="data/qa/test_seen.jsonl")
+    ap.add_argument("--test", default="data/qa/long/test_seen.jsonl")
     ap.add_argument("--out", default="outputs_final")
     ap.add_argument("--tag", default="", help="suffix for output file names, e.g. _seen")
     ap.add_argument("--skip-base", action="store_true", help="do not generate or score the base model's answers (halves the run time)")
-    ap.add_argument("--rep-penalty", type=float, default=1.0, help="repetition penalty at generation (1 = off)")
-    ap.add_argument("--max-new", type=int, default=1024, help="answer length limit in tokens")
-    ap.add_argument("--fp16", action="store_true", help="fp16 instead of bf16, for GPUs without bf16 (T4, P100)")
     args = ap.parse_args()
 
     global OUT
@@ -106,18 +103,17 @@ def main():
     refs = [r["completion"][0]["content"] for r in test]
 
     tok = AutoTokenizer.from_pretrained(MODEL)
-    dt = torch.float16 if args.fp16 else torch.bfloat16
-    base = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=dt,
+    base = AutoModelForCausalLM.from_pretrained(MODEL, device_map={"": 0}, dtype=torch.bfloat16,
         quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                               bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dt))
+                                               bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16))
     model = PeftModel.from_pretrained(base, str(ROOT / args.adapter)).eval()
     print("generating: fine-tuned")
-    tuned = generate(model, tok, prompts, max_new=args.max_new, rep_penalty=args.rep_penalty)
+    tuned = generate(model, tok, prompts)
     basel = None
     if not args.skip_base:
         print("generating: base (adapter disabled)")
         with model.disable_adapter():                          # same weights, adapter off = the base model
-            basel = generate(model, tok, prompts, max_new=args.max_new, rep_penalty=args.rep_penalty)
+            basel = generate(model, tok, prompts)
     del model, base
     torch.cuda.empty_cache()
 

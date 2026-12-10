@@ -184,7 +184,6 @@
 /* Gradio wrappers: no block chrome around the field, the key sits on the field's baseline */
 body, gradio-app, .app { background: var(--color-paper) !important; }
 #question, #question > label.container { padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
-#question > label.container { max-width: none !important; margin: 0 !important; }   /* Gradio centres the field at 1440px: on a wide screen it must fill its row */
 #question .input-container { margin-top: var(--space-2xs); }
 .ask-row { align-items: flex-end !important; gap: var(--space-sm) !important; }
 .ask-row .key--primary { height: 52px !important; flex-grow: 0 !important; align-self: flex-end !important; }

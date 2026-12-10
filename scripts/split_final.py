@@ -99,13 +99,13 @@ def assign(pairs, weight, fact, seed=42):
 
 
 def main():
-    """Write train/val/test (+ test_seen, test_unseen) .jsonl from qa_raw.jsonl + paraphrases.jsonl and check the rules."""
+    """Write train/val/test_seen/test_unseen/test_new .jsonl from qa_raw.jsonl + paraphrases.jsonl and check the rules."""
     pairs = [json.loads(l) for l in open(QA / "qa_raw.jsonl", encoding="utf-8")]
-    long = json.loads((QA / "long_answers.json").read_text(encoding="utf-8")) if "--long" in sys.argv else {}
-    for p in pairs:                                            # --long: 50-100 word answers (expand_answers.py), written to data/qa/long/
-        assert not long or p["id"] in long, f"no long answer for {p['id']}"
-        p["short_answer"], p["answer"] = p["answer"], long.get(p["id"], p["answer"])
-    out_dir = (QA / "long_all" if long else QA / "short_all") if "--all-train" in sys.argv else QA / "long" if long else QA
+    long = json.loads((QA / "long_answers.json").read_text(encoding="utf-8"))
+    for p in pairs:                                            # the answers are the 50-100 word ones from expand_answers.py
+        assert p["id"] in long, f"no long answer for {p['id']}"
+        p["short_answer"], p["answer"] = p["answer"], long[p["id"]]
+    out_dir = QA / ("long_all" if "--all-train" in sys.argv else "long")
     out_dir.mkdir(exist_ok=True)
     para = {r["id"]: r["paraphrases"] for r in map(json.loads, open(QA / "paraphrases.jsonl", encoding="utf-8"))}
     weight = {p["id"]: 1 + len(para.get(p["id"], [])) for p in pairs}
@@ -123,7 +123,7 @@ def main():
     val_pick = defaultdict(set)                                  # base id -> reworded positions held out for validation
     train_pairs = [p for p in pairs if split[p["id"]] == "train" and para.get(p["id"])]
     rng.shuffle(train_pairs)
-    for rnd in range(3):                                         # at most 3 rewordings per question, and keep one in train
+    for _ in range(3):                                         # at most 3 rewordings per question, and keep one in train
         for p in train_pairs:
             ks = [k for k in range(1, 1 + len(para[p["id"]])) if k not in val_pick[p["id"]]]
             if val_left[p["doc"]] >= 1 and len(ks) >= 2:
@@ -151,13 +151,12 @@ def main():
     assert all(len({split[r["base_id"]] for r in rs}) == 1 for n, rs in rows.items() if n != "val")   # groups stay whole
     assert all(split[r["base_id"]] == "train" and r["reworded"] for r in rows["val"])                  # val = reworded train
 
-    rows["test"] = rows["test_seen"] + rows["test_unseen"]
-    for name in ("train", "val", "test", "test_seen", "test_unseen", "test_new"):
+    for name in ("train", "val", "test_seen", "test_unseen", "test_new"):
         with open(out_dir / f"{name}.jsonl", "w", encoding="utf-8") as f:
             f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows[name])
-    total = sum(len(rows[n]) for n in ("train", "val", "test", "test_new"))
+    total = sum(len(rows[n]) for n in ("train", "val", "test_seen", "test_unseen", "test_new"))
     print(f"{total} rows from {len(pairs)} base pairs")
-    for name in ("train", "val", "test", "test_seen", "test_unseen", "test_new"):
+    for name in ("train", "val", "test_seen", "test_unseen", "test_new"):
         rs = rows[name]
         print(f"  {name:11s} {len(rs):5d} ({len(rs) / total:5.1%})  base {len({r['base_id'] for r in rs}):4d}  "
               f"kinds {dict(Counter(r['kind'] for r in rs))}")
