@@ -24,7 +24,7 @@ unzip adapter.zip -d outputs_final
 .venv/bin/python scripts/app.py
 ```
 
-Open **http://127.0.0.1:7860**. The app shows an answer from the base model and an answer with the OGMP adapter, side by side. When a question matches a checked question in the dataset, it also displays reference-based metrics. The scorecard is a diagnostic aid; it does not certify that an answer is correct.
+Open **http://127.0.0.1:7860**. The app shows an answer from the base model and an answer with the OGMP adapter, side by side. When a question matches a checked question in the dataset, it also displays BLEU, ROUGE-L and a relevance score (1–5) against the reference answer. Relevance is graded by a language model reached through an API: set `NVIDIA_API_KEY` or `GEMINI_API_KEY` in `.env` (choose the model with `JUDGE_MODEL`, or `off` to turn it off), and note that the question, the reference and both answers are sent to that service. Without a key the relevance row is left out. The scorecard is a diagnostic aid; it does not certify that an answer is correct.
 
 ## System flow
 

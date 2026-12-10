@@ -3,6 +3,7 @@ against the closest question in the checked QA dataset when one exists."""
 import argparse
 import html
 import json
+import os
 import re
 from pathlib import Path
 
@@ -14,9 +15,15 @@ from rouge_score import rouge_scorer
 from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
+import make_qa                          # loads the API keys from .env
+from eval import judge as llm_judge     # the same blind 1-5 grader used for the evaluation
 from split_qa import SYSTEM
 
 ROOT = Path(__file__).resolve().parent.parent
+# LLM judge for the scorecard: JUDGE_MODEL, else NVIDIA if its key is set, else Gemini if its key is set. "off" turns it off.
+# The question, the reference and both answers are sent to that service.
+JUDGE = os.environ.get("JUDGE_MODEL") or ("nim:nvidia/nemotron-3-ultra-550b-a55b" if os.environ.get("NVIDIA_API_KEY")
+                                          else "gemini-3.5-flash-lite" if os.environ.get("GEMINI_API_KEY") else "off")
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 MATCH = 0.88   # hand rewordings of dataset questions score 0.83-0.97; an unrelated question once matched at 0.86, so a word check backs this up
 STOP = set("what which when where how why does do the for and with from that this about according guidance ogmp explain could would should used use are is of in to a an".split())
@@ -75,18 +82,18 @@ def generate(question, adapter_on):
     return text + ("\u2009\u2026" if tok.eos_token_id not in new.tolist() and len(new) >= 1024 else "")
 
 
-def metrics(answers, ref):
+def metrics(question, answers, ref):
     """Rows of (name, hint, base value, fine-tuned value, decimals, higher_is_better); ref=None drops the reference metrics."""
     rows = []
     if ref is not None:
-        A = emb.encode(answers, normalize_embeddings=True, convert_to_tensor=True)
-        R = emb.encode([ref], normalize_embeddings=True, convert_to_tensor=True)
-        rel = (A @ R.T).squeeze(1).tolist()
         bleu = [sacrebleu.sentence_bleu(a, [ref]).score for a in answers]
         rl = [rouge.score(ref, a)["rougeL"].fmeasure for a in answers]
         rows += [("BLEU", "n-gram overlap with the reference, 0 to 100", *bleu, 1, True),
-                 ("ROUGE-L F1", "longest shared word sequence, 0 to 1", *rl, 3, True),
-                 ("Relevance", "meaning similarity to the reference, 0 to 1", *rel, 3, True)]
+                 ("ROUGE-L F1", "longest shared word sequence, 0 to 1", *rl, 3, True)]
+        scores = llm_judge([("base", question, ref, answers[0]), ("tuned", question, ref, answers[1])], JUDGE) if JUDGE != "off" else {}
+        if len(scores) == 2:                                      # a failed or disabled judge leaves the row out
+            rows.append(("Relevance", "how well the answer matches the reference, 1 to 5, graded by a language model",
+                         scores["base"], scores["tuned"], 0, True))
     rows += [("Answer length", "words", len(answers[0].split()), len(answers[1].split()), 0, None)]
     return rows
 
@@ -130,12 +137,14 @@ def scorecard(question, basel, tuned):
                f"<span class='sim'>{sim:.2f}</span>: {E(known_q[best])}</p>"
                f"<p class='ref'>{E(p['answer'])}</p>"
                f"<p class='src'>Reference answer from {E(p['doc'])}, section {E(p['section'])}</p></div>")
-        rows, note = metrics([basel, tuned], p["answer"]), ""
+        rows = metrics(question, [basel, tuned], p["answer"])
+        note = "" if any(r[0] == "Relevance" for r in rows) else ("<p class='note'>The relevance grader (a language model) is off or could not be reached, "
+                                                                   "so relevance is not shown. Set NVIDIA_API_KEY or GEMINI_API_KEY in .env.</p>")
     else:
         ref = (f"<div class='reference reference--none'><p class='ref'>No reference answer in the dataset for this "
                f"question. The closest one, at similarity <span class='sim'>{sim:.2f}</span> (a match needs {MATCH}), is: "
                f"{E(known_q[best])}</p></div>")
-        rows = metrics([basel, tuned], None)
+        rows = metrics(question, [basel, tuned], None)
         note = "<p class='note'>BLEU, ROUGE-L and relevance need a reference answer, so only the answer length is shown.</p>"
     body = ""
     for name, hint, b, t, dec, higher in rows:
